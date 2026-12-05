@@ -198,5 +198,5 @@ func ApplyMergePatch(document, patch []byte) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	return encodeJSON(mergePatch(d, clone(p))), nil
+	return encodeJSON(mergePatch(d, p)), nil
 }
