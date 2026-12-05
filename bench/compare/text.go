@@ -1,6 +1,7 @@
 package compare
 
 import (
+	"slices"
 	"strings"
 
 	udiff "github.com/aymanbagabas/go-udiff"
@@ -183,4 +184,4 @@ var textParts = []Part{
 	{"长文档的字级比对", "diff-text-long.json", granularity("char"), wantExact, charCandidates(), nil},
 }
 
-var Parts = append(textParts, jsonParts...)
+var Parts = slices.Concat(textParts, jsonParts, xmlParts)

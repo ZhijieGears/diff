@@ -1,0 +1,1043 @@
+{
+ "operation": "applyXmlPatch",
+ "note": "RFC 5261 Appendix A (https://www.rfc-editor.org/rfc/rfc5261), the tests in RFC 5261 selectors of dnault/xml-patch regression-test.xml at commit 65828e2d4ef5b9ceea013111b632937d2b49cb33 (https://github.com/dnault/xml-patch, Apache-2.0), and cases of the contract's rules. Where a source's result is written differently, it is checked equal as Canonical XML with comments by this script; A.5 and A.16 follow RFC 5261 sections 4.3.5 and 4.5.6 where the appendix's white space does not.",
+ "cases": [
+  {
+   "comment": "RFC 5261 A.1",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <add sel=\"doc\"><foo id=\"ert4773\">This is a new child</foo></add>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n<foo id=\"ert4773\">This is a new child</foo></doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.2",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n<foo id=\"ert4773\">This is a new child</foo></doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <add sel=\"doc/foo[@id='ert4773']\" type=\"@user\">Bob</add>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n<foo id=\"ert4773\" user=\"Bob\">This is a new child</foo></doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.3",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n<foo id=\"ert4773\">This is a new child</foo></doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <add sel=\"doc\" type=\"namespace::pref\">urn:ns:xxx</add>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns:pref=\"urn:ns:xxx\">\n  <note>This is a sample document</note>\n<foo id=\"ert4773\">This is a new child</foo></doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.4",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n<foo id=\"ert4773\">This is a new child</foo></doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <add sel=\"doc/foo[@id='ert4773']\" pos=\"before\"><!-- comment --></add>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n<!-- comment --><foo id=\"ert4773\">This is a new child</foo></doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.5: the line feed already last in doc and the added white space join (section 4.3.5); the appendix leaves out the first",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <add sel=\"doc\">\n  <foo id=\"ert4773\">This is a new child</foo></add>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n\n  <foo id=\"ert4773\">This is a new child</foo></doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.6",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <replace sel=\"doc/foo[@a='1']\"><bar a=\"2\"/></replace>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <bar a=\"2\"/>\n</doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.7",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc a=\"test\">\n  <foo a=\"1\">This is a sample document</foo>\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <replace sel=\"doc/@a\">new value</replace>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc a=\"new value\">\n  <foo a=\"1\">This is a sample document</foo>\n</doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.8",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns:pref=\"urn:test\">\n  <foo a=\"1\">This is a sample document</foo>\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <replace sel=\"doc/namespace::pref\">urn:new:xxx</replace>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns:pref=\"urn:new:xxx\">\n  <foo a=\"1\">This is a sample document</foo>\n</doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.9",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns:pref=\"urn:test\">\n  <foo a=\"1\">This is a sample document</foo>\n  <!-- comment -->\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <replace sel=\"doc/comment()[1]\"><!-- This is the new content\n   --></replace>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns:pref=\"urn:test\">\n  <foo a=\"1\">This is a sample document</foo>\n  <!-- This is the new content\n   -->\n</doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.10",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n  <?test foo=\"bar\"?>\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <replace sel='doc/processing-instruction(\"test\")'\n    ><?test bar=\"foobar\"?></replace>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n  <?test bar=\"foobar\"?>\n</doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.11",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n <replace sel=\"doc/foo/text()[1]\"\n   >This is the new text content</replace></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is the new text content</foo>\n</doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.12",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n <remove sel=\"doc/foo[@a='1']\" ws=\"after\"/>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  </doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.13",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc a=\"foo\">\n  <foo a=\"1\">This is a sample document</foo>\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n <remove sel=\"doc/@a\"/>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n</doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.14",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\" xmlns:pref=\"urn:test\"\n   >This is a sample document</foo>\n  <!-- comment -->\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <remove sel=\"doc/foo/namespace::pref\"/>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n  <!-- comment -->\n</doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.15",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n  <!-- comment -->\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <remove sel=\"doc/comment()[1]\" ws=\"after\"/>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n  </doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.16: the text nodes on both sides join (section 4.5.6); the appendix keeps only the second",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n  <?test?>\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <remove sel='doc/processing-instruction(\"test\")'/>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n  \n</doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.17",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<diff>\n  <remove sel=\"doc/foo/text()[1]\"/>\n</diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\"/>\n</doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.18: namespace mangling; the appendix writes the root's declarations on two lines",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns=\"urn:ietf:params:xml:ns:xxx\"\n     xmlns:z=\"urn:ietf:params:xml:ns:yyy\">\n  <note>This is a sample document</note>\n  <elem a=\"foo\">\n    <child/>\n  </elem>\n  <elem a=\"bar\">\n    <z:child/>\n  </elem>\n</doc>",
+    "patch": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<p:diff xmlns=\"urn:ietf:params:xml:ns:xxx\"\n        xmlns:y=\"urn:ietf:params:xml:ns:yyy\"\n        xmlns:p=\"urn:ietf:params:xml:ns:diff\">\n<p:add sel=\"doc/elem[@a='foo']\">  <!-- This is a new child -->\n    <child id=\"ert4773\">\n      <y:node/>\n    </child>\n  </p:add>\n<p:replace sel=\"doc/note/text()\">Patched doc</p:replace>\n<p:remove sel=\"*/elem[@a='bar']/y:child\" ws=\"both\"/>\n<p:add sel=\"*/elem[@a='bar']\" type=\"@b\">new attr</p:add>\n</p:diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns=\"urn:ietf:params:xml:ns:xxx\" xmlns:z=\"urn:ietf:params:xml:ns:yyy\">\n  <note>Patched doc</note>\n  <elem a=\"foo\">\n    <child/>\n    <!-- This is a new child -->\n    <child id=\"ert4773\">\n      <z:node/>\n    </child>\n  </elem>\n  <elem a=\"bar\" b=\"new attr\"/>\n</doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Append qualified element [namespace declared in element]",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add sel=\"doc\"><x:foo xmlns:x=\"ns:test\"/></add></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><x:foo xmlns:x=\"ns:test\"/></doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Append qualified element [namespace declared in diff]",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff xmlns:x=\"ns:test\"><add sel=\"doc\"><x:foo/></add></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><x:foo xmlns:x=\"ns:test\"/></doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Append to non-existent parent",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add sel=\"doc3\"><foo/></add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "unlocated_node",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Add comment before root",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add sel='doc' pos='before'><!-- comment --></add></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<!-- comment --><doc/>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Add processing instruction before root",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add sel='doc' pos='before'><?pi?></add></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?pi?><doc/>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Add text before root",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add sel='doc' pos='before'>hello</add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_root_element_operation",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Add namespace declaration",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add sel=\"doc\" type=\"namespace::pref\">urn:ns:xxx</add></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc xmlns:pref=\"urn:ns:xxx\"/>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Add namespace declaration with empty URI",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add sel=\"doc\" type=\"namespace::pref\"></add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_namespace_uri",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Replace namespace [unlocated]",
+   "request": {
+    "document": "<doc xmlns:pref=\"urn:test\"><foo a=\"1\">sample</foo></doc>",
+    "patch": "<diff><replace sel=\"doc/namespace::bogus\">urn:new:xxx</replace></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "unlocated_node",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Replace attribute value",
+   "request": {
+    "document": "<doc><foo a=\"1\">sample</foo></doc>",
+    "patch": "<diff><replace sel=\"doc/foo/@a\">one</replace></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><foo a=\"one\">sample</foo></doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Replace attribute value with element",
+   "request": {
+    "document": "<doc><foo a=\"1\">sample</foo></doc>",
+    "patch": "<diff><replace sel=\"doc/foo/@a\"><one/></replace></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_node_types",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Replace root element",
+   "request": {
+    "document": "<doc><foo a=\"1\">sample</foo></doc>",
+    "patch": "<diff><replace sel=\"doc\"><cod><foo a=\"2\">replacement</foo></cod></replace></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<cod><foo a=\"2\">replacement</foo></cod>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Replace with qualified element",
+   "request": {
+    "document": "<doc><foo a=\"1\">sample</foo></doc>",
+    "patch": "<diff><replace xmlns:a=\"urn:test\" sel=\"doc/foo\"><a:bar a:size=\"2\"/></replace></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><a:bar xmlns:a=\"urn:test\" a:size=\"2\"/></doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Replace with qualified element, same uri different prefix",
+   "request": {
+    "document": "<doc xmlns:b=\"urn:test\"><foo a=\"1\">sample</foo></doc>",
+    "patch": "<diff><replace xmlns:a=\"urn:test\" sel=\"*/foo\"><a:bar><a:foo a:size=\"2\"/></a:bar></replace></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc xmlns:b=\"urn:test\"><b:bar><b:foo b:size=\"2\"/></b:bar></doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Replace element with processing instruction element",
+   "request": {
+    "document": "<doc><foo a=\"1\">sample</foo></doc>",
+    "patch": "<diff><replace sel=\"doc/foo\"><?hahaha?></replace></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_node_types",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Replace element with 2 elements",
+   "request": {
+    "document": "<doc><foo a=\"1\">sample</foo></doc>",
+    "patch": "<diff><replace sel=\"doc/foo\"><hahaha/><hiho/></replace></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_node_types",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Replace processing instruction",
+   "request": {
+    "document": "<doc><?yo?><foo a=\"1\">sample</foo></doc>",
+    "patch": "<diff><replace sel=\"doc/processing-instruction('yo')\"><?hahaha?></replace></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><?hahaha?><foo a=\"1\">sample</foo></doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Replace comment",
+   "request": {
+    "document": "<doc><foo a=\"1\"><!-- abra -->sample</foo></doc>",
+    "patch": "<diff><replace sel=\"doc/foo/comment()[1]\"><!-- cadabra --></replace></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><foo a=\"1\"><!-- cadabra -->sample</foo></doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Replace text",
+   "request": {
+    "document": "<doc><foo a=\"1\">sample</foo></doc>",
+    "patch": "<diff><replace sel=\"doc/foo/text()[1]\">replacement</replace></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><foo a=\"1\">replacement</foo></doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Replace text with nothing",
+   "request": {
+    "document": "<doc><foo a=\"1\">sample</foo></doc>",
+    "patch": "<diff><replace sel=\"doc/foo/text()[1]\"></replace></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><foo a=\"1\"/></doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove element",
+   "request": {
+    "document": "<doc> <foo/> </doc>",
+    "patch": "<diff><remove sel=\"doc/foo\"></remove></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc>  </doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove comment",
+   "request": {
+    "document": "<doc> <!-- foo --> </doc>",
+    "patch": "<diff><remove sel=\"doc/comment()[1]\"></remove></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc>  </doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove processing instruction",
+   "request": {
+    "document": "<doc> <?foo?> </doc>",
+    "patch": "<diff><remove sel=\"doc/processing-instruction('foo')\"></remove></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc>  </doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove element and following whitespace",
+   "request": {
+    "document": "<doc> <foo/>    </doc>",
+    "patch": "<diff><remove sel=\"doc/foo\" ws=\"after\"></remove></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc> </doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove element and preceeding whitespace",
+   "request": {
+    "document": "<doc>    <foo/> </doc>",
+    "patch": "<diff><remove sel=\"doc/foo\" ws=\"before\"></remove></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc> </doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove element and surrounding whitespace",
+   "request": {
+    "document": "<doc> <foo/> </doc>",
+    "patch": "<diff><remove sel=\"doc/foo\" ws=\"both\"></remove></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc/>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove element and following whitespace [error]",
+   "request": {
+    "document": "<doc> <foo/></doc>",
+    "patch": "<diff><remove sel=\"doc/foo\" ws=\"after\"></remove></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_whitespace_directive",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove element and preceeding whitespace [error]",
+   "request": {
+    "document": "<doc><foo/> </doc>",
+    "patch": "<diff><remove sel=\"doc/foo\" ws=\"before\"></remove></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_whitespace_directive",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove element and surrounding whitespace [error]",
+   "request": {
+    "document": "<doc><foo/></doc>",
+    "patch": "<diff><remove sel=\"doc/foo\" ws=\"both\"></remove></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_whitespace_directive",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove root element",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><remove sel=\"doc\"></remove></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_root_element_operation",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove attribute with whitespace directive",
+   "request": {
+    "document": "<doc><foo a=\"1\"/></doc>",
+    "patch": "<diff><remove sel=\"doc/foo/@a\" ws=\"both\"></remove></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_patch_directive",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove text with whitespace directive",
+   "request": {
+    "document": "<doc>hello</doc>",
+    "patch": "<diff><remove sel=\"doc/text()[1]\" ws=\"both\"></remove></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_patch_directive",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove namespace with whitespace directive",
+   "request": {
+    "document": "<doc><foo xmlns:pref=\"urn:test\"/></doc>",
+    "patch": "<diff><remove sel=\"doc/foo/namespace::pref\" ws=\"both\"></remove></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_patch_directive",
+    "index": 0
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove attribute",
+   "request": {
+    "document": "<doc><foo a=\"1\"/></doc>",
+    "patch": "<diff><remove sel=\"doc/foo/@a\"></remove></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><foo/></doc>"
+   }
+  },
+  {
+   "comment": "dnault/xml-patch: Remove text",
+   "request": {
+    "document": "<doc> hello </doc>",
+    "patch": "<diff><remove sel=\"doc/text()[1]\"></remove></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc/>"
+   }
+  },
+  {
+   "comment": "the document is not well-formed",
+   "request": {
+    "document": "<doc>",
+    "patch": "<diff><remove sel=\"doc\"/></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_document"
+   }
+  },
+  {
+   "comment": "a prefix the document does not declare",
+   "request": {
+    "document": "<p:doc/>",
+    "patch": "<diff><remove sel=\"doc\"/></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_document"
+   }
+  },
+  {
+   "comment": "the patch is not well-formed",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><remove sel='doc'></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_diff_format"
+   }
+  },
+  {
+   "comment": "text in the patch's root",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff>x<remove sel='doc'/></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_diff_format"
+   }
+  },
+  {
+   "comment": "no sel",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add>x</add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_diff_format",
+    "index": 0
+   }
+  },
+  {
+   "comment": "an attribute the operation does not take",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><replace sel='doc' pos='before'><a/></replace></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_diff_format",
+    "index": 0
+   }
+  },
+  {
+   "comment": "an operation RFC 5261 does not define",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><move sel='doc'/></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_patch_directive",
+    "index": 0
+   }
+  },
+  {
+   "comment": "a failed operation leaves the document as it was",
+   "request": {
+    "document": "<doc><a/></doc>",
+    "patch": "<diff><remove sel='doc/a'/><remove sel='doc/a'/></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "unlocated_node",
+    "index": 1
+   }
+  },
+  {
+   "comment": "operations of any namespace; white space and comments between them",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<d:p xmlns:d='urn:x'>\n  <!-- one -->\n  <d:add sel='doc'>x</d:add>\n</d:p>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc>x</doc>"
+   }
+  },
+  {
+   "comment": "sel not in the RFC 5261 subset",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add sel='//doc'>x</add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_attribute_value",
+    "index": 0
+   }
+  },
+  {
+   "comment": "an attribute as the target of add",
+   "request": {
+    "document": "<doc a='1'/>",
+    "patch": "<diff><add sel='doc/@a'>x</add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_attribute_value",
+    "index": 0
+   }
+  },
+  {
+   "comment": "pos not one of the three",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add sel='doc' pos='inside'>x</add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_attribute_value",
+    "index": 0
+   }
+  },
+  {
+   "comment": "type and pos together",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add sel='doc' type='@a' pos='before'>1</add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_attribute_value",
+    "index": 0
+   }
+  },
+  {
+   "comment": "an attribute added twice",
+   "request": {
+    "document": "<doc a='1'/>",
+    "patch": "<diff><add sel='doc' type='@a'>2</add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_attribute_value",
+    "index": 0
+   }
+  },
+  {
+   "comment": "ws not one of the three",
+   "request": {
+    "document": "<doc> <a/></doc>",
+    "patch": "<diff><remove sel='doc/a' ws='around'/></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_attribute_value",
+    "index": 0
+   }
+  },
+  {
+   "comment": "more than one node found",
+   "request": {
+    "document": "<doc><a/><a/></doc>",
+    "patch": "<diff><remove sel='doc/a'/></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "unlocated_node",
+    "index": 0
+   }
+  },
+  {
+   "comment": "predicates in order: the second a whose x is 1",
+   "request": {
+    "document": "<doc><a x='1'/><a x='2'/><a x='1' y='3'/></doc>",
+    "patch": "<diff><remove sel=\"doc/a[@x='1'][2]\"/></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><a x=\"1\"/><a x=\"2\"/></doc>"
+   }
+  },
+  {
+   "comment": "a position then a value: no node",
+   "request": {
+    "document": "<doc><a x='1'/><a x='2'/></doc>",
+    "patch": "<diff><remove sel=\"doc/a[2][@x='1']\"/></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "unlocated_node",
+    "index": 0
+   }
+  },
+  {
+   "comment": "a child's value and the own value",
+   "request": {
+    "document": "<doc><a><n>x</n></a><a><n>y</n></a><b>t<i>u</i></b></doc>",
+    "patch": "<diff><remove sel=\"doc/a[n='y']\"/><add sel=\"*/b[.='tu']\" type='@k'>v</add></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><a><n>x</n></a><b k=\"v\">t<i>u</i></b></doc>"
+   }
+  },
+  {
+   "comment": "id() finds the element by xml:id",
+   "request": {
+    "document": "<doc><a xml:id='k1'/><a/></doc>",
+    "patch": "<diff><add sel=\"id('k1')\" type='@b'>1</add></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><a xml:id=\"k1\" b=\"1\"/><a/></doc>"
+   }
+  },
+  {
+   "comment": "a step after id()",
+   "request": {
+    "document": "<doc><a xml:id='k1'><b/></a></doc>",
+    "patch": "<diff><remove sel=\"id('k1')/b\"/></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc><a xml:id=\"k1\"/></doc>"
+   }
+  },
+  {
+   "comment": "a prefix the patch does not declare",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><remove sel='x:doc'/></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_namespace_prefix",
+    "index": 0
+   }
+  },
+  {
+   "comment": "a default namespace in the patch applies to names in sel",
+   "request": {
+    "document": "<doc xmlns='urn:x'><a/></doc>",
+    "patch": "<diff xmlns='urn:x'><remove sel='doc/a'/></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc xmlns=\"urn:x\"/>"
+   }
+  },
+  {
+   "comment": "no default namespace in the patch: sel finds only names in no namespace",
+   "request": {
+    "document": "<doc xmlns='urn:x'><a/></doc>",
+    "patch": "<diff><remove sel='doc/a'/></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "unlocated_node",
+    "index": 0
+   }
+  },
+  {
+   "comment": "namespace:: finds only a declaration on the element itself",
+   "request": {
+    "document": "<doc xmlns:p='urn:p'><a/></doc>",
+    "patch": "<diff><remove sel='doc/a/namespace::p'/></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "unlocated_node",
+    "index": 0
+   }
+  },
+  {
+   "comment": "a declaration still in use",
+   "request": {
+    "document": "<doc xmlns:p='urn:p'><p:a/></doc>",
+    "patch": "<diff><remove sel='doc/namespace::p'/></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_namespace_prefix",
+    "index": 0
+   }
+  },
+  {
+   "comment": "a declaration the element has already",
+   "request": {
+    "document": "<doc xmlns:p='urn:p'/>",
+    "patch": "<diff><add sel='doc' type='namespace::p'>urn:q</add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_namespace_prefix",
+    "index": 0
+   }
+  },
+  {
+   "comment": "a namespace replaced with an empty name",
+   "request": {
+    "document": "<doc xmlns:p='urn:p'/>",
+    "patch": "<diff><replace sel='doc/namespace::p'></replace></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_namespace_uri",
+    "index": 0
+   }
+  },
+  {
+   "comment": "a namespaced attribute takes the target's prefix",
+   "request": {
+    "document": "<doc xmlns:t='urn:t'/>",
+    "patch": "<diff xmlns:p='urn:t'><add sel='doc' type='@p:a'>1</add></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc xmlns:t=\"urn:t\" t:a=\"1\"/>"
+   }
+  },
+  {
+   "comment": "an element in no namespace under a default namespace",
+   "request": {
+    "document": "<doc xmlns='urn:x'/>",
+    "patch": "<diff><add sel='*'><a/></add></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc xmlns=\"urn:x\"><a xmlns=\"\"/></doc>"
+   }
+  },
+  {
+   "comment": "RFC 5261 section 4.3.5: added text joins the text beside it",
+   "request": {
+    "document": "<doc>a<b/>c</doc>",
+    "patch": "<diff><add sel='doc/text()[1]' pos='after'>x<i/>y</add></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc>ax<i/>y<b/>c</doc>"
+   }
+  },
+  {
+   "comment": "an element added beside the root",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add sel='doc' pos='after'><a/></add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_root_element_operation",
+    "index": 0
+   }
+  },
+  {
+   "comment": "add without type at a text node",
+   "request": {
+    "document": "<doc>a</doc>",
+    "patch": "<diff><add sel='doc/text()'>x</add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_node_types",
+    "index": 0
+   }
+  },
+  {
+   "comment": "type at a comment",
+   "request": {
+    "document": "<doc><!--c--></doc>",
+    "patch": "<diff><add sel='doc/comment()' type='@a'>1</add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_node_types",
+    "index": 0
+   }
+  },
+  {
+   "comment": "an attribute value must be text",
+   "request": {
+    "document": "<doc/>",
+    "patch": "<diff><add sel='doc' type='@a'><b/></add></diff>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_node_types",
+    "index": 0
+   }
+  },
+  {
+   "comment": "any processing instruction",
+   "request": {
+    "document": "<doc><?a x?></doc>",
+    "patch": "<diff><remove sel='doc/processing-instruction()'/></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<doc/>"
+   }
+  },
+  {
+   "comment": "the prolog is written back as it was",
+   "request": {
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE doc>\n<!--c-->\n<doc>&amp;<![CDATA[<x>]]></doc>\n",
+    "patch": "<diff><replace sel='comment()'><!--d--></replace></diff>"
+   },
+   "result": {
+    "ok": true,
+    "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE doc>\n<!--d-->\n<doc>&amp;&lt;x&gt;</doc>\n"
+   }
+  },
+  {
+   "comment": "an entity the document does not define",
+   "request": {
+    "document": "<doc>&nbsp;</doc>",
+    "patch": "<diff/>"
+   },
+   "result": {
+    "ok": false,
+    "problem": "invalid_document"
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: diff
-  version: 1.1.0
+  version: 1.2.0
   description: |
     Compares two versions of a text or of a structured document. A difference is a normal result; errors are only for
     requests that cannot be processed at all.
@@ -95,6 +95,72 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/MergePatchResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /xml/diff:
+    post:
+      operationId: diffXml
+      summary: The RFC 5261 XML patch that turns one XML document into another
+      description: |
+        Elements and attributes compare by namespace and local name, whatever the prefixes; attributes regardless of
+        their order; namespace declarations themselves are not compared. Text, comments and processing instructions
+        compare exactly; the XML declaration, the document type declaration and white space outside the root element
+        are not compared (RFC 5261 cannot patch them). Children are compared as a sequence (the fewest nodes removed
+        and added, the same comparison as diffText's paragraph); a child element with the same name on both sides is
+        patched inside, a changed text, comment or processing instruction is replaced, a root element with another
+        name is replaced whole.
+
+        The patch is a document whose root <diff> declares the prefixes its selectors and content use, and holds
+        add, replace and remove operations (never the ws attribute, never value predicates): attributes first
+        (removes and replacements in old's order, then adds in new's), then the children from the last change to the
+        first, so every selector counts positions in the document as the operations before it left it. Selector steps
+        are names, text(), comment() and processing-instruction('target'), with a position [n] when the parent has
+        more than one child of that kind and name at that moment. Added nodes are written as in new; a namespace they
+        use that new declares outside them is written with the patch's prefix, which the applying side maps to the
+        target's own (RFC 5261 section 4.2.3). Equal documents give <diff/>.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/XmlDiffRequest'}
+      responses:
+        '200':
+          description: The patch
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/XmlDiffResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /xml/patch:
+    post:
+      operationId: applyXmlPatch
+      summary: Apply an RFC 5261 XML patch
+      description: |
+        The patch is an XML document whose root element holds add, replace and remove elements of any namespace,
+        applied in order; white space, comments and processing instructions between them are skipped. Selectors are
+        the XPath subset of RFC 5261 section 8, evaluated from the document node with the prefixes the patch declares;
+        id('x') finds the element whose xml:id is x. When one operation fails the document is left as it was and the
+        result names the operation and the problem.
+
+        Text nodes that come side by side are joined (RFC 5261 sections 4.3.5 and 4.5.6). Added content keeps its own
+        namespace declarations; a namespace it takes from the patch gets the prefix RFC 5261 section 4.2.3 chooses
+        among the target's, and when the target has none for it, the added element declares the patch's prefix. An
+        added element in no namespace under a default namespace gets xmlns="".
+
+        The patched document is written anew: the XML declaration, the document type declaration and white space
+        outside the root element as they were; attributes in their order with double quotes; an element without
+        children as <a/>; CDATA sections and character references as text, escaped as Canonical XML escapes them.
+        Documents are Unicode strings: an encoding named in the XML declaration is not applied, and an entity other
+        than the five predefined ones makes the document not well-formed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/XmlPatchRequest'}
+      responses:
+        '200':
+          description: The patched document, or why the patch does not apply
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/XmlPatchResult'}
         default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
@@ -232,3 +298,66 @@ components:
       required: [document]
       properties:
         document: {description: The patched document}
+    XmlDiffRequest:
+      type: object
+      required: [old, new]
+      properties:
+        old: {type: string, maxLength: 1000000}
+        new: {type: string, maxLength: 1000000}
+        whitespace:
+          type: string
+          enum: [exact, ignore]
+          default: exact
+          description: |
+            exact: every text node is compared. ignore: text nodes of white space only are not compared; the patch may
+            remove them where it changes the nodes around them.
+    XmlDiffResult:
+      type: object
+      properties:
+        patch: {type: string, description: The patch document; absent when there is a problem}
+        problem:
+          type: string
+          description: |
+            Why there is no patch. The set may grow: clients treat a value they do not know as "no patch".
+            invalid_old, invalid_new: that document is not a well-formed XML document with well-formed namespaces.
+          x-extensible-enum: [invalid_old, invalid_new]
+    XmlPatchRequest:
+      type: object
+      required: [document, patch]
+      properties:
+        document: {type: string, maxLength: 1000000}
+        patch: {type: string, maxLength: 1000000}
+    XmlPatchResult:
+      type: object
+      required: [ok]
+      properties:
+        ok: {type: boolean}
+        document: {type: string, description: The patched document; present when ok}
+        index:
+          type: integer
+          description: The operation that failed, from 0; present when the problem is one operation's
+        problem:
+          type: string
+          description: |
+            Why the patch does not apply; present when not ok. The set may grow: clients treat a value they do not know
+            as "the patch does not apply". Except invalid_document, these are the error elements of RFC 5261 section 5.1.
+            invalid_document: the document is not well-formed XML with well-formed namespaces.
+            invalid_diff_format: the patch is not, or its root holds text, or an operation lacks sel or has an
+              attribute it does not take.
+            invalid_patch_directive: an element other than add, replace and remove; or ws on an attribute, a
+              namespace declaration or a text node.
+            invalid_attribute_value: sel, type, pos or ws is not one RFC 5261 allows; type and pos together; or an
+              added attribute exists already.
+            unlocated_node: sel finds no node or more than one (namespace::p finds only a declaration made on that
+              element itself).
+            invalid_node_types: the content does not fit what sel found: one node of the same kind to replace an
+              element, comment or processing instruction, only text for an attribute, a namespace or a text node; or
+              add without type or with pos prepend at a node that is not an element.
+            invalid_namespace_prefix: a prefix in sel or type the patch does not declare; a namespace declaration
+              added for a prefix the element declares already, or for xml or xmlns; a declaration removed while a
+              name in its scope uses it.
+            invalid_namespace_uri: a namespace declaration added or replaced with an empty name.
+            invalid_root_element_operation: the root element removed, or anything other than comments and processing
+              instructions added beside it.
+            invalid_whitespace_directive: ws names a side with no white-space text node next to the node.
+          x-extensible-enum: [invalid_document, invalid_diff_format, invalid_patch_directive, invalid_attribute_value, unlocated_node, invalid_node_types, invalid_namespace_prefix, invalid_namespace_uri, invalid_root_element_operation, invalid_whitespace_directive]

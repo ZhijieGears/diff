@@ -41,6 +41,8 @@ func TestProblemsMatchContract(t *testing.T) {
 	for field, got := range map[[2]string][]string{
 		{"JsonPatchResult", "problem"}: PatchProblems,
 		{"JsonDiffResult", "problem"}:  DiffProblems,
+		{"XmlDiffResult", "problem"}:   XMLDiffProblems,
+		{"XmlPatchResult", "problem"}:  XMLPatchProblems,
 	} {
 		if want := extensibleEnum(t, field[0], field[1]); !slices.Equal(got, want) {
 			t.Errorf("%s %s = %v, contract lists %v", field[0], field[1], got, want)

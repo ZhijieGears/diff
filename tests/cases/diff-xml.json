@@ -1,0 +1,188 @@
+{
+ "operation": "diffXml",
+ "note": "Documents of RFC 5261 Appendix A (https://www.rfc-editor.org/rfc/rfc5261) and cases of the contract's rules.",
+ "cases": [
+  {
+   "comment": "equal: attributes in another order, the same namespace by another prefix",
+   "request": {
+    "old": "<a x=\"1\" y=\"2\" xmlns:p=\"urn:p\"><p:b/></a>",
+    "new": "<a y=\"2\" x=\"1\" xmlns:q=\"urn:p\"><q:b/></a>"
+   },
+   "result": {
+    "patch": "<diff/>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.1: appended at the end",
+   "request": {
+    "old": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n</doc>",
+    "new": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n<foo id=\"ert4773\">This is a new child</foo></doc>"
+   },
+   "result": {
+    "patch": "<diff>\n<add sel=\"doc\"><foo id=\"ert4773\">This is a new child</foo></add>\n</diff>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.2, A.7 and A.13: attributes removed and replaced in old's order, then added",
+   "request": {
+    "old": "<doc a=\"1\" b=\"2\" c=\"3\"/>",
+    "new": "<doc c=\"4\" b=\"2\" d=\"5\"/>"
+   },
+   "result": {
+    "patch": "<diff>\n<remove sel=\"doc/@a\"/>\n<replace sel=\"doc/@c\">4</replace>\n<add sel=\"doc\" type=\"@d\">5</add>\n</diff>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.11: a text replaced",
+   "request": {
+    "old": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n</doc>",
+    "new": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is the new text content</foo>\n</doc>"
+   },
+   "result": {
+    "patch": "<diff>\n<replace sel=\"doc/foo/text()\">This is the new text content</replace>\n</diff>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.9: a comment replaced",
+   "request": {
+    "old": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns:pref=\"urn:test\">\n  <foo a=\"1\">This is a sample document</foo>\n  <!-- comment -->\n</doc>",
+    "new": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns:pref=\"urn:test\">\n  <foo a=\"1\">This is a sample document</foo>\n  <!-- new -->\n</doc>"
+   },
+   "result": {
+    "patch": "<diff>\n<replace sel=\"doc/comment()\"><!-- new --></replace>\n</diff>"
+   }
+  },
+  {
+   "comment": "RFC 5261 A.12: the last text goes before the element",
+   "request": {
+    "old": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n</doc>",
+    "new": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  </doc>"
+   },
+   "result": {
+    "patch": "<diff>\n<remove sel=\"doc/text()[2]\"/>\n<remove sel=\"doc/foo\"/>\n</diff>"
+   }
+  },
+  {
+   "comment": "the last change first, so positions before it hold",
+   "request": {
+    "old": "<doc><a/><b/><a/></doc>",
+    "new": "<doc><a/><a x=\"1\"/></doc>"
+   },
+   "result": {
+    "patch": "<diff>\n<add sel=\"doc/a[2]\" type=\"@x\">1</add>\n<remove sel=\"doc/b\"/>\n</diff>"
+   }
+  },
+  {
+   "comment": "a position only while the parent has more than one",
+   "request": {
+    "old": "<doc>\n  <a>1</a>\n</doc>",
+    "new": "<doc><a>1</a></doc>"
+   },
+   "result": {
+    "patch": "<diff>\n<remove sel=\"doc/text()[2]\"/>\n<remove sel=\"doc/text()\"/>\n</diff>"
+   }
+  },
+  {
+   "comment": "white space ignored",
+   "request": {
+    "old": "<doc>\n  <a>1</a>\n</doc>",
+    "new": "<doc><a>1</a></doc>",
+    "whitespace": "ignore"
+   },
+   "result": {
+    "patch": "<diff/>"
+   }
+  },
+  {
+   "comment": "white space ignored, a node added at the end",
+   "request": {
+    "old": "<doc>\n  <a>1</a>\n</doc>",
+    "new": "<doc><a>1</a><b/></doc>",
+    "whitespace": "ignore"
+   },
+   "result": {
+    "patch": "<diff>\n<add sel=\"doc\"><b/></add>\n</diff>"
+   }
+  },
+  {
+   "comment": "the new nodes go in before the old ones go, so no two texts meet",
+   "request": {
+    "old": "<p>Hello <b>world</b></p>",
+    "new": "<p>Hello <i>world</i>!</p>"
+   },
+   "result": {
+    "patch": "<diff>\n<add sel=\"p/text()\" pos=\"after\"><i>world</i>!</add>\n<remove sel=\"p/b\"/>\n</diff>"
+   }
+  },
+  {
+   "comment": "a namespace declared outside the added nodes goes by the patch's prefix",
+   "request": {
+    "old": "<doc xmlns=\"urn:x\"><a/></doc>",
+    "new": "<doc xmlns=\"urn:x\"><a/><b/></doc>"
+   },
+   "result": {
+    "patch": "<diff xmlns:ns1=\"urn:x\">\n<add sel=\"ns1:doc\"><ns1:b/></add>\n</diff>"
+   }
+  },
+  {
+   "comment": "the patch takes a prefix the documents give the namespace",
+   "request": {
+    "old": "<p:doc xmlns:p=\"urn:p\"><p:a k=\"1\"/></p:doc>",
+    "new": "<p:doc xmlns:p=\"urn:p\"><p:a k=\"2\"/></p:doc>"
+   },
+   "result": {
+    "patch": "<diff xmlns:p=\"urn:p\">\n<replace sel=\"p:doc/p:a/@k\">2</replace>\n</diff>"
+   }
+  },
+  {
+   "comment": "a root element with another name is replaced whole",
+   "request": {
+    "old": "<doc><a/></doc>",
+    "new": "<cod><a/></cod>"
+   },
+   "result": {
+    "patch": "<diff>\n<replace sel=\"doc\"><cod><a/></cod></replace>\n</diff>"
+   }
+  },
+  {
+   "comment": "a comment added before the root element",
+   "request": {
+    "old": "<doc/>",
+    "new": "<!--c--><doc/>"
+   },
+   "result": {
+    "patch": "<diff>\n<add sel=\"doc\" pos=\"before\"><!--c--></add>\n</diff>"
+   }
+  },
+  {
+   "comment": "the prolog is not compared",
+   "request": {
+    "old": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc/>",
+    "new": "<!DOCTYPE doc>\n<doc/>"
+   },
+   "result": {
+    "patch": "<diff/>"
+   }
+  },
+  {
+   "comment": "old is not well-formed",
+   "request": {
+    "old": "<doc>",
+    "new": "<doc/>"
+   },
+   "result": {
+    "problem": "invalid_old"
+   }
+  },
+  {
+   "comment": "new has a prefix it does not declare",
+   "request": {
+    "old": "<doc/>",
+    "new": "<p:doc/>"
+   },
+   "result": {
+    "problem": "invalid_new"
+   }
+  }
+ ]
+}

@@ -29,3 +29,11 @@ func (s *TextDiffRequest) setDefaults() {
 		s.IgnoreWidth.SetTo(val)
 	}
 }
+
+// setDefaults set default value of fields.
+func (s *XmlDiffRequest) setDefaults() {
+	{
+		val := XmlDiffRequestWhitespace("exact")
+		s.Whitespace.SetTo(val)
+	}
+}

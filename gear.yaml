@@ -8,6 +8,8 @@ operations:
   diffJson: {call: request}
   applyJsonPatch: {call: request}
   applyMergePatch: {call: request}
+  diffXml: {call: request}
+  applyXmlPatch: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

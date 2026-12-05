@@ -66,6 +66,27 @@ func (g *Gear) ApplyMergePatch(_ context.Context, req *gen.MergePatchRequest) (*
 	return &gen.MergePatchResult{Document: d}, nil
 }
 
+func (g *Gear) DiffXml(_ context.Context, req *gen.XmlDiffRequest) (*gen.XmlDiffResult, error) {
+	ignore := req.Whitespace.Or(gen.XmlDiffRequestWhitespaceExact) == gen.XmlDiffRequestWhitespaceIgnore
+	r := ops.DiffXML(req.Old, req.New, ignore)
+	if r.Problem != "" {
+		return &gen.XmlDiffResult{Problem: gen.NewOptString(r.Problem)}, nil
+	}
+	return &gen.XmlDiffResult{Patch: gen.NewOptString(r.Patch)}, nil
+}
+
+func (g *Gear) ApplyXmlPatch(_ context.Context, req *gen.XmlPatchRequest) (*gen.XmlPatchResult, error) {
+	r := ops.ApplyXMLPatch(req.Document, req.Patch)
+	if r.Problem == "" {
+		return &gen.XmlPatchResult{Ok: true, Document: gen.NewOptString(r.Document)}, nil
+	}
+	out := &gen.XmlPatchResult{Problem: gen.NewOptString(r.Problem)}
+	if r.Index >= 0 {
+		out.Index = gen.NewOptInt(r.Index)
+	}
+	return out, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

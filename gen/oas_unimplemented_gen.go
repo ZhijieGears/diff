@@ -32,6 +32,31 @@ func (UnimplementedHandler) ApplyMergePatch(ctx context.Context, req *MergePatch
 	return r, ht.ErrNotImplemented
 }
 
+// ApplyXmlPatch implements applyXmlPatch operation.
+//
+// The patch is an XML document whose root element holds add, replace and remove elements of any
+// namespace, applied in order; white space, comments and processing instructions between them are
+// skipped. Selectors are the XPath subset of RFC 5261 section 8, evaluated from the document node with
+// the prefixes the patch declares; id('x') finds the element whose xml:id is x. When one operation
+// fails the document is left as it was and the result names the operation and the problem.
+//
+// Text nodes that come side by side are joined (RFC 5261 sections 4.3.5 and 4.5.6). Added content
+// keeps its own namespace declarations; a namespace it takes from the patch gets the prefix RFC 5261
+// section 4.2.3 chooses among the target's, and when the target has none for it, the added element
+// declares the patch's prefix. An added element in no namespace under a default namespace gets
+// xmlns="".
+//
+// The patched document is written anew: the XML declaration, the document type declaration and white
+// space outside the root element as they were; attributes in their order with double quotes; an
+// element without children as ; CDATA sections and character references as text, escaped as Canonical
+// XML escapes them. Documents are Unicode strings: an encoding named in the XML declaration is not
+// applied, and an entity other than the five predefined ones makes the document not well-formed.
+//
+// POST /xml/patch
+func (UnimplementedHandler) ApplyXmlPatch(ctx context.Context, req *XmlPatchRequest) (r *XmlPatchResult, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // DiffJson implements diffJson operation.
 //
 // Members of an object compare regardless of their order and numbers by value (1, 1.0 and 1e0 are
@@ -65,6 +90,31 @@ func (UnimplementedHandler) DiffJson(ctx context.Context, req *JsonDiffRequest) 
 //
 // POST /text/diff
 func (UnimplementedHandler) DiffText(ctx context.Context, req *TextDiffRequest) (r *TextDiffResult, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// DiffXml implements diffXml operation.
+//
+// Elements and attributes compare by namespace and local name, whatever the prefixes; attributes
+// regardless of their order; namespace declarations themselves are not compared. Text, comments and
+// processing instructions compare exactly; the XML declaration, the document type declaration and
+// white space outside the root element are not compared (RFC 5261 cannot patch them). Children are
+// compared as a sequence (the fewest nodes removed and added, the same comparison as diffText's
+// paragraph); a child element with the same name on both sides is patched inside, a changed text,
+// comment or processing instruction is replaced, a root element with another name is replaced whole.
+//
+// The patch is a document whose root declares the prefixes its selectors and content use, and holds
+// add, replace and remove operations (never the ws attribute, never value predicates): attributes
+// first (removes and replacements in old's order, then adds in new's), then the children from the last
+// change to the first, so every selector counts positions in the document as the operations before it
+// left it. Selector steps are names, text(), comment() and processing-instruction('target'), with a
+// position [n] when the parent has more than one child of that kind and name at that moment. Added
+// nodes are written as in new; a namespace they use that new declares outside them is written with the
+// patch's prefix, which the applying side maps to the target's own (RFC 5261 section 4.2.3). Equal
+// documents give .
+//
+// POST /xml/diff
+func (UnimplementedHandler) DiffXml(ctx context.Context, req *XmlDiffRequest) (r *XmlDiffResult, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

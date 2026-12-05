@@ -32,7 +32,12 @@
 
 ## XML 的差异与补丁
 
-还没有做。计划照 RFC 5261（XML Patch）：比较时属性不论顺序、命名空间按 URI，差异写成 RFC 5261 的补丁，并能执行这种补丁。Go 没有现成的 XML 比较库。
+- `diffXml` 给出把旧文档改成新文档的 RFC 5261（XML Patch）补丁：根元素 `<diff>` 下的 add、replace、remove。元素与属性按命名空间与本地名比，不论前缀；属性不论顺序；命名空间声明本身、XML 声明、文档类型声明与根元素外的空白不比（RFC 5261 改不了序言）。`whitespace: ignore` 时只含空白的文本不比，补丁在改动的地方可能去掉它们。
+- 子节点按序列比（与段落级相同的比法），名字相同的元素在里面改，文本、注释、处理指令整个替换，根元素改了名字整个替换。选择器只用名字与位置（`doc/item[3]/text()`），不用按值的条件；一个父元素的子节点从最后一处改动往前改，前面兄弟的位置在轮到它们之前不变。补丁里先加新节点、再删旧节点，并先删旧的文本，任何时候都不会有两个文本节点挨着（挨着的文本会被合并，见 RFC 5261 4.3.5）。新加的节点按新文档写，它们从外面继承的命名空间用补丁自己的前缀，应用的一方按 RFC 5261 4.2.3 换成目标里的前缀。
+- `applyXmlPatch` 执行 RFC 5261 的补丁：选择器是它第 8 节的 XPath 子集（名字、`*`、位置、属性值、子元素值、`.` 的值、`text()`、`comment()`、`processing-instruction()`、`@`、`namespace::`、`id()`），`id()` 认 `xml:id`。有一步失败，文档不改，结果给出第几步与 RFC 5261 5.1 节的错误名（另加 `invalid_document`：文档本身不是合规的 XML）。目标里没有补丁所用命名空间的声明时，加进来的元素自己声明它（照 dnault/xml-patch 的做法），不报错。
+- 打好补丁的文档重新写出：序言照原样；属性按原来的顺序、用双引号；没有子节点的元素写成 `<a/>`；CDATA 与字符引用写成转义的文本（转义照 Canonical XML）。文档是 Unicode 字符串，XML 声明里的编码不起作用；五个预定义实体以外的实体使文档不合规（encoding/xml 不读 DTD）。
+- 用例：RFC 5261 附录 A 全部 18 例（A.5 与 A.16 的空白照第 4.3.5、4.5.6 节的合并规则，附录的空白与它们不一致），dnault/xml-patch 的回归用例里用 RFC 5261 选择器的部分，契约规则的用例；结果写法与来源不同的，生成脚本用 lxml 按带注释的 Canonical XML 核对相同。另有一个随机生成文档对的测试：diffXml 的补丁经 applyXmlPatch 后与新文档相同。
+- 只有自己的代码：Go 没有 XML 比较或 RFC 5261 的库；Python 的 xmldiff 3.0 是另一种模型（命名空间声明算改动，默认去掉空白文本，不看根元素外的注释），输出它自己的动作列表，在差异用例上与这里“相同或不同”的判断只在这三点上不一致，不能当候选。
 
 ## 性能目标
 
@@ -61,7 +66,7 @@
 
 测量：Go 1.27.4，性能电源模式，gearbench v0.7.0 两轮，每轮每个候选 5 次取中位数；两轮之间各候选相差最多约 12%（gomodules.xyz/jsonpatch），其余不到 7%，量时机器上别的程序占着约 1.4 核。相差不到约四分之一的不算证据。候选库出了新版本、或者要比新的库时复测。
 
-用例的参照输出由 `bench/results/2026-12-05-cases/` 里的脚本生成：文本用 diff-match-patch 20241021 的 Python 版（`text_inputs.py`、`text_cases.py`、`assemble_text.py`，长文档 `long_inputs.py`、`assemble_long.py`）；JSON Patch 的应用取 json-patch-tests（`jpt_cases.py`），出错用例的 index 与 problem 取自 Gear 的结果、逐条对照上游的出错说明核对过（`fill_jpt.py`、`verify-errors.txt`）；`json_cases.py` 写 RFC 的例子与契约的规则。
+用例的参照输出由 `bench/results/2026-12-05-cases/` 里的脚本生成：文本用 diff-match-patch 20241021 的 Python 版（`text_inputs.py`、`text_cases.py`、`assemble_text.py`，长文档 `long_inputs.py`、`assemble_long.py`）；JSON Patch 的应用取 json-patch-tests（`jpt_cases.py`），出错用例的 index 与 problem 取自 Gear 的结果、逐条对照上游的出错说明核对过（`fill_jpt.py`、`verify-errors.txt`）；`json_cases.py` 写 RFC 的例子与契约的规则；XML 的用例由 `xml_cases.py` 写，要在装了 lxml 的 Python 里用 `-I` 跑（`pip install xmldiff` 会带上 lxml）。
 
 ## 版本
 

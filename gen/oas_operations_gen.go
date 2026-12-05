@@ -8,6 +8,8 @@ type OperationName = string
 const (
 	ApplyJsonPatchOperation  OperationName = "ApplyJsonPatch"
 	ApplyMergePatchOperation OperationName = "ApplyMergePatch"
+	ApplyXmlPatchOperation   OperationName = "ApplyXmlPatch"
 	DiffJsonOperation        OperationName = "DiffJson"
 	DiffTextOperation        OperationName = "DiffText"
+	DiffXmlOperation         OperationName = "DiffXml"
 )

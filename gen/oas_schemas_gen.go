@@ -527,6 +527,52 @@ func (o OptTextDiffRequestWhitespace) Or(d TextDiffRequestWhitespace) TextDiffRe
 	return d
 }
 
+// NewOptXmlDiffRequestWhitespace returns new OptXmlDiffRequestWhitespace with value set to v.
+func NewOptXmlDiffRequestWhitespace(v XmlDiffRequestWhitespace) OptXmlDiffRequestWhitespace {
+	return OptXmlDiffRequestWhitespace{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptXmlDiffRequestWhitespace is optional XmlDiffRequestWhitespace.
+type OptXmlDiffRequestWhitespace struct {
+	Value XmlDiffRequestWhitespace
+	Set   bool
+}
+
+// IsSet returns true if OptXmlDiffRequestWhitespace was set.
+func (o OptXmlDiffRequestWhitespace) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptXmlDiffRequestWhitespace) Reset() {
+	var v XmlDiffRequestWhitespace
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptXmlDiffRequestWhitespace) SetTo(v XmlDiffRequestWhitespace) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptXmlDiffRequestWhitespace) Get() (v XmlDiffRequestWhitespace, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptXmlDiffRequestWhitespace) Or(d XmlDiffRequestWhitespace) XmlDiffRequestWhitespace {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // Ref: #/components/schemas/Problem
 type Problem struct {
 	Type   string `json:"type"`
@@ -900,4 +946,209 @@ func (s *TextSegmentOp) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+// Ref: #/components/schemas/XmlDiffRequest
+type XmlDiffRequest struct {
+	Old string `json:"old"`
+	New string `json:"new"`
+	// Exact: every text node is compared. ignore: text nodes of white space only are not compared; the
+	// patch may remove them where it changes the nodes around them.
+	Whitespace OptXmlDiffRequestWhitespace `json:"whitespace"`
+}
+
+// GetOld returns the value of Old.
+func (s *XmlDiffRequest) GetOld() string {
+	return s.Old
+}
+
+// GetNew returns the value of New.
+func (s *XmlDiffRequest) GetNew() string {
+	return s.New
+}
+
+// GetWhitespace returns the value of Whitespace.
+func (s *XmlDiffRequest) GetWhitespace() OptXmlDiffRequestWhitespace {
+	return s.Whitespace
+}
+
+// SetOld sets the value of Old.
+func (s *XmlDiffRequest) SetOld(val string) {
+	s.Old = val
+}
+
+// SetNew sets the value of New.
+func (s *XmlDiffRequest) SetNew(val string) {
+	s.New = val
+}
+
+// SetWhitespace sets the value of Whitespace.
+func (s *XmlDiffRequest) SetWhitespace(val OptXmlDiffRequestWhitespace) {
+	s.Whitespace = val
+}
+
+// Exact: every text node is compared. ignore: text nodes of white space only are not compared; the
+// patch may remove them where it changes the nodes around them.
+type XmlDiffRequestWhitespace string
+
+const (
+	XmlDiffRequestWhitespaceExact  XmlDiffRequestWhitespace = "exact"
+	XmlDiffRequestWhitespaceIgnore XmlDiffRequestWhitespace = "ignore"
+)
+
+// AllValues returns all XmlDiffRequestWhitespace values.
+func (XmlDiffRequestWhitespace) AllValues() []XmlDiffRequestWhitespace {
+	return []XmlDiffRequestWhitespace{
+		XmlDiffRequestWhitespaceExact,
+		XmlDiffRequestWhitespaceIgnore,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s XmlDiffRequestWhitespace) MarshalText() ([]byte, error) {
+	switch s {
+	case XmlDiffRequestWhitespaceExact:
+		return []byte(s), nil
+	case XmlDiffRequestWhitespaceIgnore:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *XmlDiffRequestWhitespace) UnmarshalText(data []byte) error {
+	switch XmlDiffRequestWhitespace(data) {
+	case XmlDiffRequestWhitespaceExact:
+		*s = XmlDiffRequestWhitespaceExact
+		return nil
+	case XmlDiffRequestWhitespaceIgnore:
+		*s = XmlDiffRequestWhitespaceIgnore
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/XmlDiffResult
+type XmlDiffResult struct {
+	// The patch document; absent when there is a problem.
+	Patch OptString `json:"patch"`
+	// Why there is no patch. The set may grow: clients treat a value they do not know as "no patch".
+	// invalid_old, invalid_new: that document is not a well-formed XML document with well-formed
+	// namespaces.
+	Problem OptString `json:"problem"`
+}
+
+// GetPatch returns the value of Patch.
+func (s *XmlDiffResult) GetPatch() OptString {
+	return s.Patch
+}
+
+// GetProblem returns the value of Problem.
+func (s *XmlDiffResult) GetProblem() OptString {
+	return s.Problem
+}
+
+// SetPatch sets the value of Patch.
+func (s *XmlDiffResult) SetPatch(val OptString) {
+	s.Patch = val
+}
+
+// SetProblem sets the value of Problem.
+func (s *XmlDiffResult) SetProblem(val OptString) {
+	s.Problem = val
+}
+
+// Ref: #/components/schemas/XmlPatchRequest
+type XmlPatchRequest struct {
+	Document string `json:"document"`
+	Patch    string `json:"patch"`
+}
+
+// GetDocument returns the value of Document.
+func (s *XmlPatchRequest) GetDocument() string {
+	return s.Document
+}
+
+// GetPatch returns the value of Patch.
+func (s *XmlPatchRequest) GetPatch() string {
+	return s.Patch
+}
+
+// SetDocument sets the value of Document.
+func (s *XmlPatchRequest) SetDocument(val string) {
+	s.Document = val
+}
+
+// SetPatch sets the value of Patch.
+func (s *XmlPatchRequest) SetPatch(val string) {
+	s.Patch = val
+}
+
+// Ref: #/components/schemas/XmlPatchResult
+type XmlPatchResult struct {
+	Ok bool `json:"ok"`
+	// The patched document; present when ok.
+	Document OptString `json:"document"`
+	// The operation that failed, from 0; present when the problem is one operation's.
+	Index OptInt `json:"index"`
+	// Why the patch does not apply; present when not ok. The set may grow: clients treat a value they do
+	// not know as "the patch does not apply". Except invalid_document, these are the error elements of RFC
+	// 5261 section 5.1. invalid_document: the document is not well-formed XML with well-formed namespaces.
+	// invalid_diff_format: the patch is not, or its root holds text, or an operation lacks sel or has an
+	// attribute it does not take. invalid_patch_directive: an element other than add, replace and remove;
+	// or ws on an attribute, a namespace declaration or a text node. invalid_attribute_value: sel, type,
+	// pos or ws is not one RFC 5261 allows; type and pos together; or an added attribute exists already.
+	// unlocated_node: sel finds no node or more than one (namespace::p finds only a declaration made on
+	// that element itself). invalid_node_types: the content does not fit what sel found: one node of the
+	// same kind to replace an element, comment or processing instruction, only text for an attribute, a
+	// namespace or a text node; or add without type or with pos prepend at a node that is not an element.
+	// invalid_namespace_prefix: a prefix in sel or type the patch does not declare; a namespace
+	// declaration added for a prefix the element declares already, or for xml or xmlns; a declaration
+	// removed while a name in its scope uses it. invalid_namespace_uri: a namespace declaration added or
+	// replaced with an empty name. invalid_root_element_operation: the root element removed, or anything
+	// other than comments and processing instructions added beside it. invalid_whitespace_directive: ws
+	// names a side with no white-space text node next to the node.
+	Problem OptString `json:"problem"`
+}
+
+// GetOk returns the value of Ok.
+func (s *XmlPatchResult) GetOk() bool {
+	return s.Ok
+}
+
+// GetDocument returns the value of Document.
+func (s *XmlPatchResult) GetDocument() OptString {
+	return s.Document
+}
+
+// GetIndex returns the value of Index.
+func (s *XmlPatchResult) GetIndex() OptInt {
+	return s.Index
+}
+
+// GetProblem returns the value of Problem.
+func (s *XmlPatchResult) GetProblem() OptString {
+	return s.Problem
+}
+
+// SetOk sets the value of Ok.
+func (s *XmlPatchResult) SetOk(val bool) {
+	s.Ok = val
+}
+
+// SetDocument sets the value of Document.
+func (s *XmlPatchResult) SetDocument(val OptString) {
+	s.Document = val
+}
+
+// SetIndex sets the value of Index.
+func (s *XmlPatchResult) SetIndex(val OptInt) {
+	s.Index = val
+}
+
+// SetProblem sets the value of Problem.
+func (s *XmlPatchResult) SetProblem(val OptString) {
+	s.Problem = val
 }

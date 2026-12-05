@@ -194,6 +194,11 @@ func TestRejectedRequests(t *testing.T) {
 		{"no new", "/json/diff", map[string]any{"old": 1}},
 		{"unknown format", "/json/diff", map[string]any{"old": 1, "new": 2, "format": "xml-patch"}},
 		{"no patch", "/json/merge", map[string]any{"document": 1}},
+		{"no new", "/xml/diff", map[string]any{"old": "<a/>"}},
+		{"too long", "/xml/diff", map[string]any{"old": strings.Repeat("a", 1000001), "new": "<a/>"}},
+		{"unknown whitespace", "/xml/diff", map[string]any{"old": "<a/>", "new": "<a/>", "whitespace": "collapse"}},
+		{"document not a string", "/xml/patch", map[string]any{"document": map[string]any{}, "patch": "<diff/>"}},
+		{"no patch", "/xml/patch", map[string]any{"document": "<a/>"}},
 	}
 	for _, c := range cases {
 		code, ct, body := post(t, s.URL+c.path, c.body)
