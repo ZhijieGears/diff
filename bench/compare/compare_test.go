@@ -19,12 +19,17 @@ type caseFile struct {
 
 func load(tb testing.TB, p Part) []map[string]any {
 	tb.Helper()
-	b, err := os.ReadFile(filepath.Join("..", "..", "tests", "cases", p.File))
+	b, err := os.ReadFile(filepath.Join("..", "..", p.File))
 	if err != nil {
 		tb.Fatal(err)
 	}
 	var f caseFile
-	if err := json.Unmarshal(b, &f); err != nil {
+	if strings.HasPrefix(p.File, "bench/inputs/") {
+		f.Cases, err = inputCases(b)
+	} else {
+		err = json.Unmarshal(b, &f)
+	}
+	if err != nil {
 		tb.Fatal(err)
 	}
 	var out []map[string]any

@@ -100,6 +100,37 @@ functions:
       candidates:
         - {own: true, lang: go, cases: 16/16, ns: [2539, 2492], cpu: [3431, 3381], alloc: [2858, 2858], mem: [368384, 370512], chosen: true}
         - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 16/16, ns: [2658, 2595], cpu: [3090, 3024], alloc: [1267, 1267], mem: [109336, 109528], why: 用例全对，耗时相当，分配少约 55%；与 JSON Patch 共用同一套 JSON 值的代码更一致，用它要多一个依赖}
+    - part: 长 JSON 文档的 JSON Patch 生成
+      status: 进行中
+      note: 生成的一份 200 条订单记录的 JSON（约 80 KB）的两版：约 2% 删去、2% 新增、8% 改状态、4% 加明细行、2% 加字段（bench/inputs/json-long.json）
+      refs:
+        - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
+      candidates:
+        - {own: true, lang: go, cases: 1/1}
+        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 1/1, note: 数组按下标比，补丁 2746 条操作、约 180 KB（自己的与 LCS 选项是 40 条、约 4 KB）}
+        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 1/1}
+        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, cases: 1/1, note: 数组按下标比，补丁 2746 条操作、约 180 KB}
+    - part: 长 JSON 文档的 JSON Patch 应用
+      status: 进行中
+      refs:
+        - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
+      candidates:
+        - {own: true, lang: go, cases: 1/1}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 1/1}
+    - part: 长 JSON 文档的 Merge Patch 生成
+      status: 进行中
+      refs:
+        - {title: RFC 7396 JSON Merge Patch, url: https://www.rfc-editor.org/rfc/rfc7396}
+      candidates:
+        - {own: true, lang: go, cases: 1/1}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 1/1}
+    - part: 长 JSON 文档的 Merge Patch 应用
+      status: 进行中
+      refs:
+        - {title: RFC 7396 JSON Merge Patch, url: https://www.rfc-editor.org/rfc/rfc7396}
+      candidates:
+        - {own: true, lang: go, cases: 1/1}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 1/1}
     - part: XML 的语义差异
       status: 未开始
       note: 计划：属性不论顺序、命名空间按 URI 而不按前缀、可忽略只含空白的文本，子元素按序列比；差异写成 RFC 5261 的补丁

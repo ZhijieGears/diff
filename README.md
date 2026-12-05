@@ -56,6 +56,7 @@
 - JSON Patch 的生成：四个候选都能得出正确的补丁，耗时都在波动之内（约 4.2–5.0 µs），`wI2L/jsondiff` 分配少约 40%；用自己的，因为契约定了补丁的写法（操作的次序、数组按序列比、数按值比），现成的库写法各不相同。
 - JSON Patch 的应用：`evanphx/json-patch` 错 7 个（替换整个文档、`/-1` 这类下标、空名字的成员、缺 value 的 test、前导零的下标），慢约 20%。
 - Merge Patch：生成时 `evanphx/json-patch` 不认非对象的文档、对写不出的 null 不报，错 3 个；应用时两者都对、耗时相当，它分配少约 55%，用自己的是因为与 JSON Patch 共用同一套 JSON 值的代码，不多一个依赖。
+- 长 JSON 文档（`bench/inputs/json-long.json`，200 条订单记录、约 80 KB 的两版，由 `bench/results/2026-12-05-cases/json_long.py` 生成，补丁也由它写出）只用来比性能，正确与否看“改出来是不是新版”。还没有测量；功能试跑时看到：`wI2L/jsondiff` 默认与 `gomodules.xyz/jsonpatch` 的数组按下标比，补丁有 2746 条操作、约 180 KB，自己的与 jsondiff 的 LCS 选项是 40 条、约 4 KB。
 - 常驻内存：每个候选的程序都比基线多约 100 KiB 的用例数据（基线不读用例）；自己的代码另有约 230 KiB 来自包里的文本比较（uniseg 的表），JSON 的候选 `evanphx/json-patch` 只多约 10 KiB。这是整个包的，不随调用增长。
 - 没有比的：`hexops/gotextdiff` 已归档，由 go-udiff 接续；Rust 的 `similar` 要经 cgo 或 WASM 调，identifier 的语言比较已量出同一算法 Go 与 Rust 在波动之内、跨边界还要多花，这里没有理由另作一次。
 
