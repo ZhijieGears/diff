@@ -175,13 +175,13 @@ func charCandidates() []Candidate {
 }
 
 var textParts = []Part{
-	{"段落级比对", "diff-text.json", granularity("paragraph"), minimal(ops.Paragraphs), paragraphCandidates(), nil},
-	{"词级比对", "diff-text.json", granularity("word"), minimal(ops.Words), wordCandidates(), nil},
-	{"字级比对", "diff-text.json", granularity("char"), wantExact, charCandidates(), nil},
-	{"忽略空白、大小写与全半角", "diff-text.json", ignores, wantExact, []Candidate{{Own, ownExact, "own"}}, nil},
-	{"长文档的段落级比对", "diff-text-long.json", granularity("paragraph"), minimal(ops.Paragraphs), paragraphCandidates(), nil},
-	{"长文档的词级比对", "diff-text-long.json", granularity("word"), minimal(ops.Words), wordCandidates(), nil},
-	{"长文档的字级比对", "diff-text-long.json", granularity("char"), wantExact, charCandidates(), nil},
+	{"段落级比对", "tests/cases/diff-text.json", granularity("paragraph"), minimal(ops.Paragraphs), paragraphCandidates(), nil},
+	{"词级比对", "tests/cases/diff-text.json", granularity("word"), minimal(ops.Words), wordCandidates(), nil},
+	{"字级比对", "tests/cases/diff-text.json", granularity("char"), wantExact, charCandidates(), nil},
+	{"忽略空白、大小写与全半角", "tests/cases/diff-text.json", ignores, wantExact, []Candidate{{Own, ownExact, "own"}}, nil},
+	{"长文档的段落级比对", "tests/cases/diff-text-long.json", granularity("paragraph"), minimal(ops.Paragraphs), paragraphCandidates(), nil},
+	{"长文档的词级比对", "tests/cases/diff-text-long.json", granularity("word"), minimal(ops.Words), wordCandidates(), nil},
+	{"长文档的字级比对", "tests/cases/diff-text-long.json", granularity("char"), wantExact, charCandidates(), nil},
 }
 
 var Parts = slices.Concat(textParts, jsonParts, xmlParts)

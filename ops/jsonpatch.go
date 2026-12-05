@@ -222,19 +222,19 @@ func applyOp(doc any, p patchOp) (any, error) {
 	}
 	switch p.op {
 	case "add":
-		return add(doc, toks, clone(p.value))
+		return add(doc, toks, p.value)
 	case "remove":
 		doc, _, err = remove(doc, toks)
 		return doc, err
 	case "replace":
 		if len(toks) == 0 {
-			return clone(p.value), nil
+			return p.value, nil
 		}
 		return update(doc, toks, func(parent any, tok string) (any, error) {
 			switch x := parent.(type) {
 			case *object:
 				if _, ok := x.get(tok); ok {
-					x.vals[tok] = clone(p.value)
+					x.vals[tok] = p.value
 					return x, nil
 				}
 			case []any:
@@ -242,7 +242,7 @@ func applyOp(doc any, p patchOp) (any, error) {
 				if err != nil {
 					return nil, err
 				}
-				x[i] = clone(p.value)
+				x[i] = p.value
 				return x, nil
 			}
 			return nil, patchError(PatchPathMissing)
@@ -288,7 +288,6 @@ func ApplyJSONPatch(document []byte, ops [][]byte) (PatchResult, error) {
 	if err != nil {
 		return PatchResult{}, err
 	}
-	doc = clone(doc)
 	for i, raw := range ops {
 		p, err := parseOp(raw)
 		if err == nil {

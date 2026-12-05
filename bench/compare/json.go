@@ -175,27 +175,67 @@ func checkDocument(_ map[string]any, out string) string {
 }
 
 var jsonParts = []Part{
-	{"JSON Patch 的生成", "diff-json.json", not(isMerge), newWant, []Candidate{
+	{"JSON Patch 的生成", "tests/cases/diff-json.json", not(isMerge), newWant, []Candidate{
 		{Own, generated(OwnJSONPatch), "own"},
 		{"wI2L/jsondiff", generated(WI2LPatch), "wi2l-jsondiff"},
 		{"wI2L/jsondiff LCS", generated(WI2LPatchLCS), "wi2l-jsondiff"},
 		{"gomodules.xyz/jsonpatch", generated(GomodulesPatch), "gomodules-jsonpatch"},
 	}, checkPatch},
-	{"JSON Patch 的应用", "apply-json-patch.json", all, patchedWant, []Candidate{
+	{"JSON Patch 的应用", "tests/cases/apply-json-patch.json", all, patchedWant, []Candidate{
 		{Own, ownApplied, "own"},
 		{"evanphx/json-patch", evanphxApplied, "evanphx-json-patch"},
 	}, checkDocument},
-	{"JSON Merge Patch 的生成", "diff-json.json", isMerge, newWant, []Candidate{
+	{"JSON Merge Patch 的生成", "tests/cases/diff-json.json", isMerge, newWant, []Candidate{
 		{Own, ownMergeGenerated, "own"},
 		{"evanphx/json-patch", evanphxMergeGenerated, "evanphx-json-patch"},
 	}, checkMerge},
-	{"JSON Merge Patch 的应用", "apply-merge-patch.json", all, func(c map[string]any) string { return canonical(res(c)["document"]) }, []Candidate{
+	{"JSON Merge Patch 的应用", "tests/cases/apply-merge-patch.json", all, func(c map[string]any) string { return canonical(res(c)["document"]) }, []Candidate{
+		{Own, ownMergeApplied, "own"},
+		{"evanphx/json-patch", evanphxMergeApplied, "evanphx-json-patch"},
+	}, checkDocument},
+	{"长 JSON 文档的 JSON Patch 生成", "bench/inputs/json-long.json", both(operation("diffJson"), not(isMerge)), newWant, []Candidate{
+		{Own, generated(OwnJSONPatch), "own"},
+		{"wI2L/jsondiff", generated(WI2LPatch), "wi2l-jsondiff"},
+		{"wI2L/jsondiff LCS", generated(WI2LPatchLCS), "wi2l-jsondiff"},
+		{"gomodules.xyz/jsonpatch", generated(GomodulesPatch), "gomodules-jsonpatch"},
+	}, checkPatch},
+	{"长 JSON 文档的 JSON Patch 应用", "bench/inputs/json-long.json", operation("applyJsonPatch"), patchedWant, []Candidate{
+		{Own, ownApplied, "own"},
+		{"evanphx/json-patch", evanphxApplied, "evanphx-json-patch"},
+	}, checkDocument},
+	{"长 JSON 文档的 Merge Patch 生成", "bench/inputs/json-long.json", both(operation("diffJson"), isMerge), newWant, []Candidate{
+		{Own, ownMergeGenerated, "own"},
+		{"evanphx/json-patch", evanphxMergeGenerated, "evanphx-json-patch"},
+	}, checkMerge},
+	{"长 JSON 文档的 Merge Patch 应用", "bench/inputs/json-long.json", operation("applyMergePatch"), func(c map[string]any) string { return canonical(res(c)["document"]) }, []Candidate{
 		{Own, ownMergeApplied, "own"},
 		{"evanphx/json-patch", evanphxMergeApplied, "evanphx-json-patch"},
 	}, checkDocument},
 }
 
+func both(f, g func(map[string]any) bool) func(map[string]any) bool {
+	return func(c map[string]any) bool { return f(c) && g(c) }
+}
+
 func all(map[string]any) bool { return true }
+
+func operation(name string) func(map[string]any) bool {
+	return func(c map[string]any) bool { return c["operation"] == name }
+}
+
+func inputCases(b []byte) ([]map[string]any, error) {
+	var raw map[string]any
+	if err := json.Unmarshal(b, &raw); err != nil {
+		return nil, err
+	}
+	old, new := raw["old"], raw["new"]
+	return []map[string]any{
+		{"operation": "diffJson", "request": map[string]any{"old": old, "new": new}},
+		{"operation": "diffJson", "request": map[string]any{"old": old, "new": new, "format": "merge-patch"}},
+		{"operation": "applyJsonPatch", "request": map[string]any{"document": old, "patch": raw["json_patch"]}, "result": map[string]any{"ok": true, "document": new}},
+		{"operation": "applyMergePatch", "request": map[string]any{"document": old, "patch": raw["merge_patch"]}, "result": map[string]any{"document": new}},
+	}, nil
+}
 
 func not(f func(map[string]any) bool) func(map[string]any) bool {
 	return func(c map[string]any) bool { return !f(c) }

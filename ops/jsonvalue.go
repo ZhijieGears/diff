@@ -3,11 +3,13 @@ package ops
 import (
 	"bytes"
 	"encoding/json"
+	"encoding/json/jsontext"
 	"errors"
 	"io"
 	"slices"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 )
 
 type object struct {
@@ -45,59 +47,72 @@ func (o *object) remove(k string) {
 var (
 	errTrailing = errors.New("data after the JSON value")
 	errNotJSON  = errors.New("an object member name is not a string")
+	errSyntax   = errors.New("a JSON value expected")
 )
 
 func parseJSON(b []byte) (any, error) {
-	d := json.NewDecoder(bytes.NewReader(b))
-	d.UseNumber()
+	// Go 1.27.4 encoding/json NewDecoder uses these options: duplicate member names allowed, invalid UTF-8 replaced.
+	d := jsontext.NewDecoder(bytes.NewBuffer(b), json.DefaultOptionsV1())
 	v, err := parseValue(d)
 	if err != nil {
 		return nil, err
 	}
-	if _, err := d.Token(); !errors.Is(err, io.EOF) {
+	if _, err := d.ReadToken(); !errors.Is(err, io.EOF) {
 		return nil, errTrailing
 	}
 	return v, nil
 }
 
-func parseValue(d *json.Decoder) (any, error) {
-	t, err := d.Token()
+func parseValue(d *jsontext.Decoder) (any, error) {
+	t, err := d.ReadToken()
 	if err != nil {
 		return nil, err
 	}
-	switch t {
-	case json.Delim('{'):
+	switch t.Kind() {
+	case '{':
 		o := newObject()
-		for d.More() {
-			t, err := d.Token()
+		for d.PeekKind() != '}' {
+			t, err := d.ReadToken()
 			if err != nil {
 				return nil, err
 			}
-			k, ok := t.(string)
-			if !ok {
+			if t.Kind() != '"' {
 				return nil, errNotJSON
 			}
+			k := t.String()
 			v, err := parseValue(d)
 			if err != nil {
 				return nil, err
 			}
 			o.set(k, v)
 		}
-		_, err := d.Token()
+		_, err := d.ReadToken()
 		return o, err
-	case json.Delim('['):
+	case '[':
 		a := []any{}
-		for d.More() {
+		for d.PeekKind() != ']' {
 			v, err := parseValue(d)
 			if err != nil {
 				return nil, err
 			}
 			a = append(a, v)
 		}
-		_, err := d.Token()
+		_, err := d.ReadToken()
 		return a, err
+	case 'n':
+		return nil, nil
+	case 'f':
+		return false, nil
+	case 't':
+		return true, nil
+	case '0':
+		return json.Number(t.String()), nil
+	case '"':
+		return t.String(), nil
+	case jsontext.KindInvalid, '}', ']':
 	}
-	return t, nil
+	// Go 1.27.4 jsontext ReadToken reports a syntax error instead of an end delimiter where a value belongs.
+	return nil, errSyntax
 }
 
 func encodeJSON(v any) []byte {
@@ -107,8 +122,29 @@ func encodeJSON(v any) []byte {
 }
 
 func writeString(b *bytes.Buffer, s string) {
+	if plainString(s) {
+		b.WriteByte('"')
+		b.WriteString(s)
+		b.WriteByte('"')
+		return
+	}
 	e, _ := json.Marshal(s)
 	b.Write(e)
+}
+
+// Go 1.27.4 json.Marshal writes a string unchanged between quotes unless it has to escape control
+// characters, '"', '\\', the HTML characters '<', '>' and '&', U+2028 and U+2029, and replaces invalid UTF-8.
+func plainString(s string) bool {
+	ascii := true
+	for i := 0; i < len(s); i++ {
+		switch c := s[i]; {
+		case c < 0x20, c == '"', c == '\\', c == '<', c == '>', c == '&':
+			return false
+		case c >= utf8.RuneSelf:
+			ascii = false
+		}
+	}
+	return ascii || utf8.ValidString(s) && !strings.ContainsRune(s, '\u2028') && !strings.ContainsRune(s, '\u2029')
 }
 
 func writeJSON(b *bytes.Buffer, v any) {
