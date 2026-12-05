@@ -73,64 +73,64 @@ functions:
         - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
         - {title: RFC 6901 JSON Pointer, url: https://www.rfc-editor.org/rfc/rfc6901}
       candidates:
-        - {own: true, lang: go, cases: 12/12, ns: [4503, 4452], cpu: [5600, 5546], alloc: [3778, 3778], mem: [368384, 370512], chosen: true}
-        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 12/12, ns: [4369, 4276], cpu: [5102, 4973], alloc: [2174, 2174], mem: [360104, 360264], why: 用例全对，耗时相当（快约 4%，在波动之内），分配少约 40%；补丁的写法（操作的次序）不是契约定的那一种，数也不按值比}
-        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 12/12, ns: [4203, 4235], cpu: [4873, 4899], alloc: [2107, 2107], mem: [360104, 360264], note: 数组按最长公共子序列比（LCS 选项）, why: 同上，快约 6%，在波动之内}
-        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, cases: 12/12, ns: [5354, 4788], cpu: [6308, 5636], alloc: [2664, 2663], mem: [368240, 368720], why: 用例全对，慢约 10%；补丁的写法不是契约定的那一种}
+        - {own: true, lang: go, cases: 12/12, ns: [2613, 2548], cpu: [3310, 3209], alloc: [2925, 2925], mem: [362664, 368768], chosen: true}
+        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 12/12, ns: [4256, 4165], cpu: [4788, 4683], alloc: [2174, 2174], mem: [348408, 359880], why: 用例全对，耗时相当（快约 4%，在波动之内），分配少约 40%；补丁的写法（操作的次序）不是契约定的那一种，数也不按值比}
+        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 12/12, ns: [4128, 4085], cpu: [4650, 4587], alloc: [2107, 2107], mem: [348408, 359880], note: 数组按最长公共子序列比（LCS 选项）, why: 同上，快约 6%，在波动之内}
+        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, cases: 12/12, ns: [4572, 4609], cpu: [5222, 5260], alloc: [2664, 2664], mem: [373416, 362856], why: 用例全对，慢约 10%；补丁的写法不是契约定的那一种}
     - part: JSON Patch 的应用
       status: 已发布
       refs:
         - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
         - {title: json-patch-tests 2a928f9（用例）, url: https://github.com/json-patch/json-patch-tests}
       candidates:
-        - {own: true, lang: go, cases: 113/113, ns: [3859, 3830], cpu: [5136, 5042], alloc: [3130, 3130], mem: [368384, 370512], chosen: true}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 106/113, ns: [4619, 4672], cpu: [5415, 5475], alloc: [1795, 1795], mem: [109336, 109528], why: 错 7 个（替换整个文档、/-1 这类下标、空名字的成员、缺 value 的 test、前导零的下标），慢约 20%}
+        - {own: true, lang: go, cases: 113/113, ns: [2529, 2534], cpu: [3196, 3222], alloc: [2138, 2138], mem: [362664, 368768], chosen: true}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 106/113, ns: [4410, 4448], cpu: [5005, 5039], alloc: [1795, 1795], mem: [103696, 103520], why: 错 7 个（替换整个文档、/-1 这类下标、空名字的成员、缺 value 的 test、前导零的下标），慢约 20%}
     - part: JSON Merge Patch 的生成
       status: 已发布
       note: 用例只比“用生成的补丁改旧文档得到新文档”，新文档里对象有 null 成员时要报 null_value
       refs:
         - {title: RFC 7396 JSON Merge Patch, url: https://www.rfc-editor.org/rfc/rfc7396}
       candidates:
-        - {own: true, lang: go, cases: 6/6, ns: [2553, 2533], cpu: [3449, 3392], alloc: [2942, 2942], mem: [368384, 370512], chosen: true}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 3/6, ns: [2400, 2443], cpu: [2986, 3042], alloc: [1839, 1839], mem: [109336, 109528], why: 错 3 个：不认非对象的文档，对写不出的 null 不报}
+        - {own: true, lang: go, cases: 6/6, ns: [1665, 1691], cpu: [2214, 2249], alloc: [2315, 2315], mem: [362664, 368768], chosen: true}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 3/6, ns: [2346, 2316], cpu: [2764, 2749], alloc: [1839, 1839], mem: [103696, 103520], why: 错 3 个：不认非对象的文档，对写不出的 null 不报}
     - part: JSON Merge Patch 的应用
       status: 已发布
       refs:
         - {title: RFC 7396 JSON Merge Patch（第 3 节与附录 A 的用例）, url: https://www.rfc-editor.org/rfc/rfc7396}
       candidates:
-        - {own: true, lang: go, cases: 16/16, ns: [2539, 2492], cpu: [3431, 3381], alloc: [2858, 2858], mem: [368384, 370512], chosen: true}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 16/16, ns: [2658, 2595], cpu: [3090, 3024], alloc: [1267, 1267], mem: [109336, 109528], why: 用例全对，耗时相当，分配少约 55%；与 JSON Patch 共用同一套 JSON 值的代码更一致，用它要多一个依赖}
+        - {own: true, lang: go, cases: 16/16, ns: [1330, 1319], cpu: [1792, 1777], alloc: [1857, 1857], mem: [362664, 368768], chosen: true}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 16/16, ns: [2556, 2566], cpu: [2883, 2895], alloc: [1267, 1267], mem: [103696, 103520], why: 用例全对，耗时相当，分配少约 55%；与 JSON Patch 共用同一套 JSON 值的代码更一致，用它要多一个依赖}
     - part: 长 JSON 文档的 JSON Patch 生成
       status: 进行中
       note: 生成的一份 200 条订单记录的 JSON（约 80 KB）的两版：约 2% 删去、2% 新增、8% 改状态、4% 加明细行、2% 加字段（bench/inputs/json-long.json）
       refs:
         - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
       candidates:
-        - {own: true, lang: go, cases: 1/1, ns: [4554355, 4601240], cpu: [6855820, 6890138], alloc: [2621350, 2621369], mem: [363224, 363224]}
-        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 1/1, ns: [6132719, 6160544], cpu: [8892508, 9032547], alloc: [3835513, 3877939], mem: [354416, 354768], note: 数组按下标比，补丁 2746 条操作、约 180 KB（自己的与 LCS 选项是 40 条、约 4 KB）}
-        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 1/1, ns: [5150835, 5091118], cpu: [6276004, 6226500], alloc: [1520453, 1520762], mem: [354416, 354768]}
-        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, cases: 1/1, ns: [6053713, 6102831], cpu: [8378179, 8486709], alloc: [3305273, 3310263], mem: [369200, 368832], note: 数组按下标比，补丁 2746 条操作、约 180 KB}
+        - {own: true, lang: go, cases: 1/1, ns: [2627685, 2626475], cpu: [4409562, 4627362], alloc: [1988089, 1988090], mem: [362664, 368768]}
+        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 1/1, ns: [6242235, 6291302], cpu: [9073311, 9104489], alloc: [3849541, 3834912], mem: [348408, 359880], note: 数组按下标比，补丁 2746 条操作、约 180 KB（自己的与 LCS 选项是 40 条、约 4 KB）}
+        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 1/1, ns: [5074610, 5197570], cpu: [6244074, 6364879], alloc: [1520709, 1520158], mem: [348408, 359880]}
+        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, cases: 1/1, ns: [6017100, 6042125], cpu: [8357372, 8463642], alloc: [3313682, 3319836], mem: [373416, 362856], note: 数组按下标比，补丁 2746 条操作、约 180 KB}
     - part: 长 JSON 文档的 JSON Patch 应用
       status: 进行中
       refs:
         - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
       candidates:
-        - {own: true, lang: go, cases: 1/1, ns: [2458180, 2464511], cpu: [3833729, 3872203], alloc: [1707061, 1707079], mem: [363224, 363224]}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [1482476, 1447982], cpu: [1807390, 1767641], alloc: [481472, 483032], mem: [98520, 98264]}
+        - {own: true, lang: go, cases: 1/1, ns: [1060178, 1043384], cpu: [1782727, 1789242], alloc: [913793, 913797], mem: [362664, 368768]}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [1475837, 1466205], cpu: [1795961, 1794251], alloc: [482845, 481767], mem: [103696, 103520]}
     - part: 长 JSON 文档的 Merge Patch 生成
       status: 进行中
       refs:
         - {title: RFC 7396 JSON Merge Patch, url: https://www.rfc-editor.org/rfc/rfc7396}
       candidates:
-        - {own: true, lang: go, cases: 1/1, ns: [2748271, 2719726], cpu: [4099516, 4042086], alloc: [1838478, 1838474], mem: [363224, 363224]}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [1942040, 1963143], cpu: [3313676, 3370520], alloc: [1629372, 1629958], mem: [98520, 98264]}
+        - {own: true, lang: go, cases: 1/1, ns: [1708211, 1703625], cpu: [2994305, 2972198], alloc: [1467766, 1467766], mem: [362664, 368768]}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [1956352, 1934689], cpu: [3386055, 3338733], alloc: [1627568, 1629308], mem: [103696, 103520]}
     - part: 长 JSON 文档的 Merge Patch 应用
       status: 进行中
       refs:
         - {title: RFC 7396 JSON Merge Patch, url: https://www.rfc-editor.org/rfc/rfc7396}
       candidates:
-        - {own: true, lang: go, cases: 1/1, ns: [3109143, 3195403], cpu: [4936041, 5065503], alloc: [2293035, 2293069], mem: [363224, 363224]}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [5168259, 5298454], cpu: [6633496, 6845731], alloc: [1929014, 1930025], mem: [98520, 98264]}
+        - {own: true, lang: go, cases: 1/1, ns: [1684075, 1633415], cpu: [2926365, 2825575], alloc: [1467348, 1467346], mem: [362664, 368768]}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [5373094, 5235376], cpu: [6846946, 6686639], alloc: [1929900, 1931132], mem: [103696, 103520]}
     - part: XML 的语义差异
       status: 未开始
       note: 计划：属性不论顺序、命名空间按 URI 而不按前缀、可忽略只含空白的文本，子元素按序列比；差异写成 RFC 5261 的补丁
