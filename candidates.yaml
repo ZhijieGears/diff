@@ -2,104 +2,104 @@ lang: go
 functions:
   "两版文档的文本比对：段落级、字级，忽略格式":
     - part: 段落级比对
-      status: 进行中
+      status: 已发布
       note: 用例只比“改动的段落数最少”（每段完整，拼回两版原文），最少的改法不止一种时不比放在哪；Rust 的 similar 没有比，理由见 README
       refs:
         - {title: "E. W. Myers, An O(ND) Difference Algorithm and Its Variations (Algorithmica 1, 1986)"}
         - {title: diff-match-patch 20241021（参照实现与用例）, url: https://github.com/google/diff-match-patch}
       candidates:
-        - {own: true, lang: go, cases: 6/6, ns: [2025, 2013], cpu: [2469, 2453], alloc: [2141, 2141], mem: [368384, 370512]}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 6/6, ns: [1839, 1812], cpu: [2146, 2110], alloc: [1421, 1421], mem: [374680, 368832]}
-        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 5/6, ns: [2273, 2230], cpu: [2991, 2922], alloc: [3237, 3237], mem: [379576, 384768]}
-        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 6/6, ns: [2132, 2116], cpu: [3285, 3261], alloc: [4731, 4731], mem: [363048, 368304]}
+        - {own: true, lang: go, cases: 6/6, ns: [2025, 2013], cpu: [2469, 2453], alloc: [2141, 2141], mem: [368384, 370512], chosen: true}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 6/6, ns: [1839, 1812], cpu: [2146, 2110], alloc: [1421, 1421], mem: [374680, 368832], why: 同一算法的 Go 移植，快约 10%，在“不到约四分之一不算证据”之内；字级在长文档上与参照不同，三种比法用同一份代码更一致，不为段落级单独引入}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 5/6, ns: [2273, 2230], cpu: [2991, 2922], alloc: [3237, 3237], mem: [379576, 384768], why: SequenceMatcher 不保证改动最少，错 1 个}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 6/6, ns: [2132, 2116], cpu: [3285, 3261], alloc: [4731, 4731], mem: [363048, 368304], why: 耗时相当，每次分配约 2 倍；与词级、字级不是同一套比法}
     - part: 词级比对
-      status: 进行中
+      status: 已发布
       note: 词按 UAX #29 切分（rivo/uniseg v0.4.7）；用例只比改动的词数最少
       refs:
         - {title: "Unicode Standard Annex #29, Unicode Text Segmentation", url: https://www.unicode.org/reports/tr29/}
         - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
       candidates:
-        - {own: true, lang: go, cases: 5/5, ns: [6480, 6550], cpu: [7716, 7741], alloc: [5538, 5538], mem: [368384, 370512]}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 5/5, ns: [6109, 6262], cpu: [7103, 7221], alloc: [4339, 4339], mem: [374680, 368832]}
-        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 5/5, ns: [7878, 7772], cpu: [9703, 9594], alloc: [8320, 8320], mem: [379576, 384768]}
+        - {own: true, lang: go, cases: 5/5, ns: [6480, 6550], cpu: [7716, 7741], alloc: [5538, 5538], mem: [368384, 370512], chosen: true}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 5/5, ns: [6109, 6262], cpu: [7103, 7221], alloc: [4339, 4339], mem: [374680, 368832], why: 耗时相当（约快 5%，在波动之内）；理由同段落级}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 5/5, ns: [7878, 7772], cpu: [9703, 9594], alloc: [8320, 8320], mem: [379576, 384768], why: 慢约 20%，长文档慢约 13 倍且改动不是最少}
     - part: 字级比对
-      status: 进行中
+      status: 已发布
       note: 照 diff-match-patch 先按行比、再在改动的行里按字比，并做语义整理；用例与它的结果逐段相同
       refs:
         - {title: diff-match-patch 20241021（参照实现与用例：testDiffMain、testDiffCleanupSemantic）, url: https://github.com/google/diff-match-patch}
       candidates:
-        - {own: true, lang: go, cases: 35/35, ns: [17582, 17436], cpu: [20005, 19836], alloc: [8491, 8492], mem: [368384, 370512]}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 35/35, ns: [20881, 20700], cpu: [23146, 23006], alloc: [7461, 7463], mem: [374680, 368832]}
-        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 20/35, ns: [9796, 10438], cpu: [12317, 13163], alloc: [8433, 8434], mem: [363048, 368304]}
+        - {own: true, lang: go, cases: 35/35, ns: [17582, 17436], cpu: [20005, 19836], alloc: [8491, 8492], mem: [368384, 370512], chosen: true}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 35/35, ns: [20881, 20700], cpu: [23146, 23006], alloc: [7461, 7463], mem: [374680, 368832], why: 慢约 18%；长文档上逐行预比对后的结果与参照 diff-match-patch 不同，还给出空片段}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 20/35, ns: [9796, 10438], cpu: [12317, 13163], alloc: [8433, 8434], mem: [363048, 368304], why: 快约 1.8 倍，但不做语义整理，错 15 个（20/35）}
     - part: 忽略空白、大小写与全半角
-      status: 进行中
+      status: 已发布
       note: 几个库都没有这些选项
       refs:
         - {title: Unicode CaseFolding.txt（简单折叠）, url: https://www.unicode.org/Public/UCD/latest/ucd/CaseFolding.txt}
         - {title: git diff --ignore-space-change 与 --ignore-all-space, url: https://git-scm.com/docs/git-diff}
       candidates:
-        - {own: true, lang: go, cases: 15/15, ns: [1433, 1419], cpu: [1643, 1625], alloc: [790, 790], mem: [368384, 370512]}
+        - {own: true, lang: go, cases: 15/15, ns: [1433, 1419], cpu: [1643, 1625], alloc: [790, 790], mem: [368384, 370512], chosen: true}
     - part: 长文档的段落级比对
-      status: 进行中
+      status: 已发布
       note: 一份 200 段、约 2 万字的中英文文本的两版
       refs:
         - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
       candidates:
-        - {own: true, lang: go, cases: 1/1, ns: [171787, 168705], cpu: [220815, 216460], alloc: [166985, 166985], mem: [368384, 370512]}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 1/1, ns: [206244, 204129], cpu: [277572, 275375], alloc: [223232, 223233], mem: [374680, 368832]}
-        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [230884, 225653], cpu: [322872, 311839], alloc: [287465, 287465], mem: [379576, 384768]}
-        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [151745, 141652], cpu: [178085, 163711], alloc: [88312, 88312], mem: [363048, 368304]}
+        - {own: true, lang: go, cases: 1/1, ns: [171787, 168705], cpu: [220815, 216460], alloc: [166985, 166985], mem: [368384, 370512], chosen: true}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 1/1, ns: [206244, 204129], cpu: [277572, 275375], alloc: [223232, 223233], mem: [374680, 368832], why: 慢约 20%}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [230884, 225653], cpu: [322872, 311839], alloc: [287465, 287465], mem: [379576, 384768], why: 慢约 33%，改动不保证最少（短用例错 1 个）}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [151745, 141652], cpu: [178085, 163711], alloc: [88312, 88312], mem: [363048, 368304], why: 快约 15%，在波动之内；理由同段落级}
     - part: 长文档的词级比对
-      status: 进行中
+      status: 已发布
       refs:
         - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
       candidates:
-        - {own: true, lang: go, cases: 1/1, ns: [5368103, 5478476], cpu: [7710779, 7864892], alloc: [5839075, 5839078], mem: [368384, 370512]}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 1/1, ns: [5090897, 5124657], cpu: [6768047, 6932070], alloc: [5197550, 5197559], mem: [374680, 368832]}
-        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 0/1, ns: [70250954, 71084981], cpu: [102669500, 104658375], alloc: [72141599, 72141615], mem: [379576, 384768]}
+        - {own: true, lang: go, cases: 1/1, ns: [5368103, 5478476], cpu: [7710779, 7864892], alloc: [5839075, 5839078], mem: [368384, 370512], chosen: true}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 1/1, ns: [5090897, 5124657], cpu: [6768047, 6932070], alloc: [5197550, 5197559], mem: [374680, 368832], why: 快约 6%，在波动之内；理由同段落级}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 0/1, ns: [70250954, 71084981], cpu: [102669500, 104658375], alloc: [72141599, 72141615], mem: [379576, 384768], why: 慢约 13 倍，改动不是最少}
     - part: 长文档的字级比对
-      status: 进行中
+      status: 已发布
       refs:
         - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
       candidates:
-        - {own: true, lang: go, cases: 1/1, ns: [1150741, 1222447], cpu: [1899849, 2012652], alloc: [1555001, 1557082], mem: [368384, 370512]}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 0/1, ns: [1110020, 1116763], cpu: [1506832, 1494213], alloc: [984627, 982641], mem: [374680, 368832]}
-        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 0/1, ns: [379134, 373055], cpu: [497044, 491519], alloc: [376762, 376790], mem: [363048, 368304]}
+        - {own: true, lang: go, cases: 1/1, ns: [1150741, 1222447], cpu: [1899849, 2012652], alloc: [1555001, 1557082], mem: [368384, 370512], chosen: true}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 0/1, ns: [1110020, 1116763], cpu: [1506832, 1494213], alloc: [984627, 982641], mem: [374680, 368832], why: 耗时相当，但结果与参照不同}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 0/1, ns: [379134, 373055], cpu: [497044, 491519], alloc: [376762, 376790], mem: [363048, 368304], why: 快约 3 倍，但不做语义整理，结果与参照不同}
   "JSON、XML 的语义差异与补丁":
     - part: JSON Patch 的生成
-      status: 进行中
+      status: 已发布
       note: 用例只比“用生成的补丁改旧文档得到新文档”（用 Gear 自己的应用代码核对，不计时）；成员不论顺序、数按值比
       refs:
         - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
         - {title: RFC 6901 JSON Pointer, url: https://www.rfc-editor.org/rfc/rfc6901}
       candidates:
-        - {own: true, lang: go, cases: 12/12, ns: [4503, 4452], cpu: [5600, 5546], alloc: [3778, 3778], mem: [368384, 370512]}
-        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 12/12, ns: [4369, 4276], cpu: [5102, 4973], alloc: [2174, 2174], mem: [360104, 360264]}
-        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 12/12, ns: [4203, 4235], cpu: [4873, 4899], alloc: [2107, 2107], mem: [360104, 360264], note: 数组按最长公共子序列比（LCS 选项）}
-        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, cases: 12/12, ns: [5354, 4788], cpu: [6308, 5636], alloc: [2664, 2663], mem: [368240, 368720]}
+        - {own: true, lang: go, cases: 12/12, ns: [4503, 4452], cpu: [5600, 5546], alloc: [3778, 3778], mem: [368384, 370512], chosen: true}
+        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 12/12, ns: [4369, 4276], cpu: [5102, 4973], alloc: [2174, 2174], mem: [360104, 360264], why: 用例全对，耗时相当（快约 4%，在波动之内），分配少约 40%；补丁的写法（操作的次序）不是契约定的那一种，数也不按值比}
+        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 12/12, ns: [4203, 4235], cpu: [4873, 4899], alloc: [2107, 2107], mem: [360104, 360264], note: 数组按最长公共子序列比（LCS 选项）, why: 同上，快约 6%，在波动之内}
+        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, cases: 12/12, ns: [5354, 4788], cpu: [6308, 5636], alloc: [2664, 2663], mem: [368240, 368720], why: 用例全对，慢约 10%；补丁的写法不是契约定的那一种}
     - part: JSON Patch 的应用
-      status: 进行中
+      status: 已发布
       refs:
         - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
         - {title: json-patch-tests 2a928f9（用例）, url: https://github.com/json-patch/json-patch-tests}
       candidates:
-        - {own: true, lang: go, cases: 113/113, ns: [3859, 3830], cpu: [5136, 5042], alloc: [3130, 3130], mem: [368384, 370512]}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 106/113, ns: [4619, 4672], cpu: [5415, 5475], alloc: [1795, 1795], mem: [109336, 109528]}
+        - {own: true, lang: go, cases: 113/113, ns: [3859, 3830], cpu: [5136, 5042], alloc: [3130, 3130], mem: [368384, 370512], chosen: true}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 106/113, ns: [4619, 4672], cpu: [5415, 5475], alloc: [1795, 1795], mem: [109336, 109528], why: 错 7 个（替换整个文档、/-1 这类下标、空名字的成员、缺 value 的 test、前导零的下标），慢约 20%}
     - part: JSON Merge Patch 的生成
-      status: 进行中
+      status: 已发布
       note: 用例只比“用生成的补丁改旧文档得到新文档”，新文档里对象有 null 成员时要报 null_value
       refs:
         - {title: RFC 7396 JSON Merge Patch, url: https://www.rfc-editor.org/rfc/rfc7396}
       candidates:
-        - {own: true, lang: go, cases: 6/6, ns: [2553, 2533], cpu: [3449, 3392], alloc: [2942, 2942], mem: [368384, 370512]}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 3/6, ns: [2400, 2443], cpu: [2986, 3042], alloc: [1839, 1839], mem: [109336, 109528]}
+        - {own: true, lang: go, cases: 6/6, ns: [2553, 2533], cpu: [3449, 3392], alloc: [2942, 2942], mem: [368384, 370512], chosen: true}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 3/6, ns: [2400, 2443], cpu: [2986, 3042], alloc: [1839, 1839], mem: [109336, 109528], why: 错 3 个：不认非对象的文档，对写不出的 null 不报}
     - part: JSON Merge Patch 的应用
-      status: 进行中
+      status: 已发布
       refs:
         - {title: RFC 7396 JSON Merge Patch（第 3 节与附录 A 的用例）, url: https://www.rfc-editor.org/rfc/rfc7396}
       candidates:
-        - {own: true, lang: go, cases: 16/16, ns: [2539, 2492], cpu: [3431, 3381], alloc: [2858, 2858], mem: [368384, 370512]}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 16/16, ns: [2658, 2595], cpu: [3090, 3024], alloc: [1267, 1267], mem: [109336, 109528]}
+        - {own: true, lang: go, cases: 16/16, ns: [2539, 2492], cpu: [3431, 3381], alloc: [2858, 2858], mem: [368384, 370512], chosen: true}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 16/16, ns: [2658, 2595], cpu: [3090, 3024], alloc: [1267, 1267], mem: [109336, 109528], why: 用例全对，耗时相当，分配少约 55%；与 JSON Patch 共用同一套 JSON 值的代码更一致，用它要多一个依赖}
     - part: XML 的语义差异
       status: 未开始
       note: 计划：属性不论顺序、命名空间按 URI 而不按前缀、可忽略只含空白的文本，子元素按序列比；差异写成 RFC 5261 的补丁
