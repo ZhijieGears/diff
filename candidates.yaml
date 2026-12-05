@@ -132,18 +132,18 @@ functions:
         - {own: true, lang: go, cases: 1/1, ns: [1684075, 1633415], cpu: [2926365, 2825575], alloc: [1467348, 1467346], mem: [362664, 368768], chosen: true}
         - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [5373094, 5235376], cpu: [6846946, 6686639], alloc: [1929900, 1931132], mem: [103696, 103520], why: 慢约 3.2 倍}
     - part: XML 的语义差异
-      status: 进行中
+      status: 已发布
       note: 元素与属性按命名空间与本地名比、不论前缀，属性不论顺序，可忽略只含空白的文本，子节点按序列比；差异写成 RFC 5261 的补丁。Go 没有 XML 比较的库；Python 的 xmldiff 3.0 是另一种模型（命名空间声明本身算改动，默认去掉空白文本，不看根元素外的注释），输出它自己的动作列表而不是 RFC 5261 补丁，不能当候选
       refs:
         - {title: RFC 5261 An Extensible Markup Language (XML) Patch Operations Framework Utilizing XML Path Language (XPath) Selectors, url: https://www.rfc-editor.org/rfc/rfc5261}
         - {title: Namespaces in XML 1.0 (Third Edition), url: https://www.w3.org/TR/xml-names/}
       candidates:
-        - {own: true, lang: go, cases: 18/18, ns: [5590, 5688], cpu: [6562, 6608], alloc: [4732, 4732], mem: [443456, 443760]}
+        - {own: true, lang: go, cases: 18/18, ns: [5590, 5688], cpu: [6562, 6608], alloc: [4732, 4732], mem: [443456, 443760], chosen: true}
     - part: XML 补丁的应用
-      status: 进行中
+      status: 已发布
       note: RFC 5261 的 add、replace、remove，选择器是它第 8 节的 XPath 子集，id() 认 xml:id；出错按它第 5.1 节的错误名。Go 没有实现 RFC 5261 的库（dnault/xml-patch 是 Java）
       refs:
         - {title: RFC 5261 An Extensible Markup Language (XML) Patch Operations Framework Utilizing XML Path Language (XPath) Selectors（附录 A 的用例）, url: https://www.rfc-editor.org/rfc/rfc5261}
         - {title: dnault/xml-patch 65828e2 regression-test.xml（用例）, url: https://github.com/dnault/xml-patch}
       candidates:
-        - {own: true, lang: go, cases: 91/91, ns: [4375, 4382], cpu: [5102, 5131], alloc: [3235, 3235], mem: [443456, 443760]}
+        - {own: true, lang: go, cases: 91/91, ns: [4375, 4382], cpu: [5102, 5131], alloc: [3235, 3235], mem: [443456, 443760], chosen: true}

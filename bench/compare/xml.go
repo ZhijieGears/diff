@@ -41,6 +41,6 @@ func ownXMLPatch(c map[string]any) string {
 }
 
 var xmlParts = []Part{
-	{"XML 的语义差异", "diff-xml.json", all, xmlDiffWant, []Candidate{{Own, ownXMLDiff, "own"}}, nil},
-	{"XML 补丁的应用", "apply-xml-patch.json", all, xmlPatchWant, []Candidate{{Own, ownXMLPatch, "own"}}, nil},
+	{"XML 的语义差异", "tests/cases/diff-xml.json", all, xmlDiffWant, []Candidate{{Own, ownXMLDiff, "own"}}, nil},
+	{"XML 补丁的应用", "tests/cases/apply-xml-patch.json", all, xmlPatchWant, []Candidate{{Own, ownXMLPatch, "own"}}, nil},
 }
