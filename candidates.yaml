@@ -107,7 +107,7 @@ functions:
         - {title: RFC 5261 An Extensible Markup Language (XML) Patch Operations Framework Utilizing XML Path Language (XPath) Selectors, url: https://www.rfc-editor.org/rfc/rfc5261}
         - {title: Namespaces in XML 1.0 (Third Edition), url: https://www.w3.org/TR/xml-names/}
       candidates:
-        - {own: true, lang: go}
+        - {own: true, lang: go, cases: 18/18, ns: [5590, 5688], cpu: [6562, 6608], alloc: [4732, 4732], mem: [443456, 443760]}
     - part: XML 补丁的应用
       status: 进行中
       note: RFC 5261 的 add、replace、remove，选择器是它第 8 节的 XPath 子集，id() 认 xml:id；出错按它第 5.1 节的错误名。Go 没有实现 RFC 5261 的库（dnault/xml-patch 是 Java）
@@ -115,4 +115,4 @@ functions:
         - {title: RFC 5261 An Extensible Markup Language (XML) Patch Operations Framework Utilizing XML Path Language (XPath) Selectors（附录 A 的用例）, url: https://www.rfc-editor.org/rfc/rfc5261}
         - {title: dnault/xml-patch 65828e2 regression-test.xml（用例）, url: https://github.com/dnault/xml-patch}
       candidates:
-        - {own: true, lang: go}
+        - {own: true, lang: go, cases: 91/91, ns: [4375, 4382], cpu: [5102, 5131], alloc: [3235, 3235], mem: [443456, 443760]}

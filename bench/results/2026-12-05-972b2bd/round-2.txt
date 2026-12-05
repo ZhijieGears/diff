@@ -1,0 +1,23 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 972b2bd; 2026-12-05T05:44:02Z
+# parts: XML 的语义差异, XML 补丁的应用; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/diff/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDiff/XML_的语义差异/c0-12                	   11904	      4732 B/value	       100.2 allocs/value	      6581 cpu-ns/value	      5656 ns/value
+BenchmarkDiff/XML_的语义差异/c0-12                	   10000	      4732 B/value	       100.2 allocs/value	      6608 cpu-ns/value	      5693 ns/value
+BenchmarkDiff/XML_的语义差异/c0-12                	   10000	      4732 B/value	       100.2 allocs/value	      6527 cpu-ns/value	      5576 ns/value
+BenchmarkDiff/XML_的语义差异/c0-12                	   10000	      4732 B/value	       100.2 allocs/value	      6707 cpu-ns/value	      5688 ns/value
+BenchmarkDiff/XML_的语义差异/c0-12                	   10000	      4732 B/value	       100.2 allocs/value	      6723 cpu-ns/value	      5710 ns/value
+BenchmarkDiff/XML_补丁的应用/c0-12                	    2949	      3235 B/value	        62.70 allocs/value	      5055 cpu-ns/value	      4355 ns/value
+BenchmarkDiff/XML_补丁的应用/c0-12                	    3014	      3235 B/value	        62.70 allocs/value	      5424 cpu-ns/value	      4651 ns/value
+BenchmarkDiff/XML_补丁的应用/c0-12                	    2641	      3235 B/value	        62.70 allocs/value	      5131 cpu-ns/value	      4382 ns/value
+BenchmarkDiff/XML_补丁的应用/c0-12                	    3043	      3235 B/value	        62.70 allocs/value	      5103 cpu-ns/value	      4369 ns/value
+BenchmarkDiff/XML_补丁的应用/c0-12                	    2839	      3235 B/value	        62.70 allocs/value	      5237 cpu-ns/value	      4502 ns/value
+PASS
+ok  	github.com/ZhijieGears/diff/bench/compare	11.182s
+footprint baseline heap_bytes 488072
+footprint own heap_bytes 931832
+# other programs used 1.27 cores during the round (limit 12.00)
