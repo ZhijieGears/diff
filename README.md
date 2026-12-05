@@ -49,6 +49,8 @@
 
 （目标待维护者确认；长文档词级量到约 5.4 ms、字级约 1.2 ms。）
 
+没有加载单位：没有数据与模型，包初始化时也不建表、正则或 map（`GODEBUG=inittrace=1` 量到 `ops` 与根包初始化时不分配，ogen 生成的 `gen/` 为 6 个操作分配 2048 B，在 gearcheck 的额度内），每次调用现算，所以不读配置，`gearkit.Gear` 只给 `Handler`。
+
 ## 候选与选择
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。
@@ -65,7 +67,7 @@
 - Merge Patch：生成时 `evanphx/json-patch` 不认非对象的文档、对写不出的 null 不报，错 3 个，短用例慢约 40%，长文档慢约 14%（在波动之内）；应用时两者都对，它短用例慢约 1.9 倍、长文档慢约 3.2 倍。
 - 长 JSON 文档（`bench/inputs/json-long.json`，200 条订单记录、约 80 KB 的两版，由 `bench/results/2026-12-05-cases/json_long.py` 生成，补丁也由它写出）只用来比性能，正确与否看“改出来是不是新版”。`wI2L/jsondiff` 默认与 `gomodules.xyz/jsonpatch` 的数组按下标比，补丁有 2746 条操作、约 180 KB，自己的与 jsondiff 的 LCS 选项是 40 条、约 4 KB。
 - 常驻内存：每个候选的程序都比基线多约 100 KiB 的用例数据（基线不读用例）；自己的代码另有约 230 KiB 来自包里的文本比较（uniseg 的表），JSON 的候选 `evanphx/json-patch` 只多约 10 KiB。XML 的代码（encoding/xml）又多约 80 KiB，包的常驻内存约 433 KiB。这是整个包的，不随调用增长。
-- 没有比的：`hexops/gotextdiff` 已归档，由 go-udiff 接续；Rust 的 `similar` 要经 cgo 或 WASM 调，identifier 的语言比较已量出同一算法 Go 与 Rust 在波动之内、跨边界还要多花，这里没有理由另作一次。
+- 复查（devkit v0.10.2 的规则）：十七个部分都已足够强——用例全过、没有硬性缺陷，每次比较从约 1 µs 到 5.4 ms（长文档的词级），换实现对界面没有实际差别——所以不再找新的候选、不另测；判断与数字在各部分的 `strong`。没有测而列着的：`hexops/gotextdiff`（gopls 的 diff 在 2020 年的副本，同源的 go-udiff 已经测过）；Rust 的 `similar`（identifier 量过同一算法 Go 与 Rust 在波动之内，跨 WASM 或 cgo 的边界还要多花）；Python 的 `xmldiff` 与 Java 的 `dnault/xml-patch` 只当参照。
 
 测量：Go 1.27.4，性能电源模式，gearbench v0.7.0 两轮，每轮每个候选 5 次取中位数；`2026-12-05-fdb6a2f` 那次两轮之间各候选相差最多约 12%（gomodules.xyz/jsonpatch），其余不到 7%，量时机器上别的程序占着约 1.4 核；`2026-12-05-b71fdce` 那次两轮之间相差不到 4%，别的程序占着约 1.2 核。相差不到约四分之一的不算证据。候选库出了新版本、或者要比新的库时复测。
 
