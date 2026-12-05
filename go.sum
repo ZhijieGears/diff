@@ -1,5 +1,5 @@
-github.com/ZhijieGears/gearkit/go v0.1.2 h1:Utk6p/lqUf0RyhKw1mg8OyFN5cPAdjn0tRqI/XKtHrE=
-github.com/ZhijieGears/gearkit/go v0.1.2/go.mod h1:5/hNPUEGfE3jyLDkF4JESUAopCSzADC8fKW3NOau48Q=
+github.com/ZhijieGears/gearkit/go v0.2.1 h1:TnEODbleApkFD8TFFg2ayeNGMMJWobD5H5NjkVFCSvU=
+github.com/ZhijieGears/gearkit/go v0.2.1/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
 github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
@@ -31,6 +31,8 @@ github.com/mattn/go-isatty v0.0.24 h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsRe
 github.com/mattn/go-isatty v0.0.24/go.mod h1:nMCL3Zebbrt45jsMDgnfIwz6ydEQApk5oEI3HqDio6A=
 github.com/ogen-go/ogen v1.27.0 h1:UG/qw6yDuZix9MHyuAgmPfFiFAwlYYO19hFhigemSDQ=
 github.com/ogen-go/ogen v1.27.0/go.mod h1:Zw0DWTXeQCphGnuYKHzsJ3GiwlN66vgb5I211nNb0Ls=
+github.com/rivo/uniseg v0.4.7 h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=
+github.com/rivo/uniseg v0.4.7/go.mod h1:FN3SvrM+Zdj16jyLfmOkMNblXMcoc8DfTHruCPUcx88=
 github.com/segmentio/asm v1.2.1 h1:DTNbBqs57ioxAD4PrArqftgypG4/qNpXoJx8TVXxPR0=
 github.com/segmentio/asm v1.2.1/go.mod h1:BqMnlJP91P8d+4ibuonYZw9mfnzI9HfxselHZr5aAcs=
 github.com/shopspring/decimal v1.6.0 h1:DcTwjCj4tJPLuGZYsR9W0hyX9pQwMIkdo26Ig1T9xX4=

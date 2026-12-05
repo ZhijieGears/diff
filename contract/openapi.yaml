@@ -1,7 +1,115 @@
 openapi: 3.0.3
 info:
   title: diff
-  version: 0.1.0
+  version: 1.0.0
+  description: |
+    Compares two versions of a text or of a structured document. A difference is a normal result; errors are only for
+    requests that cannot be processed at all.
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /text/diff:
+    post:
+      operationId: diffText
+      summary: Differences between two versions of a text, by paragraph, word or character
+      description: |
+        The comparison is the one of diff-match-patch (Myers' O(ND) algorithm on the middle snake, with the common
+        prefix and suffix taken off first) run with no time limit, so the same texts always give the same result.
+        paragraph and word give the fewest units deleted and inserted. char first compares texts of more than 100
+        characters line by line and then character by character inside the replaced lines, and cleans the result up
+        semantically (an equal stretch shorter than the edits on both sides becomes part of them; an edit slides to a
+        word or line boundary); this reads better and may not be the fewest characters. A search between two
+        replaced stretches that would take more than 4096 edit steps stops there and reports the rest as deleted and
+        inserted whole.
+
+        Paragraph breaks are \n, \r\n and \r; the ignore options never ignore a break. Joining the segments' text of
+        the old side (old_text, or text when there is none, of equal segments, and delete segments) gives old
+        exactly; joining the text of equal and insert segments gives new exactly.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TextDiffRequest'}
+      responses:
+        '200':
+          description: The differences
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/TextDiffResult'}
+        default: {$ref: '#/components/responses/Problem'}
+components:
+  responses:
+    Problem:
+      description: The request could not be processed (RFC 9457)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+  schemas:
+    Problem:
+      type: object
+      required: [type, status, code, retryable]
+      properties:
+        type: {type: string}
+        status: {type: integer}
+        code:
+          type: string
+          description: Reason code, for example gear.invalid_request
+        retryable:
+          type: boolean
+          description: True when the same request may succeed later (unavailable, timed out); false when it never will
+        detail: {type: string}
+    TextDiffRequest:
+      type: object
+      required: [old, new]
+      properties:
+        old: {type: string, maxLength: 1000000}
+        new: {type: string, maxLength: 1000000}
+        granularity:
+          type: string
+          enum: [paragraph, word, char]
+          default: char
+          description: |
+            paragraph: a paragraph is the text up to and including its break. word: words as Unicode word boundaries
+            (UAX #29) give them: a run of letters and digits in scripts written with spaces, each Han character and
+            each hiragana, a run of katakana, a run of spaces, each punctuation mark and each break. char: Unicode
+            code points.
+        whitespace:
+          type: string
+          enum: [exact, collapse, ignore]
+          default: exact
+          description: |
+            exact: whitespace compares as it is. collapse: a run of whitespace compares equal to any other run, and
+            whitespace before a break or at the end of the text is ignored. ignore: whitespace is ignored. Under
+            collapse and ignore the three kinds of break compare equal.
+        ignore_case:
+          type: boolean
+          default: false
+          description: Letters that differ only in case compare equal (Unicode simple case folding)
+        ignore_width:
+          type: boolean
+          default: false
+          description: Full-width ASCII forms (U+FF01 to U+FF5E) and the ideographic space compare equal to their ASCII forms
+    TextDiffResult:
+      type: object
+      required: [segments]
+      properties:
+        segments:
+          type: array
+          description: The texts in order, cut where they differ; an equal segment never follows another equal one
+          items: {$ref: '#/components/schemas/TextSegment'}
+    TextSegment:
+      type: object
+      required: [op, text]
+      properties:
+        op:
+          type: string
+          enum: [equal, delete, insert]
+        text:
+          type: string
+          description: The text of new for equal and insert, of old for delete
+        old_text:
+          type: string
+          description: |
+            Equal segments only: the text of old, when it differs from text in what the request ignores. When one
+            side has nothing left to compare (it is empty or only ignored whitespace), its text is an equal segment
+            at the start.

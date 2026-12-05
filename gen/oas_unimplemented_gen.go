@@ -2,5 +2,41 @@
 
 package gen
 
+import (
+	"context"
+
+	ht "github.com/ogen-go/ogen/http"
+)
+
 // UnimplementedHandler is no-op Handler which returns http.ErrNotImplemented.
 type UnimplementedHandler struct{}
+
+var _ Handler = UnimplementedHandler{}
+
+// DiffText implements diffText operation.
+//
+// The comparison is the one of diff-match-patch (Myers' O(ND) algorithm on the middle snake, with the
+// common prefix and suffix taken off first) run with no time limit, so the same texts always give the
+// same result. paragraph and word give the fewest units deleted and inserted. char first compares
+// texts of more than 100 characters line by line and then character by character inside the replaced
+// lines, and cleans the result up semantically (an equal stretch shorter than the edits on both sides
+// becomes part of them; an edit slides to a word or line boundary); this reads better and may not be
+// the fewest characters. A search between two replaced stretches that would take more than 4096 edit
+// steps stops there and reports the rest as deleted and inserted whole.
+//
+// Paragraph breaks are \n, \r\n and \r; the ignore options never ignore a break. Joining the segments'
+// text of the old side (old_text, or text when there is none, of equal segments, and delete segments)
+// gives old exactly; joining the text of equal and insert segments gives new exactly.
+//
+// POST /text/diff
+func (UnimplementedHandler) DiffText(ctx context.Context, req *TextDiffRequest) (r *TextDiffResult, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// NewError creates *ProblemStatusCode from error returned by handler.
+//
+// Used for common default response.
+func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *ProblemStatusCode) {
+	r = new(ProblemStatusCode)
+	return r
+}

@@ -4,8 +4,20 @@ package gen
 
 import (
 	"context"
+	"io"
 	"net/url"
 	"strings"
+	"time"
+
+	"github.com/go-faster/errors"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/otelogen"
+	"github.com/ogen-go/ogen/uri"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/metric"
+	semconv "go.opentelemetry.io/otel/semconv/v1.39.0"
+	"go.opentelemetry.io/otel/trace"
 )
 
 func trimTrailingSlashes(u *url.URL) {
@@ -15,6 +27,23 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// DiffText invokes diffText operation.
+	//
+	// The comparison is the one of diff-match-patch (Myers' O(ND) algorithm on the middle snake, with the
+	// common prefix and suffix taken off first) run with no time limit, so the same texts always give the
+	// same result. paragraph and word give the fewest units deleted and inserted. char first compares
+	// texts of more than 100 characters line by line and then character by character inside the replaced
+	// lines, and cleans the result up semantically (an equal stretch shorter than the edits on both sides
+	// becomes part of them; an edit slides to a word or line boundary); this reads better and may not be
+	// the fewest characters. A search between two replaced stretches that would take more than 4096 edit
+	// steps stops there and reports the rest as deleted and inserted whole.
+	//
+	// Paragraph breaks are \n, \r\n and \r; the ignore options never ignore a break. Joining the segments'
+	// text of the old side (old_text, or text when there is none, of equal segments, and delete segments)
+	// gives old exactly; joining the text of equal and insert segments gives new exactly.
+	//
+	// POST /text/diff
+	DiffText(ctx context.Context, request *TextDiffRequest) (*TextDiffResult, error)
 }
 
 // Client implements OAS client.
@@ -54,4 +83,98 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// DiffText invokes diffText operation.
+//
+// The comparison is the one of diff-match-patch (Myers' O(ND) algorithm on the middle snake, with the
+// common prefix and suffix taken off first) run with no time limit, so the same texts always give the
+// same result. paragraph and word give the fewest units deleted and inserted. char first compares
+// texts of more than 100 characters line by line and then character by character inside the replaced
+// lines, and cleans the result up semantically (an equal stretch shorter than the edits on both sides
+// becomes part of them; an edit slides to a word or line boundary); this reads better and may not be
+// the fewest characters. A search between two replaced stretches that would take more than 4096 edit
+// steps stops there and reports the rest as deleted and inserted whole.
+//
+// Paragraph breaks are \n, \r\n and \r; the ignore options never ignore a break. Joining the segments'
+// text of the old side (old_text, or text when there is none, of equal segments, and delete segments)
+// gives old exactly; joining the text of equal and insert segments gives new exactly.
+//
+// POST /text/diff
+func (c *Client) DiffText(ctx context.Context, request *TextDiffRequest) (*TextDiffResult, error) {
+	res, err := c.sendDiffText(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendDiffText(ctx context.Context, request *TextDiffRequest) (res *TextDiffResult, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("diffText"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/text/diff"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DiffTextOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/text/diff"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeDiffTextRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDiffTextResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }

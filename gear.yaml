@@ -3,7 +3,8 @@ category: A1
 language: go
 license: Apache-2.0
 contract: contract/openapi.yaml
-operations: {}
+operations:
+  diffText: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
