@@ -1,0 +1,66 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit ad189dc; 2026-12-05T05:09:24Z
+# parts: 长 JSON 文档的 JSON Patch 生成, 长 JSON 文档的 JSON Patch 应用, 长 JSON 文档的 Merge Patch 生成, 长 JSON 文档的 Merge Patch 应用; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/diff/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c0-12                  	     258	   2621400 B/value	     81472 allocs/value	   6900643 cpu-ns/value	   4593036 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c0-12                  	     270	   2621302 B/value	     81472 allocs/value	   6757030 cpu-ns/value	   4520590 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c0-12                  	     264	   2621350 B/value	     81472 allocs/value	   6829686 cpu-ns/value	   4537580 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c0-12                  	     268	   2621322 B/value	     81472 allocs/value	   6971608 cpu-ns/value	   4659606 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c0-12                  	     266	   2621352 B/value	     81472 allocs/value	   6855820 cpu-ns/value	   4554355 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c1-12                  	     198	   3813098 B/value	     45755 allocs/value	   8748758 cpu-ns/value	   6064149 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c1-12                  	     196	   3886466 B/value	     45752 allocs/value	   8931255 cpu-ns/value	   6132719 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c1-12                  	     193	   3866357 B/value	     45756 allocs/value	   8892508 cpu-ns/value	   6140055 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c1-12                  	     196	   3835513 B/value	     45752 allocs/value	   8995847 cpu-ns/value	   6192945 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c1-12                  	     195	   3819529 B/value	     45754 allocs/value	   8850687 cpu-ns/value	   6129331 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c2-12                  	     224	   1520578 B/value	     32206 allocs/value	   6381884 cpu-ns/value	   5205719 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c2-12                  	     234	   1519954 B/value	     32205 allocs/value	   6352842 cpu-ns/value	   5179560 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c2-12                  	     230	   1519978 B/value	     32205 allocs/value	   6276004 cpu-ns/value	   5150835 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c2-12                  	     235	   1520777 B/value	     32206 allocs/value	   6219664 cpu-ns/value	   5094108 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c2-12                  	     235	   1520453 B/value	     32206 allocs/value	   6244596 cpu-ns/value	   5126125 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c3-12                  	     198	   3297075 B/value	     54742 allocs/value	   8349096 cpu-ns/value	   6055848 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c3-12                  	     201	   3305273 B/value	     54741 allocs/value	   8378179 cpu-ns/value	   6016469 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c3-12                  	     206	   3265538 B/value	     54744 allocs/value	   8152063 cpu-ns/value	   5872981 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c3-12                  	     200	   3357189 B/value	     54744 allocs/value	   8523875 cpu-ns/value	   6053713 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_生成/c3-12                  	     194	   3318877 B/value	     54745 allocs/value	   8454222 cpu-ns/value	   6115392 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_应用/c0-12                  	     494	   1707065 B/value	     43512 allocs/value	   3833729 cpu-ns/value	   2466345 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_应用/c0-12                  	     476	   1707061 B/value	     43512 allocs/value	   3887563 cpu-ns/value	   2452823 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_应用/c0-12                  	     494	   1706991 B/value	     43512 allocs/value	   3801874 cpu-ns/value	   2449844 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_应用/c0-12                  	     490	   1707039 B/value	     43512 allocs/value	   3830776 cpu-ns/value	   2458180 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_应用/c0-12                  	     476	   1707072 B/value	     43512 allocs/value	   3878527 cpu-ns/value	   2463667 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_应用/c1-12                  	     804	    482109 B/value	      4761 allocs/value	   1777836 cpu-ns/value	   1453301 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_应用/c1-12                  	     830	    480966 B/value	      4761 allocs/value	   1807390 cpu-ns/value	   1485121 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_应用/c1-12                  	     812	    481691 B/value	      4761 allocs/value	   1791861 cpu-ns/value	   1472957 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_应用/c1-12                  	     805	    481472 B/value	      4761 allocs/value	   1815693 cpu-ns/value	   1490069 ns/value
+BenchmarkDiff/长_JSON_文档的_JSON_Patch_应用/c1-12                  	     844	    480082 B/value	      4761 allocs/value	   1810649 cpu-ns/value	   1482476 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_生成/c0-12                 	     441	   1838457 B/value	     56759 allocs/value	   4081247 cpu-ns/value	   2745772 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_生成/c0-12                 	     423	   1838478 B/value	     56759 allocs/value	   4119586 cpu-ns/value	   2786013 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_生成/c0-12                 	     430	   1838458 B/value	     56759 allocs/value	   4099516 cpu-ns/value	   2737701 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_生成/c0-12                 	     438	   1838494 B/value	     56759 allocs/value	   4114717 cpu-ns/value	   2753348 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_生成/c0-12                 	     435	   1838480 B/value	     56759 allocs/value	   4086246 cpu-ns/value	   2748271 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_生成/c1-12                 	     624	   1632724 B/value	     35876 allocs/value	   3313676 cpu-ns/value	   1933250 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_生成/c1-12                 	     628	   1629418 B/value	     35876 allocs/value	   3254847 cpu-ns/value	   1952135 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_生成/c1-12                 	     603	   1627173 B/value	     35876 allocs/value	   3271176 cpu-ns/value	   1940751 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_生成/c1-12                 	     609	   1627089 B/value	     35876 allocs/value	   3338499 cpu-ns/value	   1981611 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_生成/c1-12                 	     619	   1629372 B/value	     35876 allocs/value	   3354313 cpu-ns/value	   1942040 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_应用/c0-12                 	     386	   2293030 B/value	     61582 allocs/value	   4990575 cpu-ns/value	   3127822 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_应用/c0-12                 	     405	   2293035 B/value	     61582 allocs/value	   4879723 cpu-ns/value	   3036451 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_应用/c0-12                 	     378	   2293042 B/value	     61582 allocs/value	   4976963 cpu-ns/value	   3113949 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_应用/c0-12                 	     391	   2293033 B/value	     61582 allocs/value	   4936041 cpu-ns/value	   3109143 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_应用/c0-12                 	     399	   2293079 B/value	     61582 allocs/value	   4882103 cpu-ns/value	   3049770 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_应用/c1-12                 	     232	   1928404 B/value	     51391 allocs/value	   6533948 cpu-ns/value	   5103892 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_应用/c1-12                 	     242	   1928247 B/value	     51391 allocs/value	   6518161 cpu-ns/value	   5046820 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_应用/c1-12                 	     230	   1930569 B/value	     51392 allocs/value	   6633496 cpu-ns/value	   5168259 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_应用/c1-12                 	     228	   1930456 B/value	     51391 allocs/value	   6682311 cpu-ns/value	   5178517 ns/value
+BenchmarkDiff/长_JSON_文档的_Merge_Patch_应用/c1-12                 	     224	   1929014 B/value	     51391 allocs/value	   6674786 cpu-ns/value	   5194837 ns/value
+PASS
+ok  	github.com/ZhijieGears/diff/bench/compare	60.309s
+footprint baseline heap_bytes 487368
+footprint own heap_bytes 850592
+footprint wi2l-jsondiff heap_bytes 841784
+footprint gomodules-jsonpatch heap_bytes 856568
+footprint evanphx-json-patch heap_bytes 585888
+# other programs used 1.15 cores during the round (limit 12.00)
