@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: diff
-  version: 1.0.0
+  version: 1.1.0
   description: |
     Compares two versions of a text or of a structured document. A difference is a normal result; errors are only for
     requests that cannot be processed at all.
@@ -36,6 +36,65 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/TextDiffResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /json/diff:
+    post:
+      operationId: diffJson
+      summary: The patch that turns one JSON document into another (RFC 6902 JSON Patch or RFC 7396 JSON Merge Patch)
+      description: |
+        Members of an object compare regardless of their order and numbers by value (1, 1.0 and 1e0 are equal), as
+        the test operation of RFC 6902 compares them. json-patch: removes and changes come in the order of old's
+        members, then adds in the order of new's; an array is compared as a sequence (the fewest elements removed
+        and added, the same comparison as diffText's paragraph), and an element that changed in place is patched
+        inside; indexes count as the patch is applied. Only add, remove and replace are used. merge-patch: a member
+        that is gone is null, an array that changed is given whole; a new document with a null member inside an
+        object cannot be written as a merge patch (problem null_value).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonDiffRequest'}
+      responses:
+        '200':
+          description: The patch
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/JsonDiffResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /json/patch:
+    post:
+      operationId: applyJsonPatch
+      summary: Apply an RFC 6902 JSON Patch
+      description: |
+        The operations apply in order; when one fails the document is left as it was and the result names the
+        operation and the problem. Object members keep their order; an added member comes last.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonPatchRequest'}
+      responses:
+        '200':
+          description: The patched document, or why the patch does not apply
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/JsonPatchResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /json/merge:
+    post:
+      operationId: applyMergePatch
+      summary: Apply an RFC 7396 JSON Merge Patch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/MergePatchRequest'}
+      responses:
+        '200':
+          description: The patched document
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MergePatchResult'}
         default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
@@ -113,3 +172,63 @@ components:
             Equal segments only: the text of old, when it differs from text in what the request ignores. When one
             side has nothing left to compare (it is empty or only ignored whitespace), its text is an equal segment
             at the start.
+    JsonDiffRequest:
+      type: object
+      required: [old, new]
+      properties:
+        old: {description: Any JSON value}
+        new: {description: Any JSON value}
+        format:
+          type: string
+          enum: [json-patch, merge-patch]
+          default: json-patch
+    JsonDiffResult:
+      type: object
+      properties:
+        patch: {description: "json-patch: the array of operations, empty when the documents are equal. merge-patch: the merge patch, {} when they are equal. Absent when there is a problem"}
+        problem:
+          type: string
+          description: |
+            Why there is no patch. The set may grow: clients treat a value they do not know as "no patch".
+            null_value: new has a null member inside an object, which a merge patch cannot set.
+          x-extensible-enum: [null_value]
+    JsonPatchRequest:
+      type: object
+      required: [document, patch]
+      properties:
+        document: {description: Any JSON value}
+        patch:
+          type: array
+          maxItems: 10000
+          items: {description: One operation object}
+    JsonPatchResult:
+      type: object
+      required: [ok]
+      properties:
+        ok: {type: boolean}
+        document: {description: The patched document; present when ok}
+        index: {type: integer, description: The operation that failed, from 0; present when not ok}
+        problem:
+          type: string
+          description: |
+            Why the operation failed; present when not ok. The set may grow: clients treat a value they do not know as
+            "the patch does not apply".
+            invalid_operation: op is not one of the six, or a member it needs is missing or of the wrong type.
+            invalid_pointer: path or from is not a JSON Pointer (RFC 6901), or an array index in it is not a
+              number without leading zeros.
+            path_missing: the location (for add, its parent), or from, does not exist.
+            index_out_of_range: an array index is past the end (for add, past the length).
+            move_into_child: move from a location into one of its own children.
+            test_failed: the value at path is not equal to value.
+          x-extensible-enum: [invalid_operation, invalid_pointer, path_missing, index_out_of_range, move_into_child, test_failed]
+    MergePatchRequest:
+      type: object
+      required: [document, patch]
+      properties:
+        document: {description: Any JSON value}
+        patch: {description: Any JSON value}
+    MergePatchResult:
+      type: object
+      required: [document]
+      properties:
+        document: {description: The patched document}

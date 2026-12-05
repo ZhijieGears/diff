@@ -1,0 +1,442 @@
+{
+ "operation": "diffJson",
+ "note": "The documents of RFC 6902 Appendix A and RFC 7396 section 3, and cases of the contract's rules.",
+ "cases": [
+  {
+   "comment": "equal: members in another order, 1 and 1.0",
+   "request": {
+    "old": {
+     "a": 1,
+     "b": 2
+    },
+    "new": {
+     "b": 2,
+     "a": 1.0
+    }
+   },
+   "result": {
+    "patch": []
+   }
+  },
+  {
+   "comment": "RFC 6902 A.1",
+   "request": {
+    "old": {
+     "foo": "bar"
+    },
+    "new": {
+     "baz": "qux",
+     "foo": "bar"
+    }
+   },
+   "result": {
+    "patch": [
+     {
+      "op": "add",
+      "path": "/baz",
+      "value": "qux"
+     }
+    ]
+   }
+  },
+  {
+   "comment": "RFC 6902 A.3",
+   "request": {
+    "old": {
+     "baz": "qux",
+     "foo": "bar"
+    },
+    "new": {
+     "foo": "bar"
+    }
+   },
+   "result": {
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/baz"
+     }
+    ]
+   }
+  },
+  {
+   "comment": "RFC 6902 A.5",
+   "request": {
+    "old": {
+     "baz": "qux",
+     "foo": "bar"
+    },
+    "new": {
+     "baz": "boo",
+     "foo": "bar"
+    }
+   },
+   "result": {
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/baz",
+      "value": "boo"
+     }
+    ]
+   }
+  },
+  {
+   "comment": "RFC 6902 A.2",
+   "request": {
+    "old": {
+     "foo": [
+      "bar",
+      "baz"
+     ]
+    },
+    "new": {
+     "foo": [
+      "bar",
+      "qux",
+      "baz"
+     ]
+    }
+   },
+   "result": {
+    "patch": [
+     {
+      "op": "add",
+      "path": "/foo/1",
+      "value": "qux"
+     }
+    ]
+   }
+  },
+  {
+   "comment": "RFC 6902 A.4",
+   "request": {
+    "old": {
+     "foo": [
+      "bar",
+      "qux",
+      "baz"
+     ]
+    },
+    "new": {
+     "foo": [
+      "bar",
+      "baz"
+     ]
+    }
+   },
+   "result": {
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/foo/1"
+     }
+    ]
+   }
+  },
+  {
+   "comment": "an element changed in place",
+   "request": {
+    "old": [
+     {
+      "id": 1,
+      "v": "a"
+     },
+     {
+      "id": 2,
+      "v": "b"
+     }
+    ],
+    "new": [
+     {
+      "id": 1,
+      "v": "a"
+     },
+     {
+      "id": 2,
+      "v": "c"
+     }
+    ]
+   },
+   "result": {
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/1/v",
+      "value": "c"
+     }
+    ]
+   }
+  },
+  {
+   "comment": "another type",
+   "request": {
+    "old": {
+     "a": [
+      1
+     ]
+    },
+    "new": {
+     "a": {
+      "x": 1
+     }
+    }
+   },
+   "result": {
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/a",
+      "value": {
+       "x": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "comment": "RFC 6901 escaping",
+   "request": {
+    "old": {
+     "a/b": 1,
+     "m~n": 2
+    },
+    "new": {
+     "a/b": 2
+    }
+   },
+   "result": {
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/a~1b",
+      "value": 2
+     },
+     {
+      "op": "remove",
+      "path": "/m~0n"
+     }
+    ]
+   }
+  },
+  {
+   "comment": "the whole document",
+   "request": {
+    "old": "foo",
+    "new": "bar"
+   },
+   "result": {
+    "patch": [
+     {
+      "op": "replace",
+      "path": "",
+      "value": "bar"
+     }
+    ]
+   }
+  },
+  {
+   "comment": "indexes count as the patch is applied",
+   "request": {
+    "old": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "new": [
+     1,
+     3,
+     5
+    ]
+   },
+   "result": {
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/1"
+     },
+     {
+      "op": "replace",
+      "path": "/2",
+      "value": 5
+     }
+    ]
+   }
+  },
+  {
+   "comment": "removes and changes in old's order, then adds in new's",
+   "request": {
+    "old": {
+     "a": 1,
+     "b": {
+      "c": 1
+     }
+    },
+    "new": {
+     "b": {
+      "c": 2,
+      "d": 3
+     },
+     "e": 4
+    }
+   },
+   "result": {
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/a"
+     },
+     {
+      "op": "replace",
+      "path": "/b/c",
+      "value": 2
+     },
+     {
+      "op": "add",
+      "path": "/b/d",
+      "value": 3
+     },
+     {
+      "op": "add",
+      "path": "/e",
+      "value": 4
+     }
+    ]
+   }
+  },
+  {
+   "comment": "RFC 7396 section 3",
+   "request": {
+    "old": {
+     "title": "Goodbye!",
+     "author": {
+      "givenName": "John",
+      "familyName": "Doe"
+     },
+     "tags": [
+      "example",
+      "sample"
+     ],
+     "content": "This will be unchanged"
+    },
+    "new": {
+     "title": "Hello!",
+     "author": {
+      "givenName": "John"
+     },
+     "tags": [
+      "example"
+     ],
+     "content": "This will be unchanged",
+     "phoneNumber": "+01-123-456-7890"
+    },
+    "format": "merge-patch"
+   },
+   "result": {
+    "patch": {
+     "title": "Hello!",
+     "author": {
+      "familyName": null
+     },
+     "tags": [
+      "example"
+     ],
+     "phoneNumber": "+01-123-456-7890"
+    }
+   }
+  },
+  {
+   "comment": "a member that is gone is null",
+   "request": {
+    "old": {
+     "a": 1,
+     "b": 2
+    },
+    "new": {
+     "a": 1
+    },
+    "format": "merge-patch"
+   },
+   "result": {
+    "patch": {
+     "b": null
+    }
+   }
+  },
+  {
+   "comment": "equal objects",
+   "request": {
+    "old": {
+     "a": [
+      1,
+      {
+       "b": 2
+      }
+     ]
+    },
+    "new": {
+     "a": [
+      1,
+      {
+       "b": 2
+      }
+     ]
+    },
+    "format": "merge-patch"
+   },
+   "result": {
+    "patch": {}
+   }
+  },
+  {
+   "comment": "not an object: the new document",
+   "request": {
+    "old": [
+     1
+    ],
+    "new": [
+     2
+    ],
+    "format": "merge-patch"
+   },
+   "result": {
+    "patch": [
+     2
+    ]
+   }
+  },
+  {
+   "comment": "a null member cannot be set",
+   "request": {
+    "old": {
+     "a": 1
+    },
+    "new": {
+     "a": null
+    },
+    "format": "merge-patch"
+   },
+   "result": {
+    "problem": "null_value"
+   }
+  },
+  {
+   "comment": "a null member inside a new object",
+   "request": {
+    "old": {
+     "a": 1
+    },
+    "new": {
+     "a": {
+      "b": null
+     }
+    },
+    "format": "merge-patch"
+   },
+   "result": {
+    "problem": "null_value"
+   }
+  }
+ ]
+}

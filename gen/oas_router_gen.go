@@ -11,7 +11,16 @@ import (
 )
 
 var (
+	rn4AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn3AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
 	rn1AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn6AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 )
@@ -54,29 +63,132 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			break
 		}
 		switch elem[0] {
-		case '/': // Prefix: "/text/diff"
+		case '/': // Prefix: "/"
 
-			if l := len("/text/diff"); len(elem) >= l && elem[0:l] == "/text/diff" {
+			if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
 				elem = elem[l:]
 			} else {
 				break
 			}
 
 			if len(elem) == 0 {
-				// Leaf node.
-				switch r.Method {
-				case "POST":
-					s.handleDiffTextRequest([0]string{}, elemIsEscaped, w, r)
-				default:
-					s.notAllowed(w, r, notAllowedParams{
-						allowedMethods: "POST",
-						allowedHeaders: rn1AllowedHeaders,
-						acceptPost:     "application/json",
-						acceptPatch:    "",
-					})
+				break
+			}
+			switch elem[0] {
+			case 'j': // Prefix: "json/"
+
+				if l := len("json/"); len(elem) >= l && elem[0:l] == "json/" {
+					elem = elem[l:]
+				} else {
+					break
 				}
 
-				return
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case 'd': // Prefix: "diff"
+
+					if l := len("diff"); len(elem) >= l && elem[0:l] == "diff" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleDiffJsonRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn4AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
+				case 'm': // Prefix: "merge"
+
+					if l := len("merge"); len(elem) >= l && elem[0:l] == "merge" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleApplyMergePatchRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn3AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
+				case 'p': // Prefix: "patch"
+
+					if l := len("patch"); len(elem) >= l && elem[0:l] == "patch" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleApplyJsonPatchRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn1AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
+				}
+
+			case 't': // Prefix: "text/diff"
+
+				if l := len("text/diff"); len(elem) >= l && elem[0:l] == "text/diff" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					// Leaf node.
+					switch r.Method {
+					case "POST":
+						s.handleDiffTextRequest([0]string{}, elemIsEscaped, w, r)
+					default:
+						s.notAllowed(w, r, notAllowedParams{
+							allowedMethods: "POST",
+							allowedHeaders: rn6AllowedHeaders,
+							acceptPost:     "application/json",
+							acceptPatch:    "",
+						})
+					}
+
+					return
+				}
+
 			}
 
 		}
@@ -165,29 +277,132 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 			break
 		}
 		switch elem[0] {
-		case '/': // Prefix: "/text/diff"
+		case '/': // Prefix: "/"
 
-			if l := len("/text/diff"); len(elem) >= l && elem[0:l] == "/text/diff" {
+			if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
 				elem = elem[l:]
 			} else {
 				break
 			}
 
 			if len(elem) == 0 {
-				// Leaf node.
-				switch method {
-				case "POST":
-					r.name = DiffTextOperation
-					r.summary = "Differences between two versions of a text, by paragraph, word or character"
-					r.operationID = "diffText"
-					r.operationGroup = ""
-					r.pathPattern = "/text/diff"
-					r.args = args
-					r.count = 0
-					return r, true
-				default:
-					return
+				break
+			}
+			switch elem[0] {
+			case 'j': // Prefix: "json/"
+
+				if l := len("json/"); len(elem) >= l && elem[0:l] == "json/" {
+					elem = elem[l:]
+				} else {
+					break
 				}
+
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case 'd': // Prefix: "diff"
+
+					if l := len("diff"); len(elem) >= l && elem[0:l] == "diff" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = DiffJsonOperation
+							r.summary = "The patch that turns one JSON document into another (RFC 6902 JSON Patch or RFC 7386 JSON Merge Patch)"
+							r.operationID = "diffJson"
+							r.operationGroup = ""
+							r.pathPattern = "/json/diff"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				case 'm': // Prefix: "merge"
+
+					if l := len("merge"); len(elem) >= l && elem[0:l] == "merge" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = ApplyMergePatchOperation
+							r.summary = "Apply an RFC 7386 JSON Merge Patch"
+							r.operationID = "applyMergePatch"
+							r.operationGroup = ""
+							r.pathPattern = "/json/merge"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				case 'p': // Prefix: "patch"
+
+					if l := len("patch"); len(elem) >= l && elem[0:l] == "patch" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = ApplyJsonPatchOperation
+							r.summary = "Apply an RFC 6902 JSON Patch"
+							r.operationID = "applyJsonPatch"
+							r.operationGroup = ""
+							r.pathPattern = "/json/patch"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				}
+
+			case 't': // Prefix: "text/diff"
+
+				if l := len("text/diff"); len(elem) >= l && elem[0:l] == "text/diff" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					// Leaf node.
+					switch method {
+					case "POST":
+						r.name = DiffTextOperation
+						r.summary = "Differences between two versions of a text, by paragraph, word or character"
+						r.operationID = "diffText"
+						r.operationGroup = ""
+						r.pathPattern = "/text/diff"
+						r.args = args
+						r.count = 0
+						return r, true
+					default:
+						return
+					}
+				}
+
 			}
 
 		}

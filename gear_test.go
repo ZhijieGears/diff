@@ -10,7 +10,6 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
-	"slices"
 	"strings"
 	"testing"
 
@@ -65,28 +64,12 @@ func post(t *testing.T, url string, body any) (int, string, []byte) {
 }
 
 type caseFile struct {
-	Operation string           `json:"operation"`
-	Input     []string         `json:"input"`
-	Cases     []map[string]any `json:"cases"`
-}
-
-func request(f caseFile, c map[string]any) (req, want map[string]any) {
-	req, want = map[string]any{}, map[string]any{}
-	if p, ok := c["params"].(map[string]any); ok {
-		for k, v := range p {
-			req[k] = v
-		}
-	}
-	for k, v := range c {
-		switch {
-		case k == "params":
-		case slices.Contains(f.Input, k):
-			req[k] = v
-		default:
-			want[k] = v
-		}
-	}
-	return req, want
+	Operation string `json:"operation"`
+	Cases     []struct {
+		Comment string         `json:"comment"`
+		Request map[string]any `json:"request"`
+		Result  map[string]any `json:"result"`
+	} `json:"cases"`
 }
 
 func TestManifestListsEveryOperation(t *testing.T) {
@@ -113,14 +96,14 @@ func TestCasesOverHTTP(t *testing.T) {
 		}
 		ops[f.Operation] = true
 		for _, c := range f.Cases {
-			req, want := request(f, c)
+			req, want := c.Request, c.Result
 			code, _, body := post(t, s.URL+paths[f.Operation], req)
 			var got map[string]any
 			if err := json.Unmarshal(body, &got); code != 200 || err != nil {
 				t.Fatalf("%s: status %d %s", f.Operation, code, body)
 			}
 			if !reflect.DeepEqual(got, want) {
-				t.Errorf("%s %v:\n got  %v\n want %v", f.Operation, req, got, want)
+				t.Errorf("%s %s %v:\n got  %v\n want %v", f.Operation, c.Comment, req, got, want)
 			}
 		}
 	}
@@ -205,6 +188,12 @@ func TestRejectedRequests(t *testing.T) {
 		{"unknown granularity", "/text/diff", map[string]any{"old": "a", "new": "b", "granularity": "sentence"}},
 		{"unknown whitespace", "/text/diff", map[string]any{"old": "a", "new": "b", "whitespace": "trim"}},
 		{"not json", "/text/diff", "{"},
+		{"no document", "/json/patch", map[string]any{"patch": []any{}}},
+		{"patch not an array", "/json/patch", map[string]any{"document": 1, "patch": map[string]any{}}},
+		{"too many operations", "/json/patch", map[string]any{"document": 1, "patch": make([]any, 10001)}},
+		{"no new", "/json/diff", map[string]any{"old": 1}},
+		{"unknown format", "/json/diff", map[string]any{"old": 1, "new": 2, "format": "xml-patch"}},
+		{"no patch", "/json/merge", map[string]any{"document": 1}},
 	}
 	for _, c := range cases {
 		code, ct, body := post(t, s.URL+c.path, c.body)
@@ -217,5 +206,17 @@ func TestRejectedRequests(t *testing.T) {
 	code, _, body := post(t, s.URL+"/nope", map[string]any{})
 	if code != 404 || !strings.Contains(string(body), gearkit.CodeNotFound) {
 		t.Errorf("unknown path: %d %s", code, body)
+	}
+}
+
+func TestPatchedObjectsKeepTheirMemberOrder(t *testing.T) {
+	s := testServer(t)
+	for _, c := range []struct{ path, body, want string }{
+		{"/json/patch", `{"document":{"b":1,"a":2},"patch":[{"op":"add","path":"/c","value":3},{"op":"replace","path":"/b","value":0}]}`, `{"ok":true,"document":{"b":0,"a":2,"c":3}}`},
+		{"/json/merge", `{"document":{"b":1,"a":2},"patch":{"c":3,"b":0}}`, `{"document":{"b":0,"a":2,"c":3}}`},
+	} {
+		if code, _, body := post(t, s.URL+c.path, c.body); code != 200 || string(body) != c.want {
+			t.Errorf("%s: %d %s, want %s", c.path, code, body, c.want)
+		}
 	}
 }

@@ -3,6 +3,14 @@
 package gen
 
 // setDefaults set default value of fields.
+func (s *JsonDiffRequest) setDefaults() {
+	{
+		val := JsonDiffRequestFormat("json-patch")
+		s.Format.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
 func (s *TextDiffRequest) setDefaults() {
 	{
 		val := TextDiffRequestGranularity("char")

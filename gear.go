@@ -30,6 +30,42 @@ func (g *Gear) DiffText(_ context.Context, req *gen.TextDiffRequest) (*gen.TextD
 	return &r, nil
 }
 
+func (g *Gear) DiffJson(_ context.Context, req *gen.JsonDiffRequest) (*gen.JsonDiffResult, error) {
+	merge := req.Format.Or(gen.JsonDiffRequestFormatJSONPatch) == gen.JsonDiffRequestFormatMergePatch
+	r, err := ops.DiffJSON(req.Old, req.New, merge)
+	if err != nil {
+		return nil, err
+	}
+	out := &gen.JsonDiffResult{Patch: r.Patch}
+	if r.Problem != "" {
+		out.Problem = gen.NewOptString(r.Problem)
+	}
+	return out, nil
+}
+
+func (g *Gear) ApplyJsonPatch(_ context.Context, req *gen.JsonPatchRequest) (*gen.JsonPatchResult, error) {
+	operations := make([][]byte, len(req.Patch))
+	for i, p := range req.Patch {
+		operations[i] = p
+	}
+	r, err := ops.ApplyJSONPatch(req.Document, operations)
+	if err != nil {
+		return nil, err
+	}
+	if r.Problem != "" {
+		return &gen.JsonPatchResult{Ok: false, Index: gen.NewOptInt(r.Index), Problem: gen.NewOptString(r.Problem)}, nil
+	}
+	return &gen.JsonPatchResult{Ok: true, Document: r.Document}, nil
+}
+
+func (g *Gear) ApplyMergePatch(_ context.Context, req *gen.MergePatchRequest) (*gen.MergePatchResult, error) {
+	d, err := ops.ApplyMergePatch(req.Document, req.Patch)
+	if err != nil {
+		return nil, err
+	}
+	return &gen.MergePatchResult{Document: d}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

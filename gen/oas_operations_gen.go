@@ -6,5 +6,8 @@ package gen
 type OperationName = string
 
 const (
-	DiffTextOperation OperationName = "DiffText"
+	ApplyJsonPatchOperation  OperationName = "ApplyJsonPatch"
+	ApplyMergePatchOperation OperationName = "ApplyMergePatch"
+	DiffJsonOperation        OperationName = "DiffJson"
+	DiffTextOperation        OperationName = "DiffText"
 )

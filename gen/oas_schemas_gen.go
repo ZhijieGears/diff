@@ -6,10 +6,249 @@ import (
 	"fmt"
 
 	"github.com/go-faster/errors"
+	"github.com/go-faster/jx"
 )
 
 func (s *ProblemStatusCode) Error() string {
 	return fmt.Sprintf("code %d: %+v", s.StatusCode, s.Response)
+}
+
+// Ref: #/components/schemas/JsonDiffRequest
+type JsonDiffRequest struct {
+	// Any JSON value.
+	Old jx.Raw `json:"old"`
+	// Any JSON value.
+	New    jx.Raw                   `json:"new"`
+	Format OptJsonDiffRequestFormat `json:"format"`
+}
+
+// GetOld returns the value of Old.
+func (s *JsonDiffRequest) GetOld() jx.Raw {
+	return s.Old
+}
+
+// GetNew returns the value of New.
+func (s *JsonDiffRequest) GetNew() jx.Raw {
+	return s.New
+}
+
+// GetFormat returns the value of Format.
+func (s *JsonDiffRequest) GetFormat() OptJsonDiffRequestFormat {
+	return s.Format
+}
+
+// SetOld sets the value of Old.
+func (s *JsonDiffRequest) SetOld(val jx.Raw) {
+	s.Old = val
+}
+
+// SetNew sets the value of New.
+func (s *JsonDiffRequest) SetNew(val jx.Raw) {
+	s.New = val
+}
+
+// SetFormat sets the value of Format.
+func (s *JsonDiffRequest) SetFormat(val OptJsonDiffRequestFormat) {
+	s.Format = val
+}
+
+type JsonDiffRequestFormat string
+
+const (
+	JsonDiffRequestFormatJSONPatch  JsonDiffRequestFormat = "json-patch"
+	JsonDiffRequestFormatMergePatch JsonDiffRequestFormat = "merge-patch"
+)
+
+// AllValues returns all JsonDiffRequestFormat values.
+func (JsonDiffRequestFormat) AllValues() []JsonDiffRequestFormat {
+	return []JsonDiffRequestFormat{
+		JsonDiffRequestFormatJSONPatch,
+		JsonDiffRequestFormatMergePatch,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s JsonDiffRequestFormat) MarshalText() ([]byte, error) {
+	switch s {
+	case JsonDiffRequestFormatJSONPatch:
+		return []byte(s), nil
+	case JsonDiffRequestFormatMergePatch:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *JsonDiffRequestFormat) UnmarshalText(data []byte) error {
+	switch JsonDiffRequestFormat(data) {
+	case JsonDiffRequestFormatJSONPatch:
+		*s = JsonDiffRequestFormatJSONPatch
+		return nil
+	case JsonDiffRequestFormatMergePatch:
+		*s = JsonDiffRequestFormatMergePatch
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/JsonDiffResult
+type JsonDiffResult struct {
+	// Json-patch: the array of operations, empty when the documents are equal. merge-patch: the merge
+	// patch, {} when they are equal. Absent when there is a problem.
+	Patch jx.Raw `json:"patch"`
+	// Why there is no patch. The set may grow: clients treat a value they do not know as "no patch".
+	// null_value: new has a null member inside an object, which a merge patch cannot set.
+	Problem OptString `json:"problem"`
+}
+
+// GetPatch returns the value of Patch.
+func (s *JsonDiffResult) GetPatch() jx.Raw {
+	return s.Patch
+}
+
+// GetProblem returns the value of Problem.
+func (s *JsonDiffResult) GetProblem() OptString {
+	return s.Problem
+}
+
+// SetPatch sets the value of Patch.
+func (s *JsonDiffResult) SetPatch(val jx.Raw) {
+	s.Patch = val
+}
+
+// SetProblem sets the value of Problem.
+func (s *JsonDiffResult) SetProblem(val OptString) {
+	s.Problem = val
+}
+
+// Ref: #/components/schemas/JsonPatchRequest
+type JsonPatchRequest struct {
+	// Any JSON value.
+	Document jx.Raw   `json:"document"`
+	Patch    []jx.Raw `json:"patch"`
+}
+
+// GetDocument returns the value of Document.
+func (s *JsonPatchRequest) GetDocument() jx.Raw {
+	return s.Document
+}
+
+// GetPatch returns the value of Patch.
+func (s *JsonPatchRequest) GetPatch() []jx.Raw {
+	return s.Patch
+}
+
+// SetDocument sets the value of Document.
+func (s *JsonPatchRequest) SetDocument(val jx.Raw) {
+	s.Document = val
+}
+
+// SetPatch sets the value of Patch.
+func (s *JsonPatchRequest) SetPatch(val []jx.Raw) {
+	s.Patch = val
+}
+
+// Ref: #/components/schemas/JsonPatchResult
+type JsonPatchResult struct {
+	Ok bool `json:"ok"`
+	// The patched document; present when ok.
+	Document jx.Raw `json:"document"`
+	// The operation that failed.
+	Index OptInt `json:"index"`
+	// Why the operation failed; present when not ok. The set may grow: clients treat a value they do not
+	// know as "the patch does not apply". invalid_operation: op is not one of the six, or a member it
+	// needs is missing or of the wrong type. invalid_pointer: path or from is not a JSON Pointer (RFC
+	// 6901), or an array index in it is not a number without leading zeros. path_missing: the location
+	// (for add, its parent), or from, does not exist. index_out_of_range: an array index is past the end
+	// (for add, past the length). move_into_child: move from a location into one of its own children.
+	// test_failed: the value at path is not equal to value.
+	Problem OptString `json:"problem"`
+}
+
+// GetOk returns the value of Ok.
+func (s *JsonPatchResult) GetOk() bool {
+	return s.Ok
+}
+
+// GetDocument returns the value of Document.
+func (s *JsonPatchResult) GetDocument() jx.Raw {
+	return s.Document
+}
+
+// GetIndex returns the value of Index.
+func (s *JsonPatchResult) GetIndex() OptInt {
+	return s.Index
+}
+
+// GetProblem returns the value of Problem.
+func (s *JsonPatchResult) GetProblem() OptString {
+	return s.Problem
+}
+
+// SetOk sets the value of Ok.
+func (s *JsonPatchResult) SetOk(val bool) {
+	s.Ok = val
+}
+
+// SetDocument sets the value of Document.
+func (s *JsonPatchResult) SetDocument(val jx.Raw) {
+	s.Document = val
+}
+
+// SetIndex sets the value of Index.
+func (s *JsonPatchResult) SetIndex(val OptInt) {
+	s.Index = val
+}
+
+// SetProblem sets the value of Problem.
+func (s *JsonPatchResult) SetProblem(val OptString) {
+	s.Problem = val
+}
+
+// Ref: #/components/schemas/MergePatchRequest
+type MergePatchRequest struct {
+	// Any JSON value.
+	Document jx.Raw `json:"document"`
+	// Any JSON value.
+	Patch jx.Raw `json:"patch"`
+}
+
+// GetDocument returns the value of Document.
+func (s *MergePatchRequest) GetDocument() jx.Raw {
+	return s.Document
+}
+
+// GetPatch returns the value of Patch.
+func (s *MergePatchRequest) GetPatch() jx.Raw {
+	return s.Patch
+}
+
+// SetDocument sets the value of Document.
+func (s *MergePatchRequest) SetDocument(val jx.Raw) {
+	s.Document = val
+}
+
+// SetPatch sets the value of Patch.
+func (s *MergePatchRequest) SetPatch(val jx.Raw) {
+	s.Patch = val
+}
+
+// Ref: #/components/schemas/MergePatchResult
+type MergePatchResult struct {
+	// The patched document.
+	Document jx.Raw `json:"document"`
+}
+
+// GetDocument returns the value of Document.
+func (s *MergePatchResult) GetDocument() jx.Raw {
+	return s.Document
+}
+
+// SetDocument sets the value of Document.
+func (s *MergePatchResult) SetDocument(val jx.Raw) {
+	s.Document = val
 }
 
 // NewOptBool returns new OptBool with value set to v.
@@ -52,6 +291,98 @@ func (o OptBool) Get() (v bool, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptBool) Or(d bool) bool {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptInt returns new OptInt with value set to v.
+func NewOptInt(v int) OptInt {
+	return OptInt{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptInt is optional int.
+type OptInt struct {
+	Value int
+	Set   bool
+}
+
+// IsSet returns true if OptInt was set.
+func (o OptInt) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptInt) Reset() {
+	var v int
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptInt) SetTo(v int) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptInt) Get() (v int, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptInt) Or(d int) int {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptJsonDiffRequestFormat returns new OptJsonDiffRequestFormat with value set to v.
+func NewOptJsonDiffRequestFormat(v JsonDiffRequestFormat) OptJsonDiffRequestFormat {
+	return OptJsonDiffRequestFormat{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptJsonDiffRequestFormat is optional JsonDiffRequestFormat.
+type OptJsonDiffRequestFormat struct {
+	Value JsonDiffRequestFormat
+	Set   bool
+}
+
+// IsSet returns true if OptJsonDiffRequestFormat was set.
+func (o OptJsonDiffRequestFormat) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptJsonDiffRequestFormat) Reset() {
+	var v JsonDiffRequestFormat
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptJsonDiffRequestFormat) SetTo(v JsonDiffRequestFormat) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptJsonDiffRequestFormat) Get() (v JsonDiffRequestFormat, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptJsonDiffRequestFormat) Or(d JsonDiffRequestFormat) JsonDiffRequestFormat {
 	if v, ok := o.Get(); ok {
 		return v
 	}

@@ -13,6 +13,41 @@ type UnimplementedHandler struct{}
 
 var _ Handler = UnimplementedHandler{}
 
+// ApplyJsonPatch implements applyJsonPatch operation.
+//
+// The operations apply in order; when one fails the document is left as it was and the result names
+// the operation and the problem. Object members keep their order; an added member comes last.
+//
+// POST /json/patch
+func (UnimplementedHandler) ApplyJsonPatch(ctx context.Context, req *JsonPatchRequest) (r *JsonPatchResult, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ApplyMergePatch implements applyMergePatch operation.
+//
+// Apply an RFC 7386 JSON Merge Patch.
+//
+// POST /json/merge
+func (UnimplementedHandler) ApplyMergePatch(ctx context.Context, req *MergePatchRequest) (r *MergePatchResult, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// DiffJson implements diffJson operation.
+//
+// Members of an object compare regardless of their order and numbers by value (1, 1.0 and 1e0 are
+// equal), as the test operation of RFC 6902 compares them. json-patch: removes and changes come in the
+// order of old's members, then adds in the order of new's; an array is compared as a sequence (the
+// fewest elements removed and added, the same comparison as diffText's paragraph), and an element that
+// changed in place is patched inside; indexes count as the patch is applied. Only add, remove and
+// replace are used. merge-patch: a member that is gone is null, an array that changed is given whole;
+// a new document with a null member inside an object cannot be written as a merge patch (problem
+// null_value).
+//
+// POST /json/diff
+func (UnimplementedHandler) DiffJson(ctx context.Context, req *JsonDiffRequest) (r *JsonDiffResult, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // DiffText implements diffText operation.
 //
 // The comparison is the one of diff-match-patch (Myers' O(ND) algorithm on the middle snake, with the

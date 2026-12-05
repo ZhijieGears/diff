@@ -5,6 +5,9 @@ license: Apache-2.0
 contract: contract/openapi.yaml
 operations:
   diffText: {call: request}
+  diffJson: {call: request}
+  applyJsonPatch: {call: request}
+  applyMergePatch: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

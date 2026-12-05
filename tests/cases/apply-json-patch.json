@@ -1,0 +1,2780 @@
+{
+ "operation": "applyJsonPatch",
+ "note": "spec: json-patch-tests spec_tests.json (the examples of RFC 6902 Appendix A), tests: its tests.json, both at commit 2a928f9044aad35c74e2788d498bcf2c6b91adea (https://github.com/json-patch/json-patch-tests, Apache-2.0), including the ones it marks disabled; the two whose operation has a member twice are left out, the cases' JSON cannot hold them. Where they expect an error the problem follows the contract; the last three cases follow RFC 6902.",
+ "cases": [
+  {
+   "comment": "spec: 4.1. add with missing object",
+   "request": {
+    "document": {
+     "q": {
+      "bar": 2
+     }
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/a/b",
+      "value": 1
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "path_missing"
+   }
+  },
+  {
+   "comment": "spec: A.1.  Adding an Object Member",
+   "request": {
+    "document": {
+     "foo": "bar"
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/baz",
+      "value": "qux"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "baz": "qux",
+     "foo": "bar"
+    }
+   }
+  },
+  {
+   "comment": "spec: A.2.  Adding an Array Element",
+   "request": {
+    "document": {
+     "foo": [
+      "bar",
+      "baz"
+     ]
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/foo/1",
+      "value": "qux"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": [
+      "bar",
+      "qux",
+      "baz"
+     ]
+    }
+   }
+  },
+  {
+   "comment": "spec: A.3.  Removing an Object Member",
+   "request": {
+    "document": {
+     "baz": "qux",
+     "foo": "bar"
+    },
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/baz"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": "bar"
+    }
+   }
+  },
+  {
+   "comment": "spec: A.4.  Removing an Array Element",
+   "request": {
+    "document": {
+     "foo": [
+      "bar",
+      "qux",
+      "baz"
+     ]
+    },
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/foo/1"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": [
+      "bar",
+      "baz"
+     ]
+    }
+   }
+  },
+  {
+   "comment": "spec: A.5.  Replacing a Value",
+   "request": {
+    "document": {
+     "baz": "qux",
+     "foo": "bar"
+    },
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/baz",
+      "value": "boo"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "baz": "boo",
+     "foo": "bar"
+    }
+   }
+  },
+  {
+   "comment": "spec: A.6.  Moving a Value",
+   "request": {
+    "document": {
+     "foo": {
+      "bar": "baz",
+      "waldo": "fred"
+     },
+     "qux": {
+      "corge": "grault"
+     }
+    },
+    "patch": [
+     {
+      "op": "move",
+      "from": "/foo/waldo",
+      "path": "/qux/thud"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": {
+      "bar": "baz"
+     },
+     "qux": {
+      "corge": "grault",
+      "thud": "fred"
+     }
+    }
+   }
+  },
+  {
+   "comment": "spec: A.7.  Moving an Array Element",
+   "request": {
+    "document": {
+     "foo": [
+      "all",
+      "grass",
+      "cows",
+      "eat"
+     ]
+    },
+    "patch": [
+     {
+      "op": "move",
+      "from": "/foo/1",
+      "path": "/foo/3"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": [
+      "all",
+      "cows",
+      "eat",
+      "grass"
+     ]
+    }
+   }
+  },
+  {
+   "comment": "spec: A.8.  Testing a Value: Success",
+   "request": {
+    "document": {
+     "baz": "qux",
+     "foo": [
+      "a",
+      2,
+      "c"
+     ]
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/baz",
+      "value": "qux"
+     },
+     {
+      "op": "test",
+      "path": "/foo/1",
+      "value": 2
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "baz": "qux",
+     "foo": [
+      "a",
+      2,
+      "c"
+     ]
+    }
+   }
+  },
+  {
+   "comment": "spec: A.9.  Testing a Value: Error",
+   "request": {
+    "document": {
+     "baz": "qux"
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/baz",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "test_failed"
+   }
+  },
+  {
+   "comment": "spec: A.10.  Adding a nested Member Object",
+   "request": {
+    "document": {
+     "foo": "bar"
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/child",
+      "value": {
+       "grandchild": {}
+      }
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": "bar",
+     "child": {
+      "grandchild": {}
+     }
+    }
+   }
+  },
+  {
+   "comment": "spec: A.11.  Ignoring Unrecognized Elements",
+   "request": {
+    "document": {
+     "foo": "bar"
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/baz",
+      "value": "qux",
+      "xyz": 123
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": "bar",
+     "baz": "qux"
+    }
+   }
+  },
+  {
+   "comment": "spec: A.12.  Adding to a Non-existent Target",
+   "request": {
+    "document": {
+     "foo": "bar"
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/baz/bat",
+      "value": "qux"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "path_missing"
+   }
+  },
+  {
+   "comment": "spec: A.14. ~ Escape Ordering",
+   "request": {
+    "document": {
+     "/": 9,
+     "~1": 10
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/~01",
+      "value": 10
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "/": 9,
+     "~1": 10
+    }
+   }
+  },
+  {
+   "comment": "spec: A.15. Comparing Strings and Numbers",
+   "request": {
+    "document": {
+     "/": 9,
+     "~1": 10
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/~01",
+      "value": "10"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "test_failed"
+   }
+  },
+  {
+   "comment": "spec: A.16. Adding an Array Value",
+   "request": {
+    "document": {
+     "foo": [
+      "bar"
+     ]
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/foo/-",
+      "value": [
+       "abc",
+       "def"
+      ]
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": [
+      "bar",
+      [
+       "abc",
+       "def"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "comment": "tests: empty list, empty docs",
+   "request": {
+    "document": {},
+    "patch": []
+   },
+   "result": {
+    "ok": true,
+    "document": {}
+   }
+  },
+  {
+   "comment": "tests: empty patch list",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": []
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1
+    }
+   }
+  },
+  {
+   "comment": "tests: rearrangements OK?",
+   "request": {
+    "document": {
+     "foo": 1,
+     "bar": 2
+    },
+    "patch": []
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "bar": 2,
+     "foo": 1
+    }
+   }
+  },
+  {
+   "comment": "tests: rearrangements OK?  How about one level down ... array",
+   "request": {
+    "document": [
+     {
+      "foo": 1,
+      "bar": 2
+     }
+    ],
+    "patch": []
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     {
+      "bar": 2,
+      "foo": 1
+     }
+    ]
+   }
+  },
+  {
+   "comment": "tests: rearrangements OK?  How about one level down...",
+   "request": {
+    "document": {
+     "foo": {
+      "foo": 1,
+      "bar": 2
+     }
+    },
+    "patch": []
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": {
+      "bar": 2,
+      "foo": 1
+     }
+    }
+   }
+  },
+  {
+   "comment": "tests: add replaces any existing field",
+   "request": {
+    "document": {
+     "foo": null
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/foo",
+      "value": 1
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1
+    }
+   }
+  },
+  {
+   "comment": "tests: toplevel array",
+   "request": {
+    "document": [],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/0",
+      "value": "foo"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     "foo"
+    ]
+   }
+  },
+  {
+   "comment": "tests: toplevel array, no change",
+   "request": {
+    "document": [
+     "foo"
+    ],
+    "patch": []
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     "foo"
+    ]
+   }
+  },
+  {
+   "comment": "tests: toplevel object, numeric string",
+   "request": {
+    "document": {},
+    "patch": [
+     {
+      "op": "add",
+      "path": "/foo",
+      "value": "1"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": "1"
+    }
+   }
+  },
+  {
+   "comment": "tests: toplevel object, integer",
+   "request": {
+    "document": {},
+    "patch": [
+     {
+      "op": "add",
+      "path": "/foo",
+      "value": 1
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1
+    }
+   }
+  },
+  {
+   "comment": "tests: Toplevel scalar values OK?",
+   "request": {
+    "document": "foo",
+    "patch": [
+     {
+      "op": "replace",
+      "path": "",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": "bar"
+   }
+  },
+  {
+   "comment": "tests: replace object document with array document?",
+   "request": {
+    "document": {},
+    "patch": [
+     {
+      "op": "add",
+      "path": "",
+      "value": []
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": []
+   }
+  },
+  {
+   "comment": "tests: replace array document with object document?",
+   "request": {
+    "document": [],
+    "patch": [
+     {
+      "op": "add",
+      "path": "",
+      "value": {}
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {}
+   }
+  },
+  {
+   "comment": "tests: append to root array document?",
+   "request": {
+    "document": [],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/-",
+      "value": "hi"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     "hi"
+    ]
+   }
+  },
+  {
+   "comment": "tests: Add, / target",
+   "request": {
+    "document": {},
+    "patch": [
+     {
+      "op": "add",
+      "path": "/",
+      "value": 1
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "": 1
+    }
+   }
+  },
+  {
+   "comment": "tests: Add, /foo/ deep target (trailing slash)",
+   "request": {
+    "document": {
+     "foo": {}
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/foo/",
+      "value": 1
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": {
+      "": 1
+     }
+    }
+   }
+  },
+  {
+   "comment": "tests: Add composite value at top level",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/bar",
+      "value": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1,
+     "bar": [
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "comment": "tests: Add into composite value",
+   "request": {
+    "document": {
+     "foo": 1,
+     "baz": [
+      {
+       "qux": "hello"
+      }
+     ]
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/baz/0/foo",
+      "value": "world"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1,
+     "baz": [
+      {
+       "qux": "hello",
+       "foo": "world"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "bar": [
+      1,
+      2
+     ]
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/bar/8",
+      "value": "5"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "index_out_of_range"
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "bar": [
+      1,
+      2
+     ]
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/bar/-1",
+      "value": "5"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_pointer"
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/bar",
+      "value": true
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1,
+     "bar": true
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/bar",
+      "value": false
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1,
+     "bar": false
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/bar",
+      "value": null
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1,
+     "bar": null
+    }
+   }
+  },
+  {
+   "comment": "tests: 0 can be an array index or object element name",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/0",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1,
+     "0": "bar"
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": [
+     "foo"
+    ],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/1",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     "foo",
+     "bar"
+    ]
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": [
+     "foo",
+     "sil"
+    ],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/1",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     "foo",
+     "bar",
+     "sil"
+    ]
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": [
+     "foo",
+     "sil"
+    ],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/0",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     "bar",
+     "foo",
+     "sil"
+    ]
+   }
+  },
+  {
+   "comment": "tests: push item to array via last index + 1",
+   "request": {
+    "document": [
+     "foo",
+     "sil"
+    ],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/2",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     "foo",
+     "sil",
+     "bar"
+    ]
+   }
+  },
+  {
+   "comment": "tests: add item to array at index > length should fail",
+   "request": {
+    "document": [
+     "foo",
+     "sil"
+    ],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/3",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "index_out_of_range"
+   }
+  },
+  {
+   "comment": "tests: test against implementation-specific numeric parsing",
+   "request": {
+    "document": {
+     "1e0": "foo"
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/1e0",
+      "value": "foo"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "1e0": "foo"
+    }
+   }
+  },
+  {
+   "comment": "tests: test with bad number should fail",
+   "request": {
+    "document": [
+     "foo",
+     "bar"
+    ],
+    "patch": [
+     {
+      "op": "test",
+      "path": "/1e0",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_pointer"
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": [
+     "foo",
+     "sil"
+    ],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/bar",
+      "value": 42
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_pointer"
+   }
+  },
+  {
+   "comment": "tests: value in array add not flattened",
+   "request": {
+    "document": [
+     "foo",
+     "sil"
+    ],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/1",
+      "value": [
+       "bar",
+       "baz"
+      ]
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     "foo",
+     [
+      "bar",
+      "baz"
+     ],
+     "sil"
+    ]
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "foo": 1,
+     "bar": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "foo": 1,
+     "baz": [
+      {
+       "qux": "hello"
+      }
+     ]
+    },
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/baz/0/qux"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1,
+     "baz": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "foo": 1,
+     "baz": [
+      {
+       "qux": "hello"
+      }
+     ]
+    },
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/foo",
+      "value": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "baz": [
+      {
+       "qux": "hello"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "foo": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "baz": [
+      {
+       "qux": "hello"
+      }
+     ]
+    },
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/baz/0/qux",
+      "value": "world"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "baz": [
+      {
+       "qux": "world"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": [
+     "foo"
+    ],
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/0",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     "bar"
+    ]
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": [
+     ""
+    ],
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/0",
+      "value": 0
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     0
+    ]
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": [
+     ""
+    ],
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/0",
+      "value": true
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     true
+    ]
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": [
+     ""
+    ],
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/0",
+      "value": false
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     false
+    ]
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": [
+     ""
+    ],
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/0",
+      "value": null
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     null
+    ]
+   }
+  },
+  {
+   "comment": "tests: value in array replace not flattened",
+   "request": {
+    "document": [
+     "foo",
+     "sil"
+    ],
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/1",
+      "value": [
+       "bar",
+       "baz"
+      ]
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     "foo",
+     [
+      "bar",
+      "baz"
+     ]
+    ]
+   }
+  },
+  {
+   "comment": "tests: replace whole document",
+   "request": {
+    "document": {
+     "foo": "bar"
+    },
+    "patch": [
+     {
+      "op": "replace",
+      "path": "",
+      "value": {
+       "baz": "qux"
+      }
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "baz": "qux"
+    }
+   }
+  },
+  {
+   "comment": "tests: test replace with missing parent key should fail",
+   "request": {
+    "document": {
+     "bar": "baz"
+    },
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/foo/bar",
+      "value": false
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "path_missing"
+   }
+  },
+  {
+   "comment": "tests: spurious patch properties",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/foo",
+      "value": 1,
+      "spurious": 1
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1
+    }
+   }
+  },
+  {
+   "comment": "tests: null value should be valid obj property",
+   "request": {
+    "document": {
+     "foo": null
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/foo",
+      "value": null
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": null
+    }
+   }
+  },
+  {
+   "comment": "tests: null value should be valid obj property to be replaced with something truthy",
+   "request": {
+    "document": {
+     "foo": null
+    },
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/foo",
+      "value": "truthy"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": "truthy"
+    }
+   }
+  },
+  {
+   "comment": "tests: null value should be valid obj property to be moved",
+   "request": {
+    "document": {
+     "foo": null
+    },
+    "patch": [
+     {
+      "op": "move",
+      "from": "/foo",
+      "path": "/bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "bar": null
+    }
+   }
+  },
+  {
+   "comment": "tests: null value should be valid obj property to be copied",
+   "request": {
+    "document": {
+     "foo": null
+    },
+    "patch": [
+     {
+      "op": "copy",
+      "from": "/foo",
+      "path": "/bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": null,
+     "bar": null
+    }
+   }
+  },
+  {
+   "comment": "tests: null value should be valid obj property to be removed",
+   "request": {
+    "document": {
+     "foo": null
+    },
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/foo"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {}
+   }
+  },
+  {
+   "comment": "tests: null value should still be valid obj property replace other value",
+   "request": {
+    "document": {
+     "foo": "bar"
+    },
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/foo",
+      "value": null
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": null
+    }
+   }
+  },
+  {
+   "comment": "tests: test should pass despite rearrangement",
+   "request": {
+    "document": {
+     "foo": {
+      "foo": 1,
+      "bar": 2
+     }
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/foo",
+      "value": {
+       "bar": 2,
+       "foo": 1
+      }
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": {
+      "foo": 1,
+      "bar": 2
+     }
+    }
+   }
+  },
+  {
+   "comment": "tests: test should pass despite (nested) rearrangement",
+   "request": {
+    "document": {
+     "foo": [
+      {
+       "foo": 1,
+       "bar": 2
+      }
+     ]
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/foo",
+      "value": [
+       {
+        "bar": 2,
+        "foo": 1
+       }
+      ]
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": [
+      {
+       "foo": 1,
+       "bar": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "comment": "tests: test should pass - no error",
+   "request": {
+    "document": {
+     "foo": {
+      "bar": [
+       1,
+       2,
+       5,
+       4
+      ]
+     }
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/foo",
+      "value": {
+       "bar": [
+        1,
+        2,
+        5,
+        4
+       ]
+      }
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": {
+      "bar": [
+       1,
+       2,
+       5,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "foo": {
+      "bar": [
+       1,
+       2,
+       5,
+       4
+      ]
+     }
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/foo",
+      "value": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "test_failed"
+   }
+  },
+  {
+   "comment": "tests: Whole document",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "",
+      "value": {
+       "foo": 1
+      }
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1
+    }
+   }
+  },
+  {
+   "comment": "tests: Empty-string element",
+   "request": {
+    "document": {
+     "": 1
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/",
+      "value": 1
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "": 1
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "foo": [
+      "bar",
+      "baz"
+     ],
+     "": 0,
+     "a/b": 1,
+     "c%d": 2,
+     "e^f": 3,
+     "g|h": 4,
+     "i\\j": 5,
+     "k\"l": 6,
+     " ": 7,
+     "m~n": 8
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/foo",
+      "value": [
+       "bar",
+       "baz"
+      ]
+     },
+     {
+      "op": "test",
+      "path": "/foo/0",
+      "value": "bar"
+     },
+     {
+      "op": "test",
+      "path": "/",
+      "value": 0
+     },
+     {
+      "op": "test",
+      "path": "/a~1b",
+      "value": 1
+     },
+     {
+      "op": "test",
+      "path": "/c%d",
+      "value": 2
+     },
+     {
+      "op": "test",
+      "path": "/e^f",
+      "value": 3
+     },
+     {
+      "op": "test",
+      "path": "/g|h",
+      "value": 4
+     },
+     {
+      "op": "test",
+      "path": "/i\\j",
+      "value": 5
+     },
+     {
+      "op": "test",
+      "path": "/k\"l",
+      "value": 6
+     },
+     {
+      "op": "test",
+      "path": "/ ",
+      "value": 7
+     },
+     {
+      "op": "test",
+      "path": "/m~0n",
+      "value": 8
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "": 0,
+     " ": 7,
+     "a/b": 1,
+     "c%d": 2,
+     "e^f": 3,
+     "foo": [
+      "bar",
+      "baz"
+     ],
+     "g|h": 4,
+     "i\\j": 5,
+     "k\"l": 6,
+     "m~n": 8
+    }
+   }
+  },
+  {
+   "comment": "tests: Move to same location has no effect",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": [
+     {
+      "op": "move",
+      "from": "/foo",
+      "path": "/foo"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": 1
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "foo": 1,
+     "baz": [
+      {
+       "qux": "hello"
+      }
+     ]
+    },
+    "patch": [
+     {
+      "op": "move",
+      "from": "/foo",
+      "path": "/bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "baz": [
+      {
+       "qux": "hello"
+      }
+     ],
+     "bar": 1
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "baz": [
+      {
+       "qux": "hello"
+      }
+     ],
+     "bar": 1
+    },
+    "patch": [
+     {
+      "op": "move",
+      "from": "/baz/0/qux",
+      "path": "/baz/1"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "baz": [
+      {},
+      "hello"
+     ],
+     "bar": 1
+    }
+   }
+  },
+  {
+   "comment": "tests",
+   "request": {
+    "document": {
+     "baz": [
+      {
+       "qux": "hello"
+      }
+     ],
+     "bar": 1
+    },
+    "patch": [
+     {
+      "op": "copy",
+      "from": "/baz/0",
+      "path": "/boo"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "baz": [
+      {
+       "qux": "hello"
+      }
+     ],
+     "bar": 1,
+     "boo": {
+      "qux": "hello"
+     }
+    }
+   }
+  },
+  {
+   "comment": "tests: replacing the root of the document is possible with add",
+   "request": {
+    "document": {
+     "foo": "bar"
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "",
+      "value": {
+       "baz": "qux"
+      }
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "baz": "qux"
+    }
+   }
+  },
+  {
+   "comment": "tests: Adding to \"/-\" adds to the end of the array",
+   "request": {
+    "document": [
+     1,
+     2
+    ],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/-",
+      "value": {
+       "foo": [
+        "bar",
+        "baz"
+       ]
+      }
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     1,
+     2,
+     {
+      "foo": [
+       "bar",
+       "baz"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "comment": "tests: Adding to \"/-\" adds to the end of the array, even n levels down",
+   "request": {
+    "document": [
+     1,
+     2,
+     [
+      3,
+      [
+       4,
+       5
+      ]
+     ]
+    ],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/2/1/-",
+      "value": {
+       "foo": [
+        "bar",
+        "baz"
+       ]
+      }
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     1,
+     2,
+     [
+      3,
+      [
+       4,
+       5,
+       {
+        "foo": [
+         "bar",
+         "baz"
+        ]
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "comment": "tests: test remove with bad number should fail",
+   "request": {
+    "document": {
+     "foo": 1,
+     "baz": [
+      {
+       "qux": "hello"
+      }
+     ]
+    },
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/baz/1e0/qux"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_pointer"
+   }
+  },
+  {
+   "comment": "tests: test remove on array",
+   "request": {
+    "document": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/0"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "comment": "tests: test repeated removes",
+   "request": {
+    "document": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/1"
+     },
+     {
+      "op": "remove",
+      "path": "/2"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "comment": "tests: test remove with bad index should fail",
+   "request": {
+    "document": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/1e0"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_pointer"
+   }
+  },
+  {
+   "comment": "tests: test replace with bad number should fail",
+   "request": {
+    "document": [
+     ""
+    ],
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/1e0",
+      "value": false
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_pointer"
+   }
+  },
+  {
+   "comment": "tests: test copy with bad number should fail",
+   "request": {
+    "document": {
+     "baz": [
+      1,
+      2,
+      3
+     ],
+     "bar": 1
+    },
+    "patch": [
+     {
+      "op": "copy",
+      "from": "/baz/1e0",
+      "path": "/boo"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_pointer"
+   }
+  },
+  {
+   "comment": "tests: test move with bad number should fail",
+   "request": {
+    "document": {
+     "foo": 1,
+     "baz": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "patch": [
+     {
+      "op": "move",
+      "from": "/baz/1e0",
+      "path": "/foo"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_pointer"
+   }
+  },
+  {
+   "comment": "tests: test add with bad number should fail",
+   "request": {
+    "document": [
+     "foo",
+     "sil"
+    ],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/1e0",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_pointer"
+   }
+  },
+  {
+   "comment": "tests: missing 'path' parameter",
+   "request": {
+    "document": {},
+    "patch": [
+     {
+      "op": "add",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_operation"
+   }
+  },
+  {
+   "comment": "tests: 'path' parameter with null value",
+   "request": {
+    "document": {},
+    "patch": [
+     {
+      "op": "add",
+      "path": null,
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_operation"
+   }
+  },
+  {
+   "comment": "tests: invalid JSON Pointer token",
+   "request": {
+    "document": {},
+    "patch": [
+     {
+      "op": "add",
+      "path": "foo",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_pointer"
+   }
+  },
+  {
+   "comment": "tests: missing 'value' parameter to add",
+   "request": {
+    "document": [
+     1
+    ],
+    "patch": [
+     {
+      "op": "add",
+      "path": "/-"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_operation"
+   }
+  },
+  {
+   "comment": "tests: missing 'value' parameter to replace",
+   "request": {
+    "document": [
+     1
+    ],
+    "patch": [
+     {
+      "op": "replace",
+      "path": "/0"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_operation"
+   }
+  },
+  {
+   "comment": "tests: missing 'value' parameter to test",
+   "request": {
+    "document": [
+     null
+    ],
+    "patch": [
+     {
+      "op": "test",
+      "path": "/0"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_operation"
+   }
+  },
+  {
+   "comment": "tests: missing value parameter to test - where undef is falsy",
+   "request": {
+    "document": [
+     false
+    ],
+    "patch": [
+     {
+      "op": "test",
+      "path": "/0"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_operation"
+   }
+  },
+  {
+   "comment": "tests: missing from parameter to copy",
+   "request": {
+    "document": [
+     1
+    ],
+    "patch": [
+     {
+      "op": "copy",
+      "path": "/-"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_operation"
+   }
+  },
+  {
+   "comment": "tests: missing from location to copy",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": [
+     {
+      "op": "copy",
+      "from": "/bar",
+      "path": "/foo"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "path_missing"
+   }
+  },
+  {
+   "comment": "tests: missing from parameter to move",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": [
+     {
+      "op": "move",
+      "path": ""
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_operation"
+   }
+  },
+  {
+   "comment": "tests: missing from location to move",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": [
+     {
+      "op": "move",
+      "from": "/bar",
+      "path": "/foo"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "path_missing"
+   }
+  },
+  {
+   "comment": "tests: unrecognized op should fail",
+   "request": {
+    "document": {
+     "foo": 1
+    },
+    "patch": [
+     {
+      "op": "spam",
+      "path": "/foo",
+      "value": 1
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_operation"
+   }
+  },
+  {
+   "comment": "tests: test with bad array number that has leading zeros",
+   "request": {
+    "document": [
+     "foo",
+     "bar"
+    ],
+    "patch": [
+     {
+      "op": "test",
+      "path": "/00",
+      "value": "foo"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_pointer"
+   }
+  },
+  {
+   "comment": "tests: test with bad array number that has leading zeros",
+   "request": {
+    "document": [
+     "foo",
+     "bar"
+    ],
+    "patch": [
+     {
+      "op": "test",
+      "path": "/01",
+      "value": "bar"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "invalid_pointer"
+   }
+  },
+  {
+   "comment": "tests: Removing nonexistent field",
+   "request": {
+    "document": {
+     "foo": "bar"
+    },
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/baz"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "path_missing"
+   }
+  },
+  {
+   "comment": "tests: Removing deep nonexistent path",
+   "request": {
+    "document": {
+     "foo": "bar"
+    },
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/missing1/missing2"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "path_missing"
+   }
+  },
+  {
+   "comment": "tests: Removing nonexistent index",
+   "request": {
+    "document": [
+     "foo",
+     "bar"
+    ],
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/2"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "index_out_of_range"
+   }
+  },
+  {
+   "comment": "tests: Patch with different capitalisation than doc",
+   "request": {
+    "document": {
+     "foo": "bar"
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/FOO",
+      "value": "BAR"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": "bar",
+     "FOO": "BAR"
+    }
+   }
+  },
+  {
+   "comment": "tests: test copy object then change destination",
+   "request": {
+    "document": {
+     "foo": {
+      "bar": {
+       "baz": [
+        {
+         "boo": "net"
+        }
+       ]
+      }
+     }
+    },
+    "patch": [
+     {
+      "op": "copy",
+      "from": "/foo",
+      "path": "/bak"
+     },
+     {
+      "op": "replace",
+      "path": "/bak/bar/baz/0/boo",
+      "value": "qux"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": {
+      "bar": {
+       "baz": [
+        {
+         "boo": "net"
+        }
+       ]
+      }
+     },
+     "bak": {
+      "bar": {
+       "baz": [
+        {
+         "boo": "qux"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "comment": "tests: test copy object then change source",
+   "request": {
+    "document": {
+     "foo": {
+      "bar": {
+       "baz": [
+        {
+         "boo": "net"
+        }
+       ]
+      }
+     }
+    },
+    "patch": [
+     {
+      "op": "copy",
+      "from": "/foo",
+      "path": "/bak"
+     },
+     {
+      "op": "replace",
+      "path": "/foo/bar/baz/0/boo",
+      "value": "qux"
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "foo": {
+      "bar": {
+       "baz": [
+        {
+         "boo": "qux"
+        }
+       ]
+      }
+     },
+     "bak": {
+      "bar": {
+       "baz": [
+        {
+         "boo": "net"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "comment": "RFC 6902 4.4: from must not be a proper prefix of path",
+   "request": {
+    "document": {
+     "a": {
+      "b": 1
+     }
+    },
+    "patch": [
+     {
+      "op": "move",
+      "from": "/a",
+      "path": "/a/b/c"
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 0,
+    "problem": "move_into_child"
+   }
+  },
+  {
+   "comment": "RFC 6902 4.6: numbers equal by value",
+   "request": {
+    "document": {
+     "n": 1.0
+    },
+    "patch": [
+     {
+      "op": "test",
+      "path": "/n",
+      "value": 1
+     },
+     {
+      "op": "test",
+      "path": "/n",
+      "value": 1.0
+     }
+    ]
+   },
+   "result": {
+    "ok": true,
+    "document": {
+     "n": 1.0
+    }
+   }
+  },
+  {
+   "comment": "the second operation fails: the document is left as it was",
+   "request": {
+    "document": {
+     "a": 1
+    },
+    "patch": [
+     {
+      "op": "remove",
+      "path": "/a"
+     },
+     {
+      "op": "test",
+      "path": "/a",
+      "value": 1
+     }
+    ]
+   },
+   "result": {
+    "ok": false,
+    "index": 1,
+    "problem": "path_missing"
+   }
+  }
+ ]
+}

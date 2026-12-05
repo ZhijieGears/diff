@@ -1,0 +1,293 @@
+{
+ "operation": "applyMergePatch",
+ "note": "RFC 7396 (which obsoletes RFC 7386): the example of section 3 and the test cases of Appendix A (https://www.rfc-editor.org/rfc/rfc7396).",
+ "cases": [
+  {
+   "request": {
+    "document": {
+     "title": "Goodbye!",
+     "author": {
+      "givenName": "John",
+      "familyName": "Doe"
+     },
+     "tags": [
+      "example",
+      "sample"
+     ],
+     "content": "This will be unchanged"
+    },
+    "patch": {
+     "title": "Hello!",
+     "phoneNumber": "+01-123-456-7890",
+     "author": {
+      "familyName": null
+     },
+     "tags": [
+      "example"
+     ]
+    }
+   },
+   "result": {
+    "document": {
+     "title": "Hello!",
+     "author": {
+      "givenName": "John"
+     },
+     "tags": [
+      "example"
+     ],
+     "content": "This will be unchanged",
+     "phoneNumber": "+01-123-456-7890"
+    }
+   }
+  },
+  {
+   "request": {
+    "document": {
+     "a": "b"
+    },
+    "patch": {
+     "a": "c"
+    }
+   },
+   "result": {
+    "document": {
+     "a": "c"
+    }
+   }
+  },
+  {
+   "request": {
+    "document": {
+     "a": "b"
+    },
+    "patch": {
+     "b": "c"
+    }
+   },
+   "result": {
+    "document": {
+     "a": "b",
+     "b": "c"
+    }
+   }
+  },
+  {
+   "request": {
+    "document": {
+     "a": "b"
+    },
+    "patch": {
+     "a": null
+    }
+   },
+   "result": {
+    "document": {}
+   }
+  },
+  {
+   "request": {
+    "document": {
+     "a": "b",
+     "b": "c"
+    },
+    "patch": {
+     "a": null
+    }
+   },
+   "result": {
+    "document": {
+     "b": "c"
+    }
+   }
+  },
+  {
+   "request": {
+    "document": {
+     "a": [
+      "b"
+     ]
+    },
+    "patch": {
+     "a": "c"
+    }
+   },
+   "result": {
+    "document": {
+     "a": "c"
+    }
+   }
+  },
+  {
+   "request": {
+    "document": {
+     "a": "c"
+    },
+    "patch": {
+     "a": [
+      "b"
+     ]
+    }
+   },
+   "result": {
+    "document": {
+     "a": [
+      "b"
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "document": {
+     "a": {
+      "b": "c"
+     }
+    },
+    "patch": {
+     "a": {
+      "b": "d",
+      "c": null
+     }
+    }
+   },
+   "result": {
+    "document": {
+     "a": {
+      "b": "d"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "document": {
+     "a": [
+      {
+       "b": "c"
+      }
+     ]
+    },
+    "patch": {
+     "a": [
+      1
+     ]
+    }
+   },
+   "result": {
+    "document": {
+     "a": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "document": [
+     "a",
+     "b"
+    ],
+    "patch": [
+     "c",
+     "d"
+    ]
+   },
+   "result": {
+    "document": [
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "request": {
+    "document": {
+     "a": "b"
+    },
+    "patch": [
+     "c"
+    ]
+   },
+   "result": {
+    "document": [
+     "c"
+    ]
+   }
+  },
+  {
+   "request": {
+    "document": {
+     "a": "foo"
+    },
+    "patch": null
+   },
+   "result": {
+    "document": null
+   }
+  },
+  {
+   "request": {
+    "document": {
+     "a": "foo"
+    },
+    "patch": "bar"
+   },
+   "result": {
+    "document": "bar"
+   }
+  },
+  {
+   "request": {
+    "document": {
+     "e": null
+    },
+    "patch": {
+     "a": 1
+    }
+   },
+   "result": {
+    "document": {
+     "e": null,
+     "a": 1
+    }
+   }
+  },
+  {
+   "request": {
+    "document": [
+     1,
+     2
+    ],
+    "patch": {
+     "a": "b",
+     "c": null
+    }
+   },
+   "result": {
+    "document": {
+     "a": "b"
+    }
+   }
+  },
+  {
+   "request": {
+    "document": {},
+    "patch": {
+     "a": {
+      "bb": {
+       "ccc": null
+      }
+     }
+    }
+   },
+   "result": {
+    "document": {
+     "a": {
+      "bb": {}
+     }
+    }
+   }
+  }
+ ]
+}
