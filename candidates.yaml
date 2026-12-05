@@ -8,10 +8,10 @@ functions:
         - {title: "E. W. Myers, An O(ND) Difference Algorithm and Its Variations (Algorithmica 1, 1986)"}
         - {title: diff-match-patch 20241021（参照实现与用例）, url: https://github.com/google/diff-match-patch}
       candidates:
-        - {own: true, lang: go, cases: 6/6}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 6/6}
-        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 5/6}
-        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 6/6}
+        - {own: true, lang: go, cases: 6/6, ns: [2025, 2013], cpu: [2469, 2453], alloc: [2141, 2141], mem: [368384, 370512]}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 6/6, ns: [1839, 1812], cpu: [2146, 2110], alloc: [1421, 1421], mem: [374680, 368832]}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 5/6, ns: [2273, 2230], cpu: [2991, 2922], alloc: [3237, 3237], mem: [379576, 384768]}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 6/6, ns: [2132, 2116], cpu: [3285, 3261], alloc: [4731, 4731], mem: [363048, 368304]}
     - part: 词级比对
       status: 进行中
       note: 词按 UAX #29 切分（rivo/uniseg v0.4.7）；用例只比改动的词数最少
@@ -19,18 +19,18 @@ functions:
         - {title: "Unicode Standard Annex #29, Unicode Text Segmentation", url: https://www.unicode.org/reports/tr29/}
         - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
       candidates:
-        - {own: true, lang: go, cases: 5/5}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 5/5}
-        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 5/5}
+        - {own: true, lang: go, cases: 5/5, ns: [6480, 6550], cpu: [7716, 7741], alloc: [5538, 5538], mem: [368384, 370512]}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 5/5, ns: [6109, 6262], cpu: [7103, 7221], alloc: [4339, 4339], mem: [374680, 368832]}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 5/5, ns: [7878, 7772], cpu: [9703, 9594], alloc: [8320, 8320], mem: [379576, 384768]}
     - part: 字级比对
       status: 进行中
       note: 照 diff-match-patch 先按行比、再在改动的行里按字比，并做语义整理；用例与它的结果逐段相同
       refs:
         - {title: diff-match-patch 20241021（参照实现与用例：testDiffMain、testDiffCleanupSemantic）, url: https://github.com/google/diff-match-patch}
       candidates:
-        - {own: true, lang: go, cases: 35/35}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 35/35}
-        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 20/35}
+        - {own: true, lang: go, cases: 35/35, ns: [17582, 17436], cpu: [20005, 19836], alloc: [8491, 8492], mem: [368384, 370512]}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 35/35, ns: [20881, 20700], cpu: [23146, 23006], alloc: [7461, 7463], mem: [374680, 368832]}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 20/35, ns: [9796, 10438], cpu: [12317, 13163], alloc: [8433, 8434], mem: [363048, 368304]}
     - part: 忽略空白、大小写与全半角
       status: 进行中
       note: 几个库都没有这些选项
@@ -38,33 +38,33 @@ functions:
         - {title: Unicode CaseFolding.txt（简单折叠）, url: https://www.unicode.org/Public/UCD/latest/ucd/CaseFolding.txt}
         - {title: git diff --ignore-space-change 与 --ignore-all-space, url: https://git-scm.com/docs/git-diff}
       candidates:
-        - {own: true, lang: go, cases: 15/15}
+        - {own: true, lang: go, cases: 15/15, ns: [1433, 1419], cpu: [1643, 1625], alloc: [790, 790], mem: [368384, 370512]}
     - part: 长文档的段落级比对
       status: 进行中
       note: 一份 200 段、约 2 万字的中英文文本的两版
       refs:
         - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
       candidates:
-        - {own: true, lang: go, cases: 1/1}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 1/1}
-        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 1/1}
-        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 1/1}
+        - {own: true, lang: go, cases: 1/1, ns: [171787, 168705], cpu: [220815, 216460], alloc: [166985, 166985], mem: [368384, 370512]}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 1/1, ns: [206244, 204129], cpu: [277572, 275375], alloc: [223232, 223233], mem: [374680, 368832]}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [230884, 225653], cpu: [322872, 311839], alloc: [287465, 287465], mem: [379576, 384768]}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 1/1, ns: [151745, 141652], cpu: [178085, 163711], alloc: [88312, 88312], mem: [363048, 368304]}
     - part: 长文档的词级比对
       status: 进行中
       refs:
         - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
       candidates:
-        - {own: true, lang: go, cases: 1/1}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 1/1}
-        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 0/1}
+        - {own: true, lang: go, cases: 1/1, ns: [5368103, 5478476], cpu: [7710779, 7864892], alloc: [5839075, 5839078], mem: [368384, 370512]}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 1/1, ns: [5090897, 5124657], cpu: [6768047, 6932070], alloc: [5197550, 5197559], mem: [374680, 368832]}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 0/1, ns: [70250954, 71084981], cpu: [102669500, 104658375], alloc: [72141599, 72141615], mem: [379576, 384768]}
     - part: 长文档的字级比对
       status: 进行中
       refs:
         - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
       candidates:
-        - {own: true, lang: go, cases: 1/1}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 0/1}
-        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 0/1}
+        - {own: true, lang: go, cases: 1/1, ns: [1150741, 1222447], cpu: [1899849, 2012652], alloc: [1555001, 1557082], mem: [368384, 370512]}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 0/1, ns: [1110020, 1116763], cpu: [1506832, 1494213], alloc: [984627, 982641], mem: [374680, 368832]}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 0/1, ns: [379134, 373055], cpu: [497044, 491519], alloc: [376762, 376790], mem: [363048, 368304]}
   "JSON、XML 的语义差异与补丁":
     - part: JSON Patch 的生成
       status: 进行中
@@ -73,33 +73,33 @@ functions:
         - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
         - {title: RFC 6901 JSON Pointer, url: https://www.rfc-editor.org/rfc/rfc6901}
       candidates:
-        - {own: true, lang: go, cases: 12/12}
-        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 12/12}
-        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 12/12, note: 数组按最长公共子序列比（LCS 选项）}
-        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, cases: 12/12}
+        - {own: true, lang: go, cases: 12/12, ns: [4503, 4452], cpu: [5600, 5546], alloc: [3778, 3778], mem: [368384, 370512]}
+        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 12/12, ns: [4369, 4276], cpu: [5102, 4973], alloc: [2174, 2174], mem: [360104, 360264]}
+        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, cases: 12/12, ns: [4203, 4235], cpu: [4873, 4899], alloc: [2107, 2107], mem: [360104, 360264], note: 数组按最长公共子序列比（LCS 选项）}
+        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, cases: 12/12, ns: [5354, 4788], cpu: [6308, 5636], alloc: [2664, 2663], mem: [368240, 368720]}
     - part: JSON Patch 的应用
       status: 进行中
       refs:
         - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
         - {title: json-patch-tests 2a928f9（用例）, url: https://github.com/json-patch/json-patch-tests}
       candidates:
-        - {own: true, lang: go, cases: 113/113}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 106/113}
+        - {own: true, lang: go, cases: 113/113, ns: [3859, 3830], cpu: [5136, 5042], alloc: [3130, 3130], mem: [368384, 370512]}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 106/113, ns: [4619, 4672], cpu: [5415, 5475], alloc: [1795, 1795], mem: [109336, 109528]}
     - part: JSON Merge Patch 的生成
       status: 进行中
       note: 用例只比“用生成的补丁改旧文档得到新文档”，新文档里对象有 null 成员时要报 null_value
       refs:
         - {title: RFC 7396 JSON Merge Patch, url: https://www.rfc-editor.org/rfc/rfc7396}
       candidates:
-        - {own: true, lang: go, cases: 6/6}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 3/6}
+        - {own: true, lang: go, cases: 6/6, ns: [2553, 2533], cpu: [3449, 3392], alloc: [2942, 2942], mem: [368384, 370512]}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 3/6, ns: [2400, 2443], cpu: [2986, 3042], alloc: [1839, 1839], mem: [109336, 109528]}
     - part: JSON Merge Patch 的应用
       status: 进行中
       refs:
         - {title: RFC 7396 JSON Merge Patch（第 3 节与附录 A 的用例）, url: https://www.rfc-editor.org/rfc/rfc7396}
       candidates:
-        - {own: true, lang: go, cases: 16/16}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 16/16}
+        - {own: true, lang: go, cases: 16/16, ns: [2539, 2492], cpu: [3431, 3381], alloc: [2858, 2858], mem: [368384, 370512]}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, cases: 16/16, ns: [2658, 2595], cpu: [3090, 3024], alloc: [1267, 1267], mem: [109336, 109528]}
     - part: XML 的语义差异
       status: 未开始
       note: 计划：属性不论顺序、命名空间按 URI 而不按前缀、可忽略只含空白的文本，子元素按序列比；差异写成 RFC 5261 的补丁

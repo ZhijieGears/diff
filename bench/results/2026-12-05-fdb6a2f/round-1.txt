@@ -1,0 +1,174 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit fdb6a2f; 2026-12-05T04:57:46Z
+# parts: 段落级比对, 词级比对, 字级比对, 忽略空白、大小写与全半角, 长文档的段落级比对, 长文档的词级比对, 长文档的字级比对, JSON Patch 的生成, JSON Patch 的应用, JSON Merge Patch 的生成, JSON Merge Patch 的应用; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/diff/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDiff/段落级比对/c0-12                	   97664	      2141 B/value	        37.33 allocs/value	      2409 cpu-ns/value	      1972 ns/value
+BenchmarkDiff/段落级比对/c0-12                	   99457	      2141 B/value	        37.33 allocs/value	      2518 cpu-ns/value	      2070 ns/value
+BenchmarkDiff/段落级比对/c0-12                	   97869	      2141 B/value	        37.33 allocs/value	      2441 cpu-ns/value	      2005 ns/value
+BenchmarkDiff/段落级比对/c0-12                	  101240	      2141 B/value	        37.33 allocs/value	      2526 cpu-ns/value	      2069 ns/value
+BenchmarkDiff/段落级比对/c0-12                	   98018	      2141 B/value	        37.33 allocs/value	      2469 cpu-ns/value	      2025 ns/value
+BenchmarkDiff/段落级比对/c1-12                	  106872	      1421 B/value	        37.67 allocs/value	      2161 cpu-ns/value	      1854 ns/value
+BenchmarkDiff/段落级比对/c1-12                	  101014	      1421 B/value	        37.67 allocs/value	      2180 cpu-ns/value	      1873 ns/value
+BenchmarkDiff/段落级比对/c1-12                	  108560	      1421 B/value	        37.67 allocs/value	      2146 cpu-ns/value	      1839 ns/value
+BenchmarkDiff/段落级比对/c1-12                	  109501	      1421 B/value	        37.67 allocs/value	      2137 cpu-ns/value	      1824 ns/value
+BenchmarkDiff/段落级比对/c1-12                	  113716	      1421 B/value	        37.67 allocs/value	      2134 cpu-ns/value	      1828 ns/value
+BenchmarkDiff/段落级比对/c2-12                	   86118	      3237 B/value	        40.00 allocs/value	      3086 cpu-ns/value	      2342 ns/value
+BenchmarkDiff/段落级比对/c2-12                	   88525	      3237 B/value	        40.00 allocs/value	      2985 cpu-ns/value	      2266 ns/value
+BenchmarkDiff/段落级比对/c2-12                	   89348	      3237 B/value	        40.00 allocs/value	      2992 cpu-ns/value	      2273 ns/value
+BenchmarkDiff/段落级比对/c2-12                	   94209	      3237 B/value	        40.00 allocs/value	      2940 cpu-ns/value	      2255 ns/value
+BenchmarkDiff/段落级比对/c2-12                	   85370	      3237 B/value	        40.00 allocs/value	      2991 cpu-ns/value	      2287 ns/value
+BenchmarkDiff/段落级比对/c3-12                	   94004	      4731 B/value	        30.33 allocs/value	      3279 cpu-ns/value	      2145 ns/value
+BenchmarkDiff/段落级比对/c3-12                	   93830	      4731 B/value	        30.33 allocs/value	      3282 cpu-ns/value	      2130 ns/value
+BenchmarkDiff/段落级比对/c3-12                	   96807	      4731 B/value	        30.33 allocs/value	      3285 cpu-ns/value	      2132 ns/value
+BenchmarkDiff/段落级比对/c3-12                	   93070	      4731 B/value	        30.33 allocs/value	      3331 cpu-ns/value	      2179 ns/value
+BenchmarkDiff/段落级比对/c3-12                	   96376	      4731 B/value	        30.33 allocs/value	      3287 cpu-ns/value	      2132 ns/value
+BenchmarkDiff/词级比对/c0-12                 	   37682	      5538 B/value	        53.80 allocs/value	      7540 cpu-ns/value	      6355 ns/value
+BenchmarkDiff/词级比对/c0-12                 	   36063	      5538 B/value	        53.80 allocs/value	      7716 cpu-ns/value	      6480 ns/value
+BenchmarkDiff/词级比对/c0-12                 	   35737	      5538 B/value	        53.80 allocs/value	      7720 cpu-ns/value	      6512 ns/value
+BenchmarkDiff/词级比对/c0-12                 	   37639	      5538 B/value	        53.80 allocs/value	      7606 cpu-ns/value	      6399 ns/value
+BenchmarkDiff/词级比对/c0-12                 	   36284	      5538 B/value	        53.80 allocs/value	      7806 cpu-ns/value	      6583 ns/value
+BenchmarkDiff/词级比对/c1-12                 	   39310	      4339 B/value	        54.40 allocs/value	      7050 cpu-ns/value	      6081 ns/value
+BenchmarkDiff/词级比对/c1-12                 	   41448	      4339 B/value	        54.40 allocs/value	      7103 cpu-ns/value	      6109 ns/value
+BenchmarkDiff/词级比对/c1-12                 	   39326	      4339 B/value	        54.40 allocs/value	      7174 cpu-ns/value	      6196 ns/value
+BenchmarkDiff/词级比对/c1-12                 	   39496	      4339 B/value	        54.40 allocs/value	      7024 cpu-ns/value	      6043 ns/value
+BenchmarkDiff/词级比对/c1-12                 	   36904	      4339 B/value	        54.40 allocs/value	      7252 cpu-ns/value	      6275 ns/value
+BenchmarkDiff/词级比对/c2-12                 	   30813	      8320 B/value	        79.80 allocs/value	      9564 cpu-ns/value	      7742 ns/value
+BenchmarkDiff/词级比对/c2-12                 	   30328	      8320 B/value	        79.80 allocs/value	      9703 cpu-ns/value	      7878 ns/value
+BenchmarkDiff/词级比对/c2-12                 	   31207	      8320 B/value	        79.80 allocs/value	      9608 cpu-ns/value	      7799 ns/value
+BenchmarkDiff/词级比对/c2-12                 	   30070	      8320 B/value	        79.80 allocs/value	      9909 cpu-ns/value	      8066 ns/value
+BenchmarkDiff/词级比对/c2-12                 	   29800	      8320 B/value	        79.80 allocs/value	     10031 cpu-ns/value	      8132 ns/value
+BenchmarkDiff/字级比对/c0-12                 	    1849	      8491 B/value	        67.37 allocs/value	     20483 cpu-ns/value	     18074 ns/value
+BenchmarkDiff/字级比对/c0-12                 	    1910	      8491 B/value	        67.37 allocs/value	     19878 cpu-ns/value	     17541 ns/value
+BenchmarkDiff/字级比对/c0-12                 	    2014	      8491 B/value	        67.37 allocs/value	     19376 cpu-ns/value	     16903 ns/value
+BenchmarkDiff/字级比对/c0-12                 	    1831	      8492 B/value	        67.37 allocs/value	     20005 cpu-ns/value	     17582 ns/value
+BenchmarkDiff/字级比对/c0-12                 	    2036	      8492 B/value	        67.37 allocs/value	     20423 cpu-ns/value	     17912 ns/value
+BenchmarkDiff/字级比对/c1-12                 	    1580	      7457 B/value	       111.9 allocs/value	     22952 cpu-ns/value	     20739 ns/value
+BenchmarkDiff/字级比对/c1-12                 	    1786	      7458 B/value	       111.9 allocs/value	     24333 cpu-ns/value	     21988 ns/value
+BenchmarkDiff/字级比对/c1-12                 	    1701	      7461 B/value	       111.9 allocs/value	     23146 cpu-ns/value	     20881 ns/value
+BenchmarkDiff/字级比对/c1-12                 	    1472	      7461 B/value	       111.9 allocs/value	     23763 cpu-ns/value	     21430 ns/value
+BenchmarkDiff/字级比对/c1-12                 	    1699	      7465 B/value	       111.9 allocs/value	     23042 cpu-ns/value	     20668 ns/value
+BenchmarkDiff/字级比对/c2-12                 	    3519	      8432 B/value	        44.53 allocs/value	     12404 cpu-ns/value	      9901 ns/value
+BenchmarkDiff/字级比对/c2-12                 	    3213	      8433 B/value	        44.53 allocs/value	     12124 cpu-ns/value	      9659 ns/value
+BenchmarkDiff/字级比对/c2-12                 	    3645	      8432 B/value	        44.53 allocs/value	     12317 cpu-ns/value	      9796 ns/value
+BenchmarkDiff/字级比对/c2-12                 	    3772	      8435 B/value	        44.53 allocs/value	     12284 cpu-ns/value	      9777 ns/value
+BenchmarkDiff/字级比对/c2-12                 	    2965	      8434 B/value	        44.53 allocs/value	     12487 cpu-ns/value	      9898 ns/value
+BenchmarkDiff/忽略空白、大小写与全半角/c0-12                              	   55897	       790.0 B/value	        17.34 allocs/value	      1643 cpu-ns/value	      1436 ns/value
+BenchmarkDiff/忽略空白、大小写与全半角/c0-12                              	   55371	       790.0 B/value	        17.34 allocs/value	      1643 cpu-ns/value	      1433 ns/value
+BenchmarkDiff/忽略空白、大小写与全半角/c0-12                              	   53013	       790.0 B/value	        17.34 allocs/value	      1634 cpu-ns/value	      1426 ns/value
+BenchmarkDiff/忽略空白、大小写与全半角/c0-12                              	   60249	       790.0 B/value	        17.34 allocs/value	      1640 cpu-ns/value	      1431 ns/value
+BenchmarkDiff/忽略空白、大小写与全半角/c0-12                              	   56468	       790.0 B/value	        17.34 allocs/value	      1735 cpu-ns/value	      1518 ns/value
+BenchmarkDiff/长文档的段落级比对/c0-12                                 	    7005	    166985 B/value	       629.0 allocs/value	    227846 cpu-ns/value	    178367 ns/value
+BenchmarkDiff/长文档的段落级比对/c0-12                                 	    7742	    166985 B/value	       629.0 allocs/value	    217468 cpu-ns/value	    168602 ns/value
+BenchmarkDiff/长文档的段落级比对/c0-12                                 	    6830	    166985 B/value	       629.0 allocs/value	    220815 cpu-ns/value	    171787 ns/value
+BenchmarkDiff/长文档的段落级比对/c0-12                                 	    7297	    166985 B/value	       629.0 allocs/value	    218525 cpu-ns/value	    170779 ns/value
+BenchmarkDiff/长文档的段落级比对/c0-12                                 	    6644	    166985 B/value	       629.0 allocs/value	    221405 cpu-ns/value	    173139 ns/value
+BenchmarkDiff/长文档的段落级比对/c1-12                                 	    5064	    223232 B/value	      1166 allocs/value	    278295 cpu-ns/value	    206244 ns/value
+BenchmarkDiff/长文档的段落级比对/c1-12                                 	    6039	    223232 B/value	      1166 allocs/value	    280478 cpu-ns/value	    207079 ns/value
+BenchmarkDiff/长文档的段落级比对/c1-12                                 	    6573	    223232 B/value	      1166 allocs/value	    275504 cpu-ns/value	    199495 ns/value
+BenchmarkDiff/长文档的段落级比对/c1-12                                 	    5764	    223233 B/value	      1166 allocs/value	    276055 cpu-ns/value	    203892 ns/value
+BenchmarkDiff/长文档的段落级比对/c1-12                                 	    6034	    223233 B/value	      1166 allocs/value	    277572 cpu-ns/value	    206262 ns/value
+BenchmarkDiff/长文档的段落级比对/c2-12                                 	    5568	    287465 B/value	      2223 allocs/value	    320681 cpu-ns/value	    230884 ns/value
+BenchmarkDiff/长文档的段落级比对/c2-12                                 	    4520	    287465 B/value	      2223 allocs/value	    323452 cpu-ns/value	    232788 ns/value
+BenchmarkDiff/长文档的段落级比对/c2-12                                 	    4947	    287465 B/value	      2223 allocs/value	    321027 cpu-ns/value	    230394 ns/value
+BenchmarkDiff/长文档的段落级比对/c2-12                                 	    5017	    287465 B/value	      2223 allocs/value	    322872 cpu-ns/value	    229390 ns/value
+BenchmarkDiff/长文档的段落级比对/c2-12                                 	    5505	    287465 B/value	      2223 allocs/value	    327290 cpu-ns/value	    235012 ns/value
+BenchmarkDiff/长文档的段落级比对/c3-12                                 	    8134	     88312 B/value	       183.0 allocs/value	    179621 cpu-ns/value	    152973 ns/value
+BenchmarkDiff/长文档的段落级比对/c3-12                                 	    7927	     88312 B/value	       183.0 allocs/value	    178085 cpu-ns/value	    151745 ns/value
+BenchmarkDiff/长文档的段落级比对/c3-12                                 	    8840	     88312 B/value	       183.0 allocs/value	    177434 cpu-ns/value	    150623 ns/value
+BenchmarkDiff/长文档的段落级比对/c3-12                                 	    8874	     88312 B/value	       183.0 allocs/value	    179939 cpu-ns/value	    153204 ns/value
+BenchmarkDiff/长文档的段落级比对/c3-12                                 	    8012	     88312 B/value	       183.0 allocs/value	    177363 cpu-ns/value	    150376 ns/value
+BenchmarkDiff/长文档的词级比对/c0-12                                  	     222	   5839082 B/value	      1153 allocs/value	   7710779 cpu-ns/value	   5368103 ns/value
+BenchmarkDiff/长文档的词级比对/c0-12                                  	     228	   5839074 B/value	      1153 allocs/value	   7568228 cpu-ns/value	   5265149 ns/value
+BenchmarkDiff/长文档的词级比对/c0-12                                  	     218	   5839075 B/value	      1153 allocs/value	   7684197 cpu-ns/value	   5364440 ns/value
+BenchmarkDiff/长文档的词级比对/c0-12                                  	     219	   5839076 B/value	      1153 allocs/value	   7803123 cpu-ns/value	   5484870 ns/value
+BenchmarkDiff/长文档的词级比对/c0-12                                  	     220	   5839075 B/value	      1153 allocs/value	   7731423 cpu-ns/value	   5442629 ns/value
+BenchmarkDiff/长文档的词级比对/c1-12                                  	     234	   5197548 B/value	      2369 allocs/value	   6768047 cpu-ns/value	   5090897 ns/value
+BenchmarkDiff/长文档的词级比对/c1-12                                  	     238	   5197550 B/value	      2369 allocs/value	   6667765 cpu-ns/value	   5040390 ns/value
+BenchmarkDiff/长文档的词级比对/c1-12                                  	     240	   5197554 B/value	      2369 allocs/value	   6678104 cpu-ns/value	   4992629 ns/value
+BenchmarkDiff/长文档的词级比对/c1-12                                  	     230	   5197562 B/value	      2369 allocs/value	   7087383 cpu-ns/value	   5222169 ns/value
+BenchmarkDiff/长文档的词级比对/c1-12                                  	     235	   5197549 B/value	      2369 allocs/value	   6945681 cpu-ns/value	   5175108 ns/value
+BenchmarkDiff/长文档的词级比对/c2-12                                  	      16	  72141643 B/value	    225327 allocs/value	 102576812 cpu-ns/value	  70250954 ns/value
+BenchmarkDiff/长文档的词级比对/c2-12                                  	      15	  72141616 B/value	    225327 allocs/value	 106587667 cpu-ns/value	  72523410 ns/value
+BenchmarkDiff/长文档的词级比对/c2-12                                  	      15	  72141599 B/value	    225327 allocs/value	 103542733 cpu-ns/value	  70991638 ns/value
+BenchmarkDiff/长文档的词级比对/c2-12                                  	      16	  72141578 B/value	    225327 allocs/value	 101140438 cpu-ns/value	  68845999 ns/value
+BenchmarkDiff/长文档的词级比对/c2-12                                  	      16	  72141593 B/value	    225327 allocs/value	 102669500 cpu-ns/value	  69464724 ns/value
+BenchmarkDiff/长文档的字级比对/c0-12                                  	    1038	   1555001 B/value	      1855 allocs/value	   1899849 cpu-ns/value	   1150741 ns/value
+BenchmarkDiff/长文档的字级比对/c0-12                                  	    1084	   1554066 B/value	      1855 allocs/value	   1883663 cpu-ns/value	   1135482 ns/value
+BenchmarkDiff/长文档的字级比对/c0-12                                  	    1094	   1555149 B/value	      1855 allocs/value	   1882596 cpu-ns/value	   1142317 ns/value
+BenchmarkDiff/长文档的字级比对/c0-12                                  	    1021	   1554297 B/value	      1855 allocs/value	   1931298 cpu-ns/value	   1167043 ns/value
+BenchmarkDiff/长文档的字级比对/c0-12                                  	    1027	   1559990 B/value	      1855 allocs/value	   1932283 cpu-ns/value	   1162461 ns/value
+BenchmarkDiff/长文档的字级比对/c1-12                                  	    1125	    984218 B/value	      2540 allocs/value	   1464929 cpu-ns/value	   1082172 ns/value
+BenchmarkDiff/长文档的字级比对/c1-12                                  	    1059	    984627 B/value	      2540 allocs/value	   1503367 cpu-ns/value	   1119984 ns/value
+BenchmarkDiff/长文档的字级比对/c1-12                                  	    1096	    987299 B/value	      2541 allocs/value	   1532449 cpu-ns/value	   1125046 ns/value
+BenchmarkDiff/长文档的字级比对/c1-12                                  	    1096	    981542 B/value	      2540 allocs/value	   1506832 cpu-ns/value	   1110020 ns/value
+BenchmarkDiff/长文档的字级比对/c1-12                                  	    1124	    985107 B/value	      2540 allocs/value	   1507738 cpu-ns/value	   1103560 ns/value
+BenchmarkDiff/长文档的字级比对/c2-12                                  	    2979	    376762 B/value	       164.2 allocs/value	    495751 cpu-ns/value	    369378 ns/value
+BenchmarkDiff/长文档的字级比对/c2-12                                  	    3630	    376653 B/value	       164.2 allocs/value	    503461 cpu-ns/value	    382452 ns/value
+BenchmarkDiff/长文档的字级比对/c2-12                                  	    2946	    377284 B/value	       164.3 allocs/value	    516585 cpu-ns/value	    391126 ns/value
+BenchmarkDiff/长文档的字级比对/c2-12                                  	    2997	    376479 B/value	       164.2 allocs/value	    493718 cpu-ns/value	    377678 ns/value
+BenchmarkDiff/长文档的字级比对/c2-12                                  	    3171	    377067 B/value	       164.3 allocs/value	    497044 cpu-ns/value	    379134 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c0-12                            	   22542	      3778 B/value	        87.00 allocs/value	      5583 cpu-ns/value	      4472 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c0-12                            	   22120	      3778 B/value	        87.00 allocs/value	      5524 cpu-ns/value	      4434 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c0-12                            	   22141	      3778 B/value	        87.00 allocs/value	      5615 cpu-ns/value	      4521 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c0-12                            	   21988	      3778 B/value	        87.00 allocs/value	      5759 cpu-ns/value	      4590 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c0-12                            	   22497	      3778 B/value	        87.00 allocs/value	      5600 cpu-ns/value	      4503 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c1-12                            	   22501	      2174 B/value	        39.02 allocs/value	      5102 cpu-ns/value	      4423 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c1-12                            	   24259	      2173 B/value	        39.02 allocs/value	      5111 cpu-ns/value	      4369 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c1-12                            	   23379	      2174 B/value	        39.02 allocs/value	      4865 cpu-ns/value	      4189 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c1-12                            	   23011	      2173 B/value	        39.02 allocs/value	      4917 cpu-ns/value	      4223 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c1-12                            	   19032	      2174 B/value	        39.02 allocs/value	      6069 cpu-ns/value	      5306 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c2-12                            	   18692	      2107 B/value	        39.35 allocs/value	      5715 cpu-ns/value	      4920 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c2-12                            	   23730	      2107 B/value	        39.35 allocs/value	      4981 cpu-ns/value	      4298 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c2-12                            	   23152	      2106 B/value	        39.35 allocs/value	      4830 cpu-ns/value	      4150 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c2-12                            	   23758	      2107 B/value	        39.35 allocs/value	      4873 cpu-ns/value	      4203 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c2-12                            	   23830	      2107 B/value	        39.35 allocs/value	      4810 cpu-ns/value	      4124 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c3-12                            	   20221	      2663 B/value	        50.86 allocs/value	      5883 cpu-ns/value	      4990 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c3-12                            	   17506	      2664 B/value	        50.87 allocs/value	      6990 cpu-ns/value	      6200 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c3-12                            	   16364	      2664 B/value	        50.87 allocs/value	      6574 cpu-ns/value	      5714 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c3-12                            	   18344	      2664 B/value	        50.86 allocs/value	      6308 cpu-ns/value	      5354 ns/value
+BenchmarkDiff/JSON_Patch_的生成/c3-12                            	   20236	      2664 B/value	        50.86 allocs/value	      5717 cpu-ns/value	      4840 ns/value
+BenchmarkDiff/JSON_Patch_的应用/c0-12                            	    2793	      3130 B/value	        61.69 allocs/value	      4959 cpu-ns/value	      3728 ns/value
+BenchmarkDiff/JSON_Patch_的应用/c0-12                            	    2656	      3130 B/value	        61.69 allocs/value	      5136 cpu-ns/value	      3859 ns/value
+BenchmarkDiff/JSON_Patch_的应用/c0-12                            	    2755	      3130 B/value	        61.69 allocs/value	      5053 cpu-ns/value	      3806 ns/value
+BenchmarkDiff/JSON_Patch_的应用/c0-12                            	    3153	      3130 B/value	        61.69 allocs/value	      5142 cpu-ns/value	      3887 ns/value
+BenchmarkDiff/JSON_Patch_的应用/c0-12                            	    2661	      3130 B/value	        61.69 allocs/value	      5251 cpu-ns/value	      3949 ns/value
+BenchmarkDiff/JSON_Patch_的应用/c1-12                            	    2398	      1795 B/value	        68.78 allocs/value	      5473 cpu-ns/value	      4691 ns/value
+BenchmarkDiff/JSON_Patch_的应用/c1-12                            	    2284	      1795 B/value	        68.78 allocs/value	      5415 cpu-ns/value	      4619 ns/value
+BenchmarkDiff/JSON_Patch_的应用/c1-12                            	    2206	      1795 B/value	        68.78 allocs/value	      5332 cpu-ns/value	      4567 ns/value
+BenchmarkDiff/JSON_Patch_的应用/c1-12                            	    2343	      1795 B/value	        68.78 allocs/value	      5400 cpu-ns/value	      4616 ns/value
+BenchmarkDiff/JSON_Patch_的应用/c1-12                            	    2200	      1795 B/value	        68.79 allocs/value	      6248 cpu-ns/value	      5604 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的生成/c0-12                      	   66942	      2942 B/value	        51.00 allocs/value	      3618 cpu-ns/value	      2669 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的生成/c0-12                      	   79586	      2942 B/value	        51.00 allocs/value	      3390 cpu-ns/value	      2512 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的生成/c0-12                      	   77464	      2942 B/value	        51.00 allocs/value	      3449 cpu-ns/value	      2553 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的生成/c0-12                      	   77488	      2942 B/value	        51.00 allocs/value	      3424 cpu-ns/value	      2548 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的生成/c0-12                      	   79135	      2942 B/value	        51.00 allocs/value	      3519 cpu-ns/value	      2609 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的生成/c1-12                      	   79575	      1839 B/value	        38.01 allocs/value	      2950 cpu-ns/value	      2377 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的生成/c1-12                      	   86274	      1839 B/value	        38.01 allocs/value	      2969 cpu-ns/value	      2374 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的生成/c1-12                      	   81640	      1839 B/value	        38.01 allocs/value	      2986 cpu-ns/value	      2400 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的生成/c1-12                      	   80521	      1839 B/value	        38.01 allocs/value	      3051 cpu-ns/value	      2456 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的生成/c1-12                      	   76567	      1839 B/value	        38.01 allocs/value	      3205 cpu-ns/value	      2580 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的应用/c0-12                      	   31230	      2858 B/value	        46.19 allocs/value	      3323 cpu-ns/value	      2458 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的应用/c0-12                      	   29450	      2858 B/value	        46.19 allocs/value	      3431 cpu-ns/value	      2539 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的应用/c0-12                      	   30685	      2858 B/value	        46.19 allocs/value	      3696 cpu-ns/value	      2763 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的应用/c0-12                      	   29686	      2858 B/value	        46.19 allocs/value	      3405 cpu-ns/value	      2494 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的应用/c0-12                      	   30090	      2858 B/value	        46.19 allocs/value	      3471 cpu-ns/value	      2541 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的应用/c1-12                      	   28806	      1267 B/value	        35.33 allocs/value	      3063 cpu-ns/value	      2637 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的应用/c1-12                      	   28639	      1267 B/value	        35.33 allocs/value	      3006 cpu-ns/value	      2583 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的应用/c1-12                      	   27600	      1267 B/value	        35.33 allocs/value	      3156 cpu-ns/value	      2718 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的应用/c1-12                      	   27552	      1267 B/value	        35.33 allocs/value	      3157 cpu-ns/value	      2717 ns/value
+BenchmarkDiff/JSON_Merge_Patch_的应用/c1-12                      	   28171	      1267 B/value	        35.33 allocs/value	      3090 cpu-ns/value	      2658 ns/value
+PASS
+ok  	github.com/ZhijieGears/diff/bench/compare	187.033s
+footprint baseline heap_bytes 481792
+footprint own heap_bytes 850176
+footprint sergi-go-diff heap_bytes 856472
+footprint go-difflib heap_bytes 861368
+footprint go-udiff heap_bytes 844840
+footprint wi2l-jsondiff heap_bytes 841896
+footprint gomodules-jsonpatch heap_bytes 850032
+footprint evanphx-json-patch heap_bytes 591128
+# other programs used 1.47 cores during the round (limit 12.00)
