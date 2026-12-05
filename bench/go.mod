@@ -4,7 +4,12 @@ go 1.27.4
 
 replace github.com/ZhijieGears/diff => ../
 
-require github.com/ZhijieGears/diff v0.0.0
+require (
+	github.com/ZhijieGears/diff v0.0.0
+	github.com/aymanbagabas/go-udiff v0.4.2
+	github.com/pmezard/go-difflib v1.0.0
+	github.com/sergi/go-diff v1.4.5
+)
 
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
@@ -19,6 +24,7 @@ require (
 	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ogen-go/ogen v1.27.0 // indirect
+	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect

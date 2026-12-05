@@ -1,4 +1,68 @@
 lang: go
 functions:
-  "两版文档的文本比对：段落级、字级，忽略格式": []
+  "两版文档的文本比对：段落级、字级，忽略格式":
+    - part: 段落级比对
+      status: 进行中
+      note: 用例只比“改动的段落数最少”（每段完整，拼回两版原文），最少的改法不止一种时不比放在哪；Rust 的 similar 没有比，理由见 README
+      refs:
+        - {title: "E. W. Myers, An O(ND) Difference Algorithm and Its Variations (Algorithmica 1, 1986)"}
+        - {title: diff-match-patch 20241021（参照实现与用例）, url: https://github.com/google/diff-match-patch}
+      candidates:
+        - {own: true, lang: go, cases: 6/6}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 6/6}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 5/6}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 6/6}
+    - part: 词级比对
+      status: 进行中
+      note: 词按 UAX #29 切分（rivo/uniseg v0.4.7）；用例只比改动的词数最少
+      refs:
+        - {title: "Unicode Standard Annex #29, Unicode Text Segmentation", url: https://www.unicode.org/reports/tr29/}
+        - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
+      candidates:
+        - {own: true, lang: go, cases: 5/5}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 5/5}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 5/5}
+    - part: 字级比对
+      status: 进行中
+      note: 照 diff-match-patch 先按行比、再在改动的行里按字比，并做语义整理；用例与它的结果逐段相同
+      refs:
+        - {title: diff-match-patch 20241021（参照实现与用例：testDiffMain、testDiffCleanupSemantic）, url: https://github.com/google/diff-match-patch}
+      candidates:
+        - {own: true, lang: go, cases: 35/35}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 35/35}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 20/35}
+    - part: 忽略空白、大小写与全半角
+      status: 进行中
+      note: 几个库都没有这些选项
+      refs:
+        - {title: Unicode CaseFolding.txt（简单折叠）, url: https://www.unicode.org/Public/UCD/latest/ucd/CaseFolding.txt}
+        - {title: git diff --ignore-space-change 与 --ignore-all-space, url: https://git-scm.com/docs/git-diff}
+      candidates:
+        - {own: true, lang: go, cases: 15/15}
+    - part: 长文档的段落级比对
+      status: 进行中
+      note: 一份 200 段、约 2 万字的中英文文本的两版
+      refs:
+        - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
+      candidates:
+        - {own: true, lang: go, cases: 1/1}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 1/1}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 1/1}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 1/1}
+    - part: 长文档的词级比对
+      status: 进行中
+      refs:
+        - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
+      candidates:
+        - {own: true, lang: go, cases: 1/1}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 1/1}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 0/1}
+    - part: 长文档的字级比对
+      status: 进行中
+      refs:
+        - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
+      candidates:
+        - {own: true, lang: go, cases: 1/1}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, cases: 0/1}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, cases: 0/1}
   "JSON、XML 的语义差异与补丁": []

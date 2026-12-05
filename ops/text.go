@@ -17,8 +17,6 @@ type TextOptions struct {
 	IgnoreWidth bool
 }
 
-// side is one text cut into the units that are compared: unit i is text[starts[i]:starts[i+1]] and compares as
-// keys[i]. Ignored whitespace belongs to the unit before it, or to the first unit.
 type side struct {
 	text   string
 	keys   []rune
@@ -64,7 +62,6 @@ func (o TextOptions) fold(r rune) rune {
 
 func (o TextOptions) exact() bool { return o.Whitespace == gen.TextDiffRequestWhitespaceExact }
 
-// breakLen is the length in bytes of the break at the start of s, or 0.
 func breakLen(s string) int {
 	switch {
 	case strings.HasPrefix(s, "\r\n"):
@@ -75,7 +72,6 @@ func breakLen(s string) int {
 	return 0
 }
 
-// spaceRun is the length in bytes of the whitespace, after folding, at the start of s.
 func (o TextOptions) spaceRun(s string) int {
 	n := 0
 	for n < len(s) {
@@ -89,7 +85,8 @@ func (o TextOptions) spaceRun(s string) int {
 }
 
 func (o TextOptions) chars(text string) side {
-	s := side{text: text}
+	n := utf8.RuneCountInString(text)
+	s := side{text: text, keys: make([]rune, 0, n), starts: make([]int, 0, n+1)}
 	for i := 0; i < len(text); {
 		if !o.exact() {
 			if n := breakLen(text[i:]); n > 0 {
@@ -113,8 +110,10 @@ func (o TextOptions) chars(text string) side {
 	return s
 }
 
-// key is how a paragraph or a word compares; "" when nothing of it is compared.
 func (o TextOptions) key(tok string, last bool) string {
+	if o.exact() && !o.IgnoreCase && !o.IgnoreWidth {
+		return tok
+	}
 	var b strings.Builder
 	for i := 0; i < len(tok); {
 		if !o.exact() {
@@ -145,13 +144,13 @@ type tokenIDs map[string]rune
 func (ids tokenIDs) of(k string) rune {
 	id, ok := ids[k]
 	if !ok {
-		id = rune(len(ids))
+		id = rune(len(ids)) //nolint:gosec // at most one unit per character of a text the contract limits
 		ids[k] = id
 	}
 	return id
 }
 
-func paragraphs(text string) []string {
+func Paragraphs(text string) []string {
 	var out []string
 	for len(text) > 0 {
 		i := strings.IndexAny(text, "\r\n")
@@ -165,7 +164,7 @@ func paragraphs(text string) []string {
 	return out
 }
 
-func words(text string) []string {
+func Words(text string) []string {
 	var out []string
 	state := -1
 	for len(text) > 0 {
@@ -179,14 +178,13 @@ func words(text string) []string {
 func (o TextOptions) tokens(text string, ids tokenIDs) side {
 	var toks []string
 	if o.Granularity == gen.TextDiffRequestGranularityParagraph {
-		toks = paragraphs(text)
+		toks = Paragraphs(text)
 	} else {
-		toks = words(text)
+		toks = Words(text)
 	}
 	s := side{text: text}
 	pos := 0
 	for i, t := range toks {
-		// A word that is only whitespace is trailing when a break or the end of the text follows it.
 		last := i == len(toks)-1 || o.Granularity == gen.TextDiffRequestGranularityWord && breakLen(toks[i+1]) > 0
 		if k := o.key(t, last); k != "" {
 			s.add(ids.of(k), pos)

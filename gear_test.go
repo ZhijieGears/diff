@@ -70,7 +70,6 @@ type caseFile struct {
 	Cases     []map[string]any `json:"cases"`
 }
 
-// request is a case's params with its input fields; the rest of the case is the expected result.
 func request(f caseFile, c map[string]any) (req, want map[string]any) {
 	req, want = map[string]any{}, map[string]any{}
 	if p, ok := c["params"].(map[string]any); ok {

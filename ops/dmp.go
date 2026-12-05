@@ -48,7 +48,6 @@ func commonSuffix(a, b []rune) int {
 	return n
 }
 
-// index finds needle in hay by Rabin-Karp, so that no input makes it quadratic in the expected case.
 func index(hay, needle []rune) int {
 	n := len(needle)
 	switch {
@@ -60,8 +59,8 @@ func index(hay, needle []rune) int {
 	const base = 16777619
 	var hn, hh, pow uint32 = 0, 0, 1
 	for i := range n {
-		hn = hn*base + uint32(needle[i])
-		hh = hh*base + uint32(hay[i])
+		hn = hn*base + uint32(needle[i]) //nolint:gosec // a hash: wrapping is intended
+		hh = hh*base + uint32(hay[i])    //nolint:gosec // a hash: wrapping is intended
 		if i > 0 {
 			pow *= base
 		}
@@ -73,7 +72,7 @@ func index(hay, needle []rune) int {
 		if i+n >= len(hay) {
 			return -1
 		}
-		hh = (hh-uint32(hay[i])*pow)*base + uint32(hay[i+n])
+		hh = (hh-uint32(hay[i])*pow)*base + uint32(hay[i+n]) //nolint:gosec // a hash: wrapping is intended
 	}
 }
 
@@ -142,7 +141,7 @@ func (t *lineTable) encode(text []rune) []rune {
 		k := string(line)
 		id, ok := t.ids[k]
 		if !ok {
-			id = rune(len(t.lines))
+			id = rune(len(t.lines)) //nolint:gosec // at most one line per character of a text the contract limits
 			t.ids[k] = id
 			t.lines = append(t.lines, line)
 		}
@@ -185,6 +184,7 @@ func lineMode(a, b []rune) []edit {
 			del = cat(del, d.text)
 			pending = append(pending, d)
 			continue
+		case opEqual:
 		}
 		if nd >= 1 && ni >= 1 {
 			out = append(out, diffMain(del, ins, false)...)
@@ -280,22 +280,21 @@ func cleanupMerge(diffs []edit) []edit {
 	diffs = append(diffs, edit{opEqual, nil})
 	p := 0
 	nd, ni := 0, 0
-	var del, ins []rune
 	for p < len(diffs) {
 		switch diffs[p].op {
 		case opInsert:
 			ni++
-			ins = cat(ins, diffs[p].text)
 			p++
 			continue
 		case opDelete:
 			nd++
-			del = cat(del, diffs[p].text)
 			p++
 			continue
+		case opEqual:
 		}
 		switch {
 		case nd+ni > 1:
+			del, ins := joined(diffs[p-nd-ni:p], opDelete), joined(diffs[p-nd-ni:p], opInsert)
 			if nd != 0 && ni != 0 {
 				if c := commonPrefix(ins, del); c != 0 {
 					x := p - nd - ni - 1
@@ -328,7 +327,7 @@ func cleanupMerge(diffs []edit) []edit {
 		default:
 			p++
 		}
-		nd, ni, del, ins = 0, 0, nil, nil
+		nd, ni = 0, 0
 	}
 	if len(diffs[len(diffs)-1].text) == 0 {
 		diffs = diffs[:len(diffs)-1]
@@ -359,6 +358,30 @@ func cleanupMerge(diffs []edit) []edit {
 		return cleanupMerge(diffs)
 	}
 	return diffs
+}
+
+func joined(run []edit, o op) []rune {
+	n, k := 0, 0
+	for _, e := range run {
+		if e.op == o {
+			n += len(e.text)
+			k++
+		}
+	}
+	if k == 1 {
+		for _, e := range run {
+			if e.op == o {
+				return e.text
+			}
+		}
+	}
+	out := make([]rune, 0, n)
+	for _, e := range run {
+		if e.op == o {
+			out = append(out, e.text...)
+		}
+	}
+	return out
 }
 
 func hasPrefix(s, p []rune) bool { return len(s) >= len(p) && slices.Equal(s[:len(p)], p) }
