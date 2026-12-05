@@ -10,7 +10,6 @@ import (
 	"strings"
 )
 
-// A JSON value is nil, bool, json.Number, string, []any or *object.
 type object struct {
 	keys []string
 	vals map[string]any
@@ -43,7 +42,10 @@ func (o *object) remove(k string) {
 	}
 }
 
-var errTrailing = errors.New("data after the JSON value")
+var (
+	errTrailing = errors.New("data after the JSON value")
+	errNotJSON  = errors.New("an object member name is not a string")
+)
 
 func parseJSON(b []byte) (any, error) {
 	d := json.NewDecoder(bytes.NewReader(b))
@@ -67,15 +69,19 @@ func parseValue(d *json.Decoder) (any, error) {
 	case json.Delim('{'):
 		o := newObject()
 		for d.More() {
-			k, err := d.Token()
+			t, err := d.Token()
 			if err != nil {
 				return nil, err
+			}
+			k, ok := t.(string)
+			if !ok {
+				return nil, errNotJSON
 			}
 			v, err := parseValue(d)
 			if err != nil {
 				return nil, err
 			}
-			o.set(k.(string), v)
+			o.set(k, v)
 		}
 		_, err := d.Token()
 		return o, err
@@ -138,8 +144,7 @@ func writeJSON(b *bytes.Buffer, v any) {
 	}
 }
 
-// numberKey writes a JSON number so that numbers of equal value give the same text: sign, digits without leading
-// or trailing zeros, and the exponent of the first digit.
+// RFC 6902 section 4.6: numbers are equal when their values are numerically equal.
 func numberKey(n json.Number) string {
 	s := string(n)
 	neg := strings.HasPrefix(s, "-")
@@ -166,7 +171,6 @@ func numberKey(n json.Number) string {
 	return sign + "0." + digits + "e" + strconv.Itoa(exp)
 }
 
-// key is a text that is the same for equal JSON values and different otherwise.
 func key(v any) string {
 	var b bytes.Buffer
 	writeKey(&b, v)

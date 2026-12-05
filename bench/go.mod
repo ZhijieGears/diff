@@ -7,8 +7,11 @@ replace github.com/ZhijieGears/diff => ../
 require (
 	github.com/ZhijieGears/diff v0.0.0
 	github.com/aymanbagabas/go-udiff v0.4.2
+	github.com/evanphx/json-patch/v5 v5.9.11
 	github.com/pmezard/go-difflib v1.0.0
 	github.com/sergi/go-diff v1.4.5
+	github.com/wI2L/jsondiff v0.7.2
+	gomodules.xyz/jsonpatch/v2 v2.5.0
 )
 
 require (
@@ -27,6 +30,10 @@ require (
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
+	github.com/tidwall/gjson v1.20.6 // indirect
+	github.com/tidwall/match v1.2.0 // indirect
+	github.com/tidwall/pretty v1.3.1 // indirect
+	github.com/tidwall/sjson v1.2.11 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
 	go.opentelemetry.io/otel v1.47.0 // indirect
 	go.opentelemetry.io/otel/log v1.47.0 // indirect

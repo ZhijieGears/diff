@@ -8,7 +8,8 @@ import (
 )
 
 func main() {
-	measure.Run(func(old, new string) {
+	measure.Run(func(r measure.Request) {
+		old, new := r.Text("old"), r.Text("new")
 		compare.SergiTokens(ops.Paragraphs, old, new)
 		compare.SergiTokens(ops.Words, old, new)
 		compare.SergiChars(old, new)

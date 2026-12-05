@@ -30,6 +30,11 @@ func load(tb testing.TB, p Part) []map[string]any {
 	var out []map[string]any
 	for _, c := range f.Cases {
 		if p.Cases(c) {
+			raws := map[string][]byte{}
+			for k, v := range req(c) {
+				raws[k], _ = json.Marshal(v)
+			}
+			c["raw"] = raws
 			out = append(out, c)
 		}
 	}
@@ -54,7 +59,11 @@ func TestCorrectness(t *testing.T) {
 		for _, c := range p.Candidates {
 			var wrong []string
 			for i, k := range cases {
-				if safe(c.Run, k) != p.Want(k) {
+				got := safe(c.Run, k)
+				if p.Check != nil {
+					got = p.Check(k, got)
+				}
+				if got != p.Want(k) {
 					wrong = append(wrong, strconv.Itoa(i))
 				}
 			}

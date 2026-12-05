@@ -36,7 +36,7 @@ type Invoker interface {
 	ApplyJsonPatch(ctx context.Context, request *JsonPatchRequest) (*JsonPatchResult, error)
 	// ApplyMergePatch invokes applyMergePatch operation.
 	//
-	// Apply an RFC 7386 JSON Merge Patch.
+	// Apply an RFC 7396 JSON Merge Patch.
 	//
 	// POST /json/merge
 	ApplyMergePatch(ctx context.Context, request *MergePatchRequest) (*MergePatchResult, error)
@@ -197,7 +197,7 @@ func (c *Client) sendApplyJsonPatch(ctx context.Context, request *JsonPatchReque
 
 // ApplyMergePatch invokes applyMergePatch operation.
 //
-// Apply an RFC 7386 JSON Merge Patch.
+// Apply an RFC 7396 JSON Merge Patch.
 //
 // POST /json/merge
 func (c *Client) ApplyMergePatch(ctx context.Context, request *MergePatchRequest) (*MergePatchResult, error) {

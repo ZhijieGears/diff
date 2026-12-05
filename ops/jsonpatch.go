@@ -96,7 +96,6 @@ func lookup(doc any, toks []string) (any, error) {
 	return doc, nil
 }
 
-// update replaces the value at toks with f of it, and gives back the new document.
 func update(doc any, toks []string, f func(parent any, tok string) (any, error)) (any, error) {
 	if len(toks) == 1 {
 		return f(doc, toks[0])

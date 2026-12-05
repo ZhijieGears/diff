@@ -6,7 +6,8 @@ import (
 )
 
 func main() {
-	measure.Run(func(old, new string) {
+	measure.Run(func(r measure.Request) {
+		old, new := r.Text("old"), r.Text("new")
 		compare.UdiffLines(old, new)
 		compare.UdiffChars(old, new)
 	})

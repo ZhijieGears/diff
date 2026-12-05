@@ -25,7 +25,7 @@ func (UnimplementedHandler) ApplyJsonPatch(ctx context.Context, req *JsonPatchRe
 
 // ApplyMergePatch implements applyMergePatch operation.
 //
-// Apply an RFC 7386 JSON Merge Patch.
+// Apply an RFC 7396 JSON Merge Patch.
 //
 // POST /json/merge
 func (UnimplementedHandler) ApplyMergePatch(ctx context.Context, req *MergePatchRequest) (r *MergePatchResult, _ error) {

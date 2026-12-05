@@ -22,6 +22,7 @@ type Part struct {
 	Cases      func(c map[string]any) bool
 	Want       func(c map[string]any) string
 	Candidates []Candidate
+	Check      func(c map[string]any, out string) string
 }
 
 func str(v any) string {
@@ -29,10 +30,22 @@ func str(v any) string {
 	return s
 }
 
-func param(c map[string]any, k string) any {
-	p, _ := c["params"].(map[string]any)
-	return p[k]
+func req(c map[string]any) map[string]any {
+	r, _ := c["request"].(map[string]any)
+	return r
 }
+
+func res(c map[string]any) map[string]any {
+	r, _ := c["result"].(map[string]any)
+	return r
+}
+
+func rawOf(c map[string]any, k string) []byte {
+	r, _ := c["raw"].(map[string][]byte)
+	return r[k]
+}
+
+func param(c map[string]any, k string) any { return req(c)[k] }
 
 func granularity(g string) func(map[string]any) bool {
 	return func(c map[string]any) bool {
@@ -45,7 +58,7 @@ func granularity(g string) func(map[string]any) bool {
 }
 
 func ignores(c map[string]any) bool {
-	p, _ := c["params"].(map[string]any)
+	p := req(c)
 	return p["whitespace"] != nil || p["ignore_case"] != nil || p["ignore_width"] != nil
 }
 
@@ -56,7 +69,7 @@ type segment struct {
 }
 
 func expected(c map[string]any) []segment {
-	b, _ := json.Marshal(c["segments"])
+	b, _ := json.Marshal(res(c)["segments"])
 	var out []segment
 	if err := json.Unmarshal(b, &out); err != nil {
 		panic(err)
@@ -114,7 +127,9 @@ func edits(split func(string) []string, old, new string, segs []segment) string 
 }
 
 func minimal(split func(string) []string) func(map[string]any) string {
-	return func(c map[string]any) string { return edits(split, str(c["old"]), str(c["new"]), expected(c)) }
+	return func(c map[string]any) string {
+		return edits(split, str(req(c)["old"]), str(req(c)["new"]), expected(c))
+	}
 }
 
 func merged(segs []segment) []segment {

@@ -17,7 +17,7 @@ type Handler interface {
 	ApplyJsonPatch(ctx context.Context, req *JsonPatchRequest) (*JsonPatchResult, error)
 	// ApplyMergePatch implements applyMergePatch operation.
 	//
-	// Apply an RFC 7386 JSON Merge Patch.
+	// Apply an RFC 7396 JSON Merge Patch.
 	//
 	// POST /json/merge
 	ApplyMergePatch(ctx context.Context, req *MergePatchRequest) (*MergePatchResult, error)

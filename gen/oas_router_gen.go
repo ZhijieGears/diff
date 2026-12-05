@@ -314,7 +314,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 						switch method {
 						case "POST":
 							r.name = DiffJsonOperation
-							r.summary = "The patch that turns one JSON document into another (RFC 6902 JSON Patch or RFC 7386 JSON Merge Patch)"
+							r.summary = "The patch that turns one JSON document into another (RFC 6902 JSON Patch or RFC 7396 JSON Merge Patch)"
 							r.operationID = "diffJson"
 							r.operationGroup = ""
 							r.pathPattern = "/json/diff"
@@ -339,7 +339,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 						switch method {
 						case "POST":
 							r.name = ApplyMergePatchOperation
-							r.summary = "Apply an RFC 7386 JSON Merge Patch"
+							r.summary = "Apply an RFC 7396 JSON Merge Patch"
 							r.operationID = "applyMergePatch"
 							r.operationGroup = ""
 							r.pathPattern = "/json/merge"

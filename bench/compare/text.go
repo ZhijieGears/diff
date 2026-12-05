@@ -40,13 +40,15 @@ func OwnText(o ops.TextOptions, old, new string) []segment {
 }
 
 func ownSegments(c map[string]any) []segment {
-	return OwnText(options(c), str(c["old"]), str(c["new"]))
+	return OwnText(options(c), str(req(c)["old"]), str(req(c)["new"]))
 }
 
 func ownExact(c map[string]any) string { return exact(ownSegments(c)) }
 
 func ownEdits(split func(string) []string) func(map[string]any) string {
-	return func(c map[string]any) string { return edits(split, str(c["old"]), str(c["new"]), ownSegments(c)) }
+	return func(c map[string]any) string {
+		return edits(split, str(req(c)["old"]), str(req(c)["new"]), ownSegments(c))
+	}
 }
 
 var dmpOps = map[diffmatchpatch.Operation]string{
@@ -129,13 +131,15 @@ func UdiffLines(old, new string) []segment { return fromEdits(old, udiff.Lines(o
 func UdiffChars(old, new string) []segment { return fromEdits(old, udiff.Strings(old, new)) }
 
 func onPair(f func(old, new string) []segment, result func(c map[string]any, segs []segment) string) func(map[string]any) string {
-	return func(c map[string]any) string { return result(c, f(str(c["old"]), str(c["new"]))) }
+	return func(c map[string]any) string { return result(c, f(str(req(c)["old"]), str(req(c)["new"]))) }
 }
 
 func asExact(_ map[string]any, segs []segment) string { return exact(segs) }
 
 func asEdits(split func(string) []string) func(map[string]any, []segment) string {
-	return func(c map[string]any, segs []segment) string { return edits(split, str(c["old"]), str(c["new"]), segs) }
+	return func(c map[string]any, segs []segment) string {
+		return edits(split, str(req(c)["old"]), str(req(c)["new"]), segs)
+	}
 }
 
 func tokensWith(split func(string) []string, f func(func(string) []string, string, string) []segment) func(old, new string) []segment {
@@ -169,12 +173,14 @@ func charCandidates() []Candidate {
 	}
 }
 
-var Parts = []Part{
-	{"段落级比对", "diff-text.json", granularity("paragraph"), minimal(ops.Paragraphs), paragraphCandidates()},
-	{"词级比对", "diff-text.json", granularity("word"), minimal(ops.Words), wordCandidates()},
-	{"字级比对", "diff-text.json", granularity("char"), wantExact, charCandidates()},
-	{"忽略空白、大小写与全半角", "diff-text.json", ignores, wantExact, []Candidate{{Own, ownExact, "own"}}},
-	{"长文档的段落级比对", "diff-text-long.json", granularity("paragraph"), minimal(ops.Paragraphs), paragraphCandidates()},
-	{"长文档的词级比对", "diff-text-long.json", granularity("word"), minimal(ops.Words), wordCandidates()},
-	{"长文档的字级比对", "diff-text-long.json", granularity("char"), wantExact, charCandidates()},
+var textParts = []Part{
+	{"段落级比对", "diff-text.json", granularity("paragraph"), minimal(ops.Paragraphs), paragraphCandidates(), nil},
+	{"词级比对", "diff-text.json", granularity("word"), minimal(ops.Words), wordCandidates(), nil},
+	{"字级比对", "diff-text.json", granularity("char"), wantExact, charCandidates(), nil},
+	{"忽略空白、大小写与全半角", "diff-text.json", ignores, wantExact, []Candidate{{Own, ownExact, "own"}}, nil},
+	{"长文档的段落级比对", "diff-text-long.json", granularity("paragraph"), minimal(ops.Paragraphs), paragraphCandidates(), nil},
+	{"长文档的词级比对", "diff-text-long.json", granularity("word"), minimal(ops.Words), wordCandidates(), nil},
+	{"长文档的字级比对", "diff-text-long.json", granularity("char"), wantExact, charCandidates(), nil},
 }
+
+var Parts = append(textParts, jsonParts...)

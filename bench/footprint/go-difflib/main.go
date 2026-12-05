@@ -8,7 +8,8 @@ import (
 )
 
 func main() {
-	measure.Run(func(old, new string) {
+	measure.Run(func(r measure.Request) {
+		old, new := r.Text("old"), r.Text("new")
 		compare.Difflib(ops.Paragraphs, old, new)
 		compare.Difflib(ops.Words, old, new)
 	})

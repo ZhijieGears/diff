@@ -195,7 +195,7 @@ func (s *Server) handleApplyJsonPatchRequest(args [0]string, argsEscaped bool, w
 
 // handleApplyMergePatchRequest handles applyMergePatch operation.
 //
-// Apply an RFC 7386 JSON Merge Patch.
+// Apply an RFC 7396 JSON Merge Patch.
 //
 // POST /json/merge
 func (s *Server) handleApplyMergePatchRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
@@ -296,7 +296,7 @@ func (s *Server) handleApplyMergePatchRequest(args [0]string, argsEscaped bool, 
 		mreq := middleware.Request{
 			Context:          ctx,
 			OperationName:    ApplyMergePatchOperation,
-			OperationSummary: "Apply an RFC 7386 JSON Merge Patch",
+			OperationSummary: "Apply an RFC 7396 JSON Merge Patch",
 			OperationID:      "applyMergePatch",
 			Body:             request,
 			RawBody:          rawBody,
@@ -462,7 +462,7 @@ func (s *Server) handleDiffJsonRequest(args [0]string, argsEscaped bool, w http.
 		mreq := middleware.Request{
 			Context:          ctx,
 			OperationName:    DiffJsonOperation,
-			OperationSummary: "The patch that turns one JSON document into another (RFC 6902 JSON Patch or RFC 7386 JSON Merge Patch)",
+			OperationSummary: "The patch that turns one JSON document into another (RFC 6902 JSON Patch or RFC 7396 JSON Merge Patch)",
 			OperationID:      "diffJson",
 			Body:             request,
 			RawBody:          rawBody,
