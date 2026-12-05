@@ -38,7 +38,7 @@ func DiffXML(old, new string, ignoreSpace bool) XMLDiffResult {
 	out.WriteString("<diff")
 	for _, u := range d.uris {
 		out.WriteString(" xmlns:" + d.prefix[u] + `="`)
-		out.WriteString(attrEscaper.Replace(u))
+		out.WriteString(escapeAttr(u))
 		out.WriteByte('"')
 	}
 	if len(d.ops) == 0 {
@@ -226,7 +226,7 @@ func (d *xmlDiffer) emit(op string, sel path, attrs, content string) {
 	d.use(sel.uris...)
 	var b strings.Builder
 	b.WriteString("<" + op + ` sel="`)
-	b.WriteString(attrEscaper.Replace(sel.s))
+	b.WriteString(escapeAttr(sel.s))
 	b.WriteString(`"` + attrs)
 	if content == "" {
 		b.WriteString("/>")
@@ -279,7 +279,7 @@ func (d *xmlDiffer) element(sel path, a, b *xnode) {
 		if i := attrIndex(b, u, x.local); i < 0 {
 			d.emit("remove", at, "", "")
 		} else if v := b.attrs[i].value; v != x.value {
-			d.emit("replace", at, "", textEscaper.Replace(v))
+			d.emit("replace", at, "", escapeText(v))
 		}
 	}
 	for _, x := range b.attrs {
@@ -289,7 +289,7 @@ func (d *xmlDiffer) element(sel path, a, b *xnode) {
 		u := b.attrURI(x)
 		if attrIndex(a, u, x.local) < 0 {
 			d.use(u)
-			d.emit("add", sel, ` type="`+attrEscaper.Replace("@"+d.name(u, x.local))+`"`, textEscaper.Replace(x.value))
+			d.emit("add", sel, ` type="`+escapeAttr("@"+d.name(u, x.local))+`"`, escapeText(x.value))
 		}
 	}
 	d.sequence(newSiblings(sel, a), 0, len(a.kids), d.comparedOf(b.kids))
@@ -424,7 +424,7 @@ func (d *xmlDiffer) pair(s *siblings, i int, b *xnode) {
 		d.element(sel, a, b)
 	case kindText:
 		if a.text != b.text {
-			d.emit("replace", sel, "", textEscaper.Replace(b.text))
+			d.emit("replace", sel, "", escapeText(b.text))
 		}
 	default:
 		if a.text != b.text {
@@ -519,7 +519,7 @@ func (d *xmlDiffer) writeContent(b *strings.Builder, n, stop *xnode) {
 			b.WriteString(name(a.prefix, a.local, true))
 		}
 		b.WriteString(`="`)
-		b.WriteString(attrEscaper.Replace(a.value))
+		b.WriteString(escapeAttr(a.value))
 		b.WriteByte('"')
 	}
 	if len(n.kids) == 0 {

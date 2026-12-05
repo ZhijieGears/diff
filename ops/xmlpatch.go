@@ -68,11 +68,19 @@ func rootElement(doc *xnode) *xnode {
 	return nil
 }
 
-var opAttributes = map[string][]string{"add": {"sel", "pos", "type"}, "replace": {"sel"}, "remove": {"sel", "ws"}}
+// opAttribute reports whether attr is an attribute of the patch operation op (RFC 5261 sections 4.3 to 4.5).
+func opAttribute(op, attr string) bool {
+	switch op {
+	case "add":
+		return attr == "sel" || attr == "pos" || attr == "type"
+	case "replace":
+		return attr == "sel"
+	}
+	return attr == "sel" || attr == "ws"
+}
 
 func applyXMLOp(doc, op *xnode) error {
-	allowed, ok := opAttributes[op.local]
-	if !ok {
+	if op.local != "add" && op.local != "replace" && op.local != "remove" {
 		return patchError(XMLPatchInvalidPatchDirective)
 	}
 	at := map[string]string{}
@@ -80,7 +88,7 @@ func applyXMLOp(doc, op *xnode) error {
 		if a.isDecl() {
 			continue
 		}
-		if a.prefix != "" || !slices.Contains(allowed, a.local) {
+		if a.prefix != "" || !opAttribute(op.local, a.local) {
 			return patchError(XMLPatchInvalidDiffFormat)
 		}
 		at[a.local] = a.value

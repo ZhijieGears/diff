@@ -9,7 +9,25 @@ const DiffNullValue = "null_value"
 
 var DiffProblems = []string{DiffNullValue}
 
-var pointerEscape = strings.NewReplacer("~", "~0", "/", "~1")
+// escapePointer escapes a member name as a JSON Pointer reference token (RFC 6901 section 3).
+func escapePointer(k string) string {
+	if !strings.ContainsAny(k, "~/") {
+		return k
+	}
+	var b strings.Builder
+	b.Grow(len(k) + 2)
+	for i := 0; i < len(k); i++ {
+		switch k[i] {
+		case '~':
+			b.WriteString("~0")
+		case '/':
+			b.WriteString("~1")
+		default:
+			b.WriteByte(k[i])
+		}
+	}
+	return b.String()
+}
 
 func patchOperation(op, path string, v any, withValue bool) *object {
 	o := newObject()
@@ -29,7 +47,7 @@ func diffValues(path string, a, b any, out []any) []any {
 	ob, okB := b.(*object)
 	if okA && okB {
 		for _, k := range oa.keys {
-			p := path + "/" + pointerEscape.Replace(k)
+			p := path + "/" + escapePointer(k)
 			if w, ok := ob.vals[k]; ok {
 				out = diffValues(p, oa.vals[k], w, out)
 			} else {
@@ -38,7 +56,7 @@ func diffValues(path string, a, b any, out []any) []any {
 		}
 		for _, k := range ob.keys {
 			if _, ok := oa.vals[k]; !ok {
-				out = append(out, patchOperation("add", path+"/"+pointerEscape.Replace(k), ob.vals[k], true))
+				out = append(out, patchOperation("add", path+"/"+escapePointer(k), ob.vals[k], true))
 			}
 		}
 		return out

@@ -223,11 +223,61 @@ func checkNamespaces(e *xnode) error {
 	return nil
 }
 
-// Canonical XML 1.0 section 2.3 escapes these characters in text and in attribute values.
-var (
-	textEscaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", "\r", "&#xD;")
-	attrEscaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", `"`, "&quot;", "\t", "&#x9;", "\n", "&#xA;", "\r", "&#xD;")
-)
+// escapeText and escapeAttr escape the characters Canonical XML 1.0 section 2.3 escapes in text and in attribute
+// values. They are switches rather than package-level strings.Replacer values, which allocate at package init
+// (launchpad docs/platform/performance.md section 2).
+func escapeText(s string) string { return escapeXML(s, false) }
+
+func escapeAttr(s string) string { return escapeXML(s, true) }
+
+func xmlEscape(c byte, attr bool) string {
+	switch c {
+	case '&':
+		return "&amp;"
+	case '<':
+		return "&lt;"
+	case '\r':
+		return "&#xD;"
+	case '>':
+		if !attr {
+			return "&gt;"
+		}
+	case '"':
+		if attr {
+			return "&quot;"
+		}
+	case '\t':
+		if attr {
+			return "&#x9;"
+		}
+	case '\n':
+		if attr {
+			return "&#xA;"
+		}
+	}
+	return ""
+}
+
+func escapeXML(s string, attr bool) string {
+	i := 0
+	for i < len(s) && xmlEscape(s[i], attr) == "" {
+		i++
+	}
+	if i == len(s) {
+		return s
+	}
+	var b strings.Builder
+	b.Grow(len(s) + 8)
+	b.WriteString(s[:i])
+	for ; i < len(s); i++ {
+		if r := xmlEscape(s[i], attr); r != "" {
+			b.WriteString(r)
+		} else {
+			b.WriteByte(s[i])
+		}
+	}
+	return b.String()
+}
 
 func writeXML(b *strings.Builder, n *xnode) {
 	switch n.kind {
@@ -242,7 +292,7 @@ func writeXML(b *strings.Builder, n *xnode) {
 			b.WriteByte(' ')
 			b.WriteString(a.qname())
 			b.WriteString(`="`)
-			b.WriteString(attrEscaper.Replace(a.value))
+			b.WriteString(escapeAttr(a.value))
 			b.WriteByte('"')
 		}
 		if len(n.kids) == 0 {
@@ -257,7 +307,7 @@ func writeXML(b *strings.Builder, n *xnode) {
 		b.WriteString(qname(n.prefix, n.local))
 		b.WriteByte('>')
 	case kindText:
-		b.WriteString(textEscaper.Replace(n.text))
+		b.WriteString(escapeText(n.text))
 	case kindComment:
 		b.WriteString("<!--")
 		b.WriteString(n.text)
