@@ -106,88 +106,88 @@ functions:
       refs:
         - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
         - {title: RFC 6901 JSON Pointer, url: https://www.rfc-editor.org/rfc/rfc6901}
-      strong: 用例全过（12/12），没有硬性缺陷；每次约 2.6 µs、分配 2.9 KB，比测过的每个候选都快（现成的 4.1–4.6 µs），换实现对项目没有实际差别
+      strong: 用例全过（12/12），没有硬性缺陷；每次约 2.5 µs、分配 2.9 KB（gearbench v0.13.1 -quiet 1.5 两轮，bench/results/2026-12-06-95877f5/），比测过的每个候选都快（现成的 4.0–4.9 µs，CPU 时间也多），服务的需求是 launchpad 在同一进程里比较、改写 JSON 文档，换实现对项目没有实际差别
       rewrite: {condition: flawed, why: 现成的三个都能得出正确的补丁，但写法不是契约定的那一种（操作的次序；数不按值比，1 与 1.0 算不同）；jsondiff 默认与 gomodules.xyz/jsonpatch 的数组按下标比，长文档的补丁大约 45 倍。自己的实现用例全过、写法照契约}
       candidates:
         - {own: true, lang: go, cases: 12/12, ns: [2540, 2478], cpu: [3180, 3067], alloc: [2943, 2943], mem: [47400], chosen: true}
-        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 生成 move 与 copy、忽略指定的路径、可逆的补丁（先 test 再改）, released: "2026-11-27", commits: 25, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 tidwall/gjson 与 sjson, vulns: none}, out: slower, cases: 12/12, ns: [4080, 3977], cpu: [4551, 4441], alloc: [2189, 2189], mem: [45560], why: 用例全对，慢约 60%（4.2 µs 对 2.6 µs），分配少约 25%；补丁的写法（操作的次序）不是契约定的那一种，数也不按值比}
-        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, roles: [measured], fit: {extras: 生成 move 与 copy、忽略指定的路径、可逆的补丁（先 test 再改）, released: "2026-11-27", commits: 25, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 tidwall/gjson 与 sjson, vulns: none}, cases: 12/12, ns: [3927, 4282], cpu: [4404, 4763], alloc: [2122, 2123], mem: [39984], note: 数组按最长公共子序列比（LCS 选项）, out: slower, why: 同上，慢约 60%}
-        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, roles: [measured], fit: {extras: none, released: "2025-03-09", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, out: slower, cases: 12/12, ns: [4640, 5130], cpu: [5284, 5796], alloc: [2885, 2885], mem: [57104], why: 用例全对，慢约 75%；补丁的写法不是契约定的那一种}
+        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 生成 move 与 copy、忽略指定的路径、可逆的补丁（先 test 再改）, released: "2026-11-27", commits: 25, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 tidwall/gjson 与 sjson, vulns: none}, out: slower, cases: 12/12, ns: [4080, 3977], cpu: [4551, 4441], alloc: [2189, 2189], mem: [45560], why: 用例全对，慢约 60%（4.0 µs 对 2.5 µs），分配少约 25%；补丁的写法（操作的次序）不是契约定的那一种}
+        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, roles: [measured], fit: {extras: 生成 move 与 copy、忽略指定的路径、可逆的补丁（先 test 再改）, released: "2026-11-27", commits: 25, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 tidwall/gjson 与 sjson, vulns: none}, cases: 12/12, ns: [3927, 4282], cpu: [4404, 4763], alloc: [2122, 2123], mem: [39984], note: 数组按最长公共子序列比（LCS 选项）, out: slower, why: 慢约 65%（4.1 µs），分配少约 28%}
+        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, roles: [measured], fit: {extras: none, released: "2025-03-09", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, out: slower, cases: 12/12, ns: [4640, 5130], cpu: [5284, 5796], alloc: [2885, 2885], mem: [57104], why: 用例全对，慢约 95%（4.9 µs）；补丁的写法不是契约定的那一种}
     - part: JSON Patch 的应用
       status: 已发布
       refs:
         - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
         - {title: json-patch-tests 2a928f9（用例）, url: https://github.com/json-patch/json-patch-tests}
-      strong: 用例全过（113/113，json-patch-tests 的全部用例），没有硬性缺陷；每次约 2.5 µs、分配 2.1 KB，唯一的候选慢约 75%，换实现对项目没有实际差别
+      strong: 用例全过（113/113，json-patch-tests 的全部用例），没有硬性缺陷；每次约 2.5 µs、分配 2.1 KB（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-b71fdce/）。服务的需求是 launchpad 在同一进程里比较、改写 JSON 文档，换实现对项目没有实际差别；唯一的候选用例不过，通过适配的只有自己写的，不计时
       rewrite: {condition: flawed, why: evanphx/json-patch 错 8 个（替换整个文档、/-1 这类下标、空名字的成员、缺 value 的 test、前导零的下标、1.0 与 1 的 test），出错的判断在库的内部，一层适配补不上；自己的实现用例全过}
       candidates:
-        - {own: true, lang: go, cases: 113/113, ns: [2529, 2534], cpu: [3196, 3222], alloc: [2138, 2138], mem: [362664, 368768], chosen: true}
+        - {own: true, lang: go, cases: 113/113, chosen: true, note: 适配已定，不测（通过适配的只有它）}
         - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, roles: [reference], fit: {extras: 合并两个 Merge Patch（MergeMergePatches）、按选项允许负下标与给缺失的路径建上级, released: "2025-01-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，库本身没有依赖（go.mod 里的 go-flags 只给它的命令行工具）, vulns: none}, cases: 105/113, why: 错 8 个（替换整个文档、/-1 这类下标、空名字的成员、缺 value 的 test、前导零的下标、1.0 与 1 的 test）}
     - part: JSON Merge Patch 的生成
       status: 已发布
       note: 用例只比“用生成的补丁改旧文档得到新文档”，新文档里对象有 null 成员时要报 null_value
       refs:
         - {title: RFC 7396 JSON Merge Patch, url: https://www.rfc-editor.org/rfc/rfc7396}
-      strong: 用例全过（6/6），没有硬性缺陷；每次约 1.7 µs、分配 2.3 KB，唯一的候选慢约 40%，换实现对项目没有实际差别
+      strong: 用例全过（6/6），没有硬性缺陷；每次约 1.7 µs、分配 2.3 KB（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-b71fdce/）。服务的需求是 launchpad 在同一进程里比较、改写 JSON 文档，换实现对项目没有实际差别；唯一的候选用例不过，通过适配的只有自己写的，不计时
       rewrite: {condition: flawed, why: evanphx/json-patch 不认非对象的文档、对写不出的 null 不报，错 3 个；自己的实现用例全过}
       candidates:
-        - {own: true, lang: go, cases: 6/6, ns: [1665, 1691], cpu: [2214, 2249], alloc: [2315, 2315], mem: [362664, 368768], chosen: true}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: 合并两个 Merge Patch（MergeMergePatches）、按选项允许负下标与给缺失的路径建上级, released: "2025-01-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，库本身没有依赖（go.mod 里的 go-flags 只给它的命令行工具）, vulns: none}, cases: 3/6, ns: [2346, 2316], cpu: [2764, 2749], alloc: [1839, 1839], mem: [103696, 103520], why: 错 3 个：不认非对象的文档，对写不出的 null 不报；慢约 40%}
+        - {own: true, lang: go, cases: 6/6, chosen: true, note: 适配已定，不测（通过适配的只有它）}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, roles: [reference], fit: {extras: 合并两个 Merge Patch（MergeMergePatches）、按选项允许负下标与给缺失的路径建上级, released: "2025-01-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，库本身没有依赖（go.mod 里的 go-flags 只给它的命令行工具）, vulns: none}, cases: 3/6, why: 错 3 个：不认非对象的文档，对写不出的 null 不报}
     - part: JSON Merge Patch 的应用
       status: 已发布
       refs:
         - {title: RFC 7396 JSON Merge Patch（第 3 节与附录 A 的用例）, url: https://www.rfc-editor.org/rfc/rfc7396}
-      strong: 用例全过（16/16），没有硬性缺陷；每次约 1.3 µs、分配 1.9 KB，唯一的候选慢约 1.9 倍，换实现对项目没有实际差别
+      strong: 用例全过（16/16），没有硬性缺陷；每次约 1.3 µs、分配 1.9 KB（gearbench v0.13.1 -quiet 1.5 两轮，bench/results/2026-12-06-95877f5/），唯一的候选慢约 1.9 倍，换实现对项目没有实际差别
       rewrite: {condition: cheap, why: RFC 7396 第 2 节给出十来行的伪代码，解析与写出与 JSON Patch 共用，重写的代价很低；evanphx/json-patch 用例全对，但慢约 1.9 倍}
       candidates:
         - {own: true, lang: go, cases: 16/16, ns: [1253, 1314], cpu: [1679, 1778], alloc: [1873, 1873], mem: [52928], chosen: true}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: 合并两个 Merge Patch（MergeMergePatches）、按选项允许负下标与给缺失的路径建上级, released: "2025-01-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，库本身没有依赖（go.mod 里的 go-flags 只给它的命令行工具）, vulns: none}, out: slower, cases: 16/16, ns: [2502, 2480], cpu: [2773, 2750], alloc: [1283, 1283], mem: [42872], why: 用例全对，慢约 1.9 倍，分配少约 30%}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: 合并两个 Merge Patch（MergeMergePatches）、按选项允许负下标与给缺失的路径建上级, released: "2025-01-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，库本身没有依赖（go.mod 里的 go-flags 只给它的命令行工具）, vulns: none}, out: slower, cases: 16/16, ns: [2502, 2480], cpu: [2773, 2750], alloc: [1283, 1283], mem: [42872], why: 用例全对，慢约 1.9 倍（2.5 µs 对 1.3 µs），分配少约 30%}
     - part: 长 JSON 文档的 JSON Patch 生成
       status: 已发布
       note: 生成的一份 200 条订单记录的 JSON（约 50 KB）的两版：约 2% 删去、2% 新增、8% 改状态、4% 加明细行、2% 加字段（bench/cases/longjson.go，补丁也由它照改法写出）
       refs:
         - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
-      strong: 用例全过（1/1），没有硬性缺陷；约 80 KB 的两版每次约 2.6 ms，比测过的每个候选都快（现成的 5.1–6.3 ms），补丁 40 条操作，换实现对项目没有实际差别
+      strong: 用例全过（1/1），没有硬性缺陷；约 50 KB 的两版每次约 2.5 ms（gearbench v0.13.1 -quiet 1.5 两轮，bench/results/2026-12-06-95877f5/），比测过的每个候选都快（现成的 4.8–5.4 ms），补丁 84 条操作、约 6.6 KB，换实现对项目没有实际差别
       rewrite: {condition: flawed, why: 同 JSON Patch 的生成}
       candidates:
         - {own: true, lang: go, cases: 1/1, ns: [2459216, 2494369], cpu: [4029909, 4097285], alloc: [2003453, 2003455], mem: [1467400], chosen: true}
-        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 生成 move 与 copy、忽略指定的路径、可逆的补丁（先 test 再改）, released: "2026-11-27", commits: 25, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 tidwall/gjson 与 sjson, vulns: none}, cases: 1/1, ns: [4760411, 5274697], cpu: [6817449, 7610895], alloc: [2849226, 2820123], mem: [1472784], note: 数组按下标比，补丁 2746 条操作、约 180 KB（自己的与 LCS 选项是 40 条、约 4 KB）, out: slower, why: 慢约 2.4 倍，补丁大约 45 倍}
-        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, roles: [measured], fit: {extras: 生成 move 与 copy、忽略指定的路径、可逆的补丁（先 test 再改）, released: "2026-11-27", commits: 25, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 tidwall/gjson 与 sjson, vulns: none}, out: slower, cases: 1/1, ns: [4848291, 5276053], cpu: [5934134, 6515358], alloc: [1571129, 1570817], mem: [1470920], why: 慢约 1.9 倍，分配少约 25%}
-        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, roles: [measured], fit: {extras: none, released: "2025-03-09", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, cases: 1/1, ns: [5421486, 5431403], cpu: [7618229, 7662450], alloc: [2855572, 2853974], mem: [1477800], note: 数组按下标比，补丁 2746 条操作、约 180 KB, out: slower, why: 慢约 2.3 倍，补丁大约 45 倍}
+        - {name: wI2L/jsondiff, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 生成 move 与 copy、忽略指定的路径、可逆的补丁（先 test 再改）, released: "2026-11-27", commits: 25, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 tidwall/gjson 与 sjson, vulns: none}, cases: 1/1, ns: [4760411, 5274697], cpu: [6817449, 7610895], alloc: [2849226, 2820123], mem: [1472784], note: 数组按下标比，补丁 1899 条操作、约 123 KB（自己的与 LCS 选项是 84 条、约 6.6 KB）, out: slower, why: 慢约 2 倍（约 5.0 ms），数组按下标比，补丁 1899 条操作、约 123 KB，大约 18 倍}
+        - {name: wI2L/jsondiff LCS, project: https://github.com/wI2L/jsondiff, version: v0.7.2, lang: go, license: MIT, roles: [measured], fit: {extras: 生成 move 与 copy、忽略指定的路径、可逆的补丁（先 test 再改）, released: "2026-11-27", commits: 25, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 tidwall/gjson 与 sjson, vulns: none}, out: slower, cases: 1/1, ns: [4848291, 5276053], cpu: [5934134, 6515358], alloc: [1571129, 1570817], mem: [1470920], why: 慢约 2 倍（约 5.1 ms），分配少约 22%；这份文档上补丁与自己的相同}
+        - {name: gomodules.xyz/jsonpatch, project: https://github.com/gomodules/jsonpatch, version: v2.5.0, lang: go, license: Apache-2.0, roles: [measured], fit: {extras: none, released: "2025-03-09", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, cases: 1/1, ns: [5421486, 5431403], cpu: [7618229, 7662450], alloc: [2855572, 2853974], mem: [1477800], note: 数组按下标比，补丁 1899 条操作、约 123 KB, out: slower, why: 慢约 2.2 倍（约 5.4 ms），补丁大约 18 倍}
     - part: 长 JSON 文档的 JSON Patch 应用
       status: 已发布
       refs:
         - {title: RFC 6902 JavaScript Object Notation (JSON) Patch, url: https://www.rfc-editor.org/rfc/rfc6902}
-      strong: 用例全过（1/1），没有硬性缺陷；约 80 KB 的文档每次约 1.05 ms，唯一的候选慢约 40%，换实现对项目没有实际差别
+      strong: 用例全过（1/1），没有硬性缺陷；约 50 KB 的文档每次约 1.1–1.2 ms（gearbench v0.13.1 -quiet 1.5 两轮，bench/results/2026-12-06-95877f5/），唯一的候选（短用例错 8 个）慢约 25%；自己的 CPU 时间（约 2.1 ms）比它（约 1.8 ms）多约 15%，是并发 GC 在别的核上回收它多分配的内存（每次 0.93 MB、1.8 万次，它 0.44 MB、0.44 万次）：GOGC=off 时自己的 CPU 时间约 1.0 ms、与耗时相同，它约 1.3 ms（bench 的 go test -benchtime=300x，同一提交）。服务的需求是 launchpad 在同一进程里比较、改写 JSON 文档，一次 1 ms 上下的差别对项目没有实际差别，所以不改选择；以后要省 CPU，先减少解析时的分配
       rewrite: {condition: flawed, why: 同 JSON Patch 的应用}
       candidates:
         - {own: true, lang: go, cases: 1/1, ns: [1188293, 1101474], cpu: [2138529, 2025671], alloc: [929146, 929155], mem: [1468216], chosen: true}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: 合并两个 Merge Patch（MergeMergePatches）、按选项允许负下标与给缺失的路径建上级, released: "2025-01-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，库本身没有依赖（go.mod 里的 go-flags 只给它的命令行工具）, vulns: none}, out: slower, cases: 1/1, ns: [1455058, 1414800], cpu: [1823167, 1759811], alloc: [441264, 442615], mem: [1463368], why: 慢约 40%，分配少约 47%；短用例错 7 个}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: 合并两个 Merge Patch（MergeMergePatches）、按选项允许负下标与给缺失的路径建上级, released: "2025-01-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，库本身没有依赖（go.mod 里的 go-flags 只给它的命令行工具）, vulns: none}, out: slower, cases: 1/1, ns: [1455058, 1414800], cpu: [1823167, 1759811], alloc: [441264, 442615], mem: [1463368], why: 慢约 25%（1.43 ms 对 1.14 ms），CPU 时间少约 15%（见 strong），分配少约 52%；短用例错 8 个，行为上已经落选}
     - part: 长 JSON 文档的 Merge Patch 生成
       status: 已发布
       refs:
         - {title: RFC 7396 JSON Merge Patch, url: https://www.rfc-editor.org/rfc/rfc7396}
-      strong: 用例全过（1/1），没有硬性缺陷；约 80 KB 的两版每次约 1.7 ms，与唯一的候选在波动之内而它短用例错 3 个，换实现对项目没有实际差别
+      strong: 用例全过（1/1），没有硬性缺陷；约 50 KB 的两版每次约 1.75 ms（gearbench v0.13.1 -quiet 1.5 两轮，bench/results/2026-12-06-95877f5/），唯一的候选慢约 14%（两轮的波动不到 3%）而它短用例错 3 个，换实现对项目没有实际差别
       rewrite: {condition: flawed, why: 同 JSON Merge Patch 的生成}
       candidates:
         - {own: true, lang: go, cases: 1/1, ns: [1775645, 1720253], cpu: [3108770, 2994275], alloc: [1473803, 1473802], mem: [1467624], chosen: true}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: 合并两个 Merge Patch（MergeMergePatches）、按选项允许负下标与给缺失的路径建上级, released: "2025-01-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，库本身没有依赖（go.mod 里的 go-flags 只给它的命令行工具）, vulns: none}, out: slower, cases: 1/1, ns: [2010426, 1965058], cpu: [3437002, 3292134], alloc: [1603976, 1600373], mem: [1463200], why: 慢约 14%，在波动之内；短用例错 3 个}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: 合并两个 Merge Patch（MergeMergePatches）、按选项允许负下标与给缺失的路径建上级, released: "2025-01-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，库本身没有依赖（go.mod 里的 go-flags 只给它的命令行工具）, vulns: none}, out: slower, cases: 1/1, ns: [2010426, 1965058], cpu: [3437002, 3292134], alloc: [1603976, 1600373], mem: [1463200], why: 慢约 14%（1.99 ms 对 1.75 ms，两轮的波动不到 3%），CPU 时间多约 10%；短用例错 3 个}
     - part: 长 JSON 文档的 Merge Patch 应用
       status: 已发布
       refs:
         - {title: RFC 7396 JSON Merge Patch, url: https://www.rfc-editor.org/rfc/rfc7396}
-      strong: 用例全过（1/1），没有硬性缺陷；约 80 KB 的文档每次约 1.7 ms，唯一的候选慢约 3.2 倍，换实现对项目没有实际差别
+      strong: 用例全过（1/1），没有硬性缺陷；约 50 KB 的文档每次约 1.75 ms（gearbench v0.13.1 -quiet 1.5 两轮，bench/results/2026-12-06-95877f5/），唯一的候选慢约 3.1 倍，换实现对项目没有实际差别
       rewrite: {condition: cheap, why: 同 JSON Merge Patch 的应用}
       candidates:
         - {own: true, lang: go, cases: 1/1, ns: [1767767, 1730208], cpu: [3099734, 3034784], alloc: [1473370, 1473370], mem: [1467552], chosen: true}
-        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: 合并两个 Merge Patch（MergeMergePatches）、按选项允许负下标与给缺失的路径建上级, released: "2025-01-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，库本身没有依赖（go.mod 里的 go-flags 只给它的命令行工具）, vulns: none}, out: slower, cases: 1/1, ns: [5512155, 5456847], cpu: [7128161, 7010686], alloc: [1878297, 1878747], mem: [1468512], why: 慢约 3.2 倍}
+        - {name: evanphx/json-patch, project: https://github.com/evanphx/json-patch, version: v5.9.11, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: 合并两个 Merge Patch（MergeMergePatches）、按选项允许负下标与给缺失的路径建上级, released: "2025-01-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，库本身没有依赖（go.mod 里的 go-flags 只给它的命令行工具）, vulns: none}, out: slower, cases: 1/1, ns: [5512155, 5456847], cpu: [7128161, 7010686], alloc: [1878297, 1878747], mem: [1468512], why: 慢约 3.1 倍（5.5 ms 对 1.75 ms）}
     - part: XML 的语义差异
       status: 已发布
       note: 元素与属性按命名空间与本地名比、不论前缀，属性不论顺序，可忽略只含空白的文本，子节点按序列比；差异写成 RFC 5261 的补丁。Go 没有 XML 比较的库；Python 的 xmldiff 3.0 是另一种模型（命名空间声明本身算改动，默认去掉空白文本，不看根元素外的注释），输出它自己的动作列表而不是 RFC 5261 补丁，不能当候选
       refs:
         - {title: RFC 5261 An Extensible Markup Language (XML) Patch Operations Framework Utilizing XML Path Language (XPath) Selectors, url: https://www.rfc-editor.org/rfc/rfc5261}
         - {title: Namespaces in XML 1.0 (Third Edition), url: https://www.w3.org/TR/xml-names/}
-      strong: 用例全过（18/18），没有硬性缺陷；每次约 5.6 µs、分配 4.7 KB，XML 的代码常驻约 80 KB，换实现对项目没有实际差别
+      strong: 用例全过（18/18），没有硬性缺陷；每次约 5.6 µs、分配 4.7 KB（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-972b2bd/），XML 的代码常驻约 80 KB，换实现对项目没有实际差别
       rewrite: {condition: flawed, why: 没有输出 RFC 5261 补丁的现成实现：Go 里没有 XML 比较的库；xmldiff 是另一种比较模型，输出它自己的动作列表，还要 Python 与 lxml。自己的实现用例全过、经 applyXmlPatch 改回新文档（随机生成的文档对的测试）}
       candidates:
         - {name: xmldiff, project: https://github.com/Shoobx/xmldiff, version: "3.0", lang: python, license: MIT, roles: [reference], fit: {extras: 文本节点内的细粒度差异、按 id 属性配对节点、把差异标进文档的格式化输出, released: "2026-06-11", commits: 14, license_use: project, deploy: Python 包，依赖 lxml（C 扩展），要 Python 运行时，子进程或单独的服务, vulns: none}, note: 在差异用例上比“相同或不同”的判断，只在三点上与这里不一致（命名空间声明算改动、默认去掉空白文本、不看根元素外的注释）, why: 另一种比较模型，输出它自己的动作列表而不是 RFC 5261 补丁（契约的输出）；要 Python 与 lxml}
@@ -198,7 +198,7 @@ functions:
       refs:
         - {title: RFC 5261 An Extensible Markup Language (XML) Patch Operations Framework Utilizing XML Path Language (XPath) Selectors（附录 A 的用例）, url: https://www.rfc-editor.org/rfc/rfc5261}
         - {title: dnault/xml-patch 65828e2 regression-test.xml（用例）, url: https://github.com/dnault/xml-patch}
-      strong: 用例全过（91/91），没有硬性缺陷；每次约 4.4 µs、分配 3.2 KB，换实现对项目没有实际差别
+      strong: 用例全过（91/91），没有硬性缺陷；每次约 4.4 µs、分配 3.2 KB（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-972b2bd/），换实现对项目没有实际差别
       rewrite: {condition: flawed, why: 实现 RFC 5261 的只有 Java 的 dnault/xml-patch，2018 年以后没有发布、要 JVM；Go 里没有。自己的实现用例全过、纯 Go}
       candidates:
         - {name: dnault/xml-patch, project: https://github.com/dnault/xml-patch, version: 0.3.1, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: none, released: "2018-03-21", commits: 0, license_use: project, deploy: Java 库，要 JVM：子进程或单独的服务, vulns: none}, note: 用例取它回归用例（regression-test.xml）里用 RFC 5261 选择器的部分与它的期望输出；目标里没有补丁所用命名空间的声明时照它的做法, why: 2018-03-21 以后没有发布，近一年没有提交；为每次几微秒的操作单独起一个 JVM 服务，部署成本明显不相称}
