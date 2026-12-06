@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/ZhijieGears/diff/bench/compare"
+	"github.com/ZhijieGears/diff/v2/bench/compare"
 )
 
 func main() {

@@ -1,10 +1,10 @@
 package main
 
 import (
-	"github.com/ZhijieGears/diff/gen"
-	"github.com/ZhijieGears/diff/ops"
+	"github.com/ZhijieGears/diff/v2/gen"
+	"github.com/ZhijieGears/diff/v2/ops"
 
-	"github.com/ZhijieGears/diff/bench/footprint/measure"
+	"github.com/ZhijieGears/diff/v2/bench/footprint/measure"
 )
 
 func main() {

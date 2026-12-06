@@ -8,8 +8,8 @@ import (
 	"github.com/pmezard/go-difflib/difflib"
 	"github.com/sergi/go-diff/diffmatchpatch"
 
-	"github.com/ZhijieGears/diff/gen"
-	"github.com/ZhijieGears/diff/ops"
+	"github.com/ZhijieGears/diff/v2/gen"
+	"github.com/ZhijieGears/diff/v2/ops"
 )
 
 func options(c map[string]any) ops.TextOptions {

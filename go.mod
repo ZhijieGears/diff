@@ -1,11 +1,11 @@
-module github.com/ZhijieGears/diff
+module github.com/ZhijieGears/diff/v2
 
 go 1.27.4
 
 tool github.com/ogen-go/ogen/cmd/ogen
 
 require (
-	github.com/ZhijieGears/gearkit/go v0.4.2
+	github.com/ZhijieGears/gearkit/go v0.4.5
 	github.com/go-faster/errors v0.8.0
 	github.com/go-faster/jx v1.2.0
 	github.com/ogen-go/ogen v1.27.0
@@ -13,6 +13,7 @@ require (
 	go.opentelemetry.io/otel v1.47.0
 	go.opentelemetry.io/otel/metric v1.47.0
 	go.opentelemetry.io/otel/trace v1.47.0
+	go.yaml.in/yaml/v4 v4.0.0
 )
 
 require (

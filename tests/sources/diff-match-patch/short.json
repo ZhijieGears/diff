@@ -1,0 +1,1038 @@
+[
+ {
+  "old": "",
+  "new": "",
+  "segments": []
+ },
+ {
+  "old": "abc",
+  "new": "abc",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "abc"
+   }
+  ]
+ },
+ {
+  "old": "abc",
+  "new": "ab123c",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "ab"
+   },
+   {
+    "op": "insert",
+    "text": "123"
+   },
+   {
+    "op": "equal",
+    "text": "c"
+   }
+  ]
+ },
+ {
+  "old": "a123bc",
+  "new": "abc",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "a"
+   },
+   {
+    "op": "delete",
+    "text": "123"
+   },
+   {
+    "op": "equal",
+    "text": "bc"
+   }
+  ]
+ },
+ {
+  "old": "abc",
+  "new": "a123b456c",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "a"
+   },
+   {
+    "op": "delete",
+    "text": "b"
+   },
+   {
+    "op": "insert",
+    "text": "123b456"
+   },
+   {
+    "op": "equal",
+    "text": "c"
+   }
+  ]
+ },
+ {
+  "old": "a123b456c",
+  "new": "abc",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "a"
+   },
+   {
+    "op": "delete",
+    "text": "123b456"
+   },
+   {
+    "op": "insert",
+    "text": "b"
+   },
+   {
+    "op": "equal",
+    "text": "c"
+   }
+  ]
+ },
+ {
+  "old": "a",
+  "new": "b",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "a"
+   },
+   {
+    "op": "insert",
+    "text": "b"
+   }
+  ]
+ },
+ {
+  "old": "Apples are a fruit.",
+  "new": "Bananas are also fruit.",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "Apple"
+   },
+   {
+    "op": "insert",
+    "text": "Banana"
+   },
+   {
+    "op": "equal",
+    "text": "s are a"
+   },
+   {
+    "op": "insert",
+    "text": "lso"
+   },
+   {
+    "op": "equal",
+    "text": " fruit."
+   }
+  ]
+ },
+ {
+  "old": "ax\t",
+  "new": "ڀx\u0000",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "ax\t"
+   },
+   {
+    "op": "insert",
+    "text": "ڀx\u0000"
+   }
+  ]
+ },
+ {
+  "old": "1ayb2",
+  "new": "abxab",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "1ayb2"
+   },
+   {
+    "op": "insert",
+    "text": "abxab"
+   }
+  ]
+ },
+ {
+  "old": "abcy",
+  "new": "xaxcxabc",
+  "segments": [
+   {
+    "op": "insert",
+    "text": "xaxcx"
+   },
+   {
+    "op": "equal",
+    "text": "abc"
+   },
+   {
+    "op": "delete",
+    "text": "y"
+   }
+  ]
+ },
+ {
+  "old": "ABCDa=bcd=efghijklmnopqrsEFGHIJKLMNOefg",
+  "new": "a-bcd-efghijklmnopqrs",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "ABCDa="
+   },
+   {
+    "op": "insert",
+    "text": "a-"
+   },
+   {
+    "op": "equal",
+    "text": "bcd"
+   },
+   {
+    "op": "delete",
+    "text": "="
+   },
+   {
+    "op": "insert",
+    "text": "-"
+   },
+   {
+    "op": "equal",
+    "text": "efghijklmnopqrs"
+   },
+   {
+    "op": "delete",
+    "text": "EFGHIJKLMNOefg"
+   }
+  ]
+ },
+ {
+  "old": "a [[Pennsylvania]] and [[New",
+  "new": " and [[Pennsylvania]]",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "a"
+   },
+   {
+    "op": "insert",
+    "text": " and"
+   },
+   {
+    "op": "equal",
+    "text": " [[Pennsylvania]]"
+   },
+   {
+    "op": "delete",
+    "text": " and [[New"
+   }
+  ]
+ },
+ {
+  "old": "`Twas brillig, and the slithy toves\nDid gyre and gimble in the wabe:\nAll mimsy were the borogoves,\nAnd the mome raths outgrabe.\n",
+  "new": "I am the very model of a modern major general,\nI've information vegetable, animal, and mineral,\nI know the kings of England, and I quote the fights historical,\nFrom Marathon to Waterloo, in order categorical.\n",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "`Twas brillig, and the slithy toves\nDid gyre and gimble in the wabe:\nAll mimsy were the borogoves,\nAnd the mome raths outgrabe"
+   },
+   {
+    "op": "insert",
+    "text": "I am the very model of a modern major general,\nI've information vegetable, animal, and mineral,\nI know the kings of England, and I quote the fights historical,\nFrom Marathon to Waterloo, in order categorical"
+   },
+   {
+    "op": "equal",
+    "text": ".\n"
+   }
+  ]
+ },
+ {
+  "old": "1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n",
+  "new": "abcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\n",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890"
+   },
+   {
+    "op": "insert",
+    "text": "abcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij"
+   },
+   {
+    "op": "equal",
+    "text": "\n"
+   }
+  ]
+ },
+ {
+  "old": "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890",
+  "new": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+   },
+   {
+    "op": "insert",
+    "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij"
+   }
+  ]
+ },
+ {
+  "old": "1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n1234567890\n",
+  "new": "abcdefghij\n1234567890\n1234567890\n1234567890\nabcdefghij\n1234567890\n1234567890\n1234567890\nabcdefghij\n1234567890\n1234567890\n1234567890\nabcdefghij\n",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "1234567890\n1234567890\n1234567890"
+   },
+   {
+    "op": "insert",
+    "text": "abcdefghij"
+   },
+   {
+    "op": "equal",
+    "text": "\n1234567890\n1234567890\n1234567890\n"
+   },
+   {
+    "op": "insert",
+    "text": "abcdefghij\n"
+   },
+   {
+    "op": "equal",
+    "text": "1234567890\n1234567890\n1234567890\n"
+   },
+   {
+    "op": "insert",
+    "text": "abcdefghij\n"
+   },
+   {
+    "op": "equal",
+    "text": "1234567890\n1234567890\n1234567890\n"
+   },
+   {
+    "op": "delete",
+    "text": "1234567890"
+   },
+   {
+    "op": "insert",
+    "text": "abcdefghij"
+   },
+   {
+    "op": "equal",
+    "text": "\n"
+   }
+  ]
+ },
+ {
+  "old": "ab12e",
+  "new": "cd12",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "ab"
+   },
+   {
+    "op": "insert",
+    "text": "cd"
+   },
+   {
+    "op": "equal",
+    "text": "12"
+   },
+   {
+    "op": "delete",
+    "text": "e"
+   }
+  ]
+ },
+ {
+  "old": "abc1234wxyz",
+  "new": "ABC1234",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "abc"
+   },
+   {
+    "op": "insert",
+    "text": "ABC"
+   },
+   {
+    "op": "equal",
+    "text": "1234"
+   },
+   {
+    "op": "delete",
+    "text": "wxyz"
+   }
+  ]
+ },
+ {
+  "old": "abc",
+  "new": "b",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "abc"
+   },
+   {
+    "op": "insert",
+    "text": "b"
+   }
+  ]
+ },
+ {
+  "old": "abcdef",
+  "new": "cdfg",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "abcdef"
+   },
+   {
+    "op": "insert",
+    "text": "cdfg"
+   }
+  ]
+ },
+ {
+  "old": "AB_AB",
+  "new": "1A2_1A2",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "AB_AB"
+   },
+   {
+    "op": "insert",
+    "text": "1A2_1A2"
+   }
+  ]
+ },
+ {
+  "old": "The cow and the cat.",
+  "new": "The cat.",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "The "
+   },
+   {
+    "op": "delete",
+    "text": "cow and the "
+   },
+   {
+    "op": "equal",
+    "text": "cat."
+   }
+  ]
+ },
+ {
+  "old": "abcxx",
+  "new": "xxdef",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "abcxx"
+   },
+   {
+    "op": "insert",
+    "text": "xxdef"
+   }
+  ]
+ },
+ {
+  "old": "abcxxx",
+  "new": "xxxdef",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "abc"
+   },
+   {
+    "op": "equal",
+    "text": "xxx"
+   },
+   {
+    "op": "insert",
+    "text": "def"
+   }
+  ]
+ },
+ {
+  "old": "xxxabc",
+  "new": "defxxx",
+  "segments": [
+   {
+    "op": "insert",
+    "text": "def"
+   },
+   {
+    "op": "equal",
+    "text": "xxx"
+   },
+   {
+    "op": "delete",
+    "text": "abc"
+   }
+  ]
+ },
+ {
+  "old": "abcd1212----A3",
+  "new": "1212efghi----3BC",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "abcd"
+   },
+   {
+    "op": "equal",
+    "text": "1212"
+   },
+   {
+    "op": "insert",
+    "text": "efghi"
+   },
+   {
+    "op": "equal",
+    "text": "----"
+   },
+   {
+    "op": "delete",
+    "text": "A"
+   },
+   {
+    "op": "equal",
+    "text": "3"
+   },
+   {
+    "op": "insert",
+    "text": "BC"
+   }
+  ]
+ },
+ {
+  "old": "本合同自双方签字之日起生效。",
+  "new": "本合同自双方签字盖章之日起生效。",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "本合同自双方签字"
+   },
+   {
+    "op": "insert",
+    "text": "盖章"
+   },
+   {
+    "op": "equal",
+    "text": "之日起生效。"
+   }
+  ]
+ },
+ {
+  "old": "甲方应于收到发票后三十日内付款。",
+  "new": "甲方应于收到发票后十五个工作日内付款。",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "甲方应于收到发票后"
+   },
+   {
+    "op": "delete",
+    "text": "三"
+   },
+   {
+    "op": "equal",
+    "text": "十"
+   },
+   {
+    "op": "insert",
+    "text": "五个工作"
+   },
+   {
+    "op": "equal",
+    "text": "日内付款。"
+   }
+  ]
+ },
+ {
+  "old": "乙方负责运输，费用由甲方承担。",
+  "new": "运输由乙方负责，费用由乙方承担。",
+  "segments": [
+   {
+    "op": "insert",
+    "text": "运输由"
+   },
+   {
+    "op": "equal",
+    "text": "乙方负责"
+   },
+   {
+    "op": "delete",
+    "text": "运输"
+   },
+   {
+    "op": "equal",
+    "text": "，费用由"
+   },
+   {
+    "op": "delete",
+    "text": "甲"
+   },
+   {
+    "op": "insert",
+    "text": "乙"
+   },
+   {
+    "op": "equal",
+    "text": "方承担。"
+   }
+  ]
+ },
+ {
+  "old": "第一条 总则\n第二条 定义\n第三条 价格与付款\n",
+  "new": "第一条 总则\n第二条 定义与解释\n第三条 价格\n第四条 付款\n",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "第一条 总则\n第二条 定义"
+   },
+   {
+    "op": "insert",
+    "text": "与解释"
+   },
+   {
+    "op": "equal",
+    "text": "\n第三条 价格"
+   },
+   {
+    "op": "delete",
+    "text": "与"
+   },
+   {
+    "op": "insert",
+    "text": "\n第四条 "
+   },
+   {
+    "op": "equal",
+    "text": "付款\n"
+   }
+  ]
+ },
+ {
+  "old": "The price is 100 元 per unit.",
+  "new": "The price is 120 元 per unit, tax included.",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "The price is 1"
+   },
+   {
+    "op": "delete",
+    "text": "0"
+   },
+   {
+    "op": "insert",
+    "text": "2"
+   },
+   {
+    "op": "equal",
+    "text": "0 元 per unit"
+   },
+   {
+    "op": "insert",
+    "text": ", tax included"
+   },
+   {
+    "op": "equal",
+    "text": "."
+   }
+  ]
+ },
+ {
+  "old": "日本語のテキストです。",
+  "new": "日本語のテキストでした。",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "日本語のテキストで"
+   },
+   {
+    "op": "delete",
+    "text": "す"
+   },
+   {
+    "op": "insert",
+    "text": "した"
+   },
+   {
+    "op": "equal",
+    "text": "。"
+   }
+  ]
+ },
+ {
+  "old": "a\r\nb",
+  "new": "a\nb",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "a"
+   },
+   {
+    "op": "delete",
+    "text": "\r"
+   },
+   {
+    "op": "equal",
+    "text": "\nb"
+   }
+  ]
+ },
+ {
+  "old": "grinning 😀 face",
+  "new": "grinning 😃 face",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "grinning "
+   },
+   {
+    "op": "delete",
+    "text": "😀"
+   },
+   {
+    "op": "insert",
+    "text": "😃"
+   },
+   {
+    "op": "equal",
+    "text": " face"
+   }
+  ]
+ },
+ {
+  "params": {
+   "granularity": "paragraph"
+  },
+  "old": "Intro.\nFirst clause.\nSecond clause.\nEnd.\n",
+  "new": "Intro.\nSecond clause.\nFirst clause.\nEnd.\n",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "Intro.\n"
+   },
+   {
+    "op": "delete",
+    "text": "First clause.\n"
+   },
+   {
+    "op": "equal",
+    "text": "Second clause.\n"
+   },
+   {
+    "op": "insert",
+    "text": "First clause.\n"
+   },
+   {
+    "op": "equal",
+    "text": "End.\n"
+   }
+  ]
+ },
+ {
+  "params": {
+   "granularity": "paragraph"
+  },
+  "old": "一、总则\n二、定义\n三、价格\n四、付款\n",
+  "new": "一、总则\n二、定义与解释\n三、价格\n五、违约\n四、付款\n",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "一、总则\n"
+   },
+   {
+    "op": "delete",
+    "text": "二、定义\n"
+   },
+   {
+    "op": "insert",
+    "text": "二、定义与解释\n"
+   },
+   {
+    "op": "equal",
+    "text": "三、价格\n"
+   },
+   {
+    "op": "insert",
+    "text": "五、违约\n"
+   },
+   {
+    "op": "equal",
+    "text": "四、付款\n"
+   }
+  ]
+ },
+ {
+  "params": {
+   "granularity": "paragraph"
+  },
+  "old": "a\nb\nc",
+  "new": "a\nb\nc\n",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "a\nb\n"
+   },
+   {
+    "op": "delete",
+    "text": "c"
+   },
+   {
+    "op": "insert",
+    "text": "c\n"
+   }
+  ]
+ },
+ {
+  "params": {
+   "granularity": "paragraph"
+  },
+  "old": "line one\r\nline two\r\n",
+  "new": "line one\r\nline 2\r\n",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "line one\r\n"
+   },
+   {
+    "op": "delete",
+    "text": "line two\r\n"
+   },
+   {
+    "op": "insert",
+    "text": "line 2\r\n"
+   }
+  ]
+ },
+ {
+  "params": {
+   "granularity": "paragraph"
+  },
+  "old": "",
+  "new": "only new\n",
+  "segments": [
+   {
+    "op": "insert",
+    "text": "only new\n"
+   }
+  ]
+ },
+ {
+  "params": {
+   "granularity": "paragraph"
+  },
+  "old": "A\nB\nC\nA\nB\nB\nA\n",
+  "new": "C\nB\nA\nB\nA\nC\n",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "A\n"
+   },
+   {
+    "op": "insert",
+    "text": "C\n"
+   },
+   {
+    "op": "equal",
+    "text": "B\n"
+   },
+   {
+    "op": "delete",
+    "text": "C\n"
+   },
+   {
+    "op": "equal",
+    "text": "A\nB\n"
+   },
+   {
+    "op": "delete",
+    "text": "B\n"
+   },
+   {
+    "op": "equal",
+    "text": "A\n"
+   },
+   {
+    "op": "insert",
+    "text": "C\n"
+   }
+  ]
+ },
+ {
+  "params": {
+   "granularity": "word"
+  },
+  "old": "The quick brown fox jumps over the lazy dog.",
+  "new": "The quick red fox jumped over the lazy dog!",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "The quick "
+   },
+   {
+    "op": "delete",
+    "text": "brown"
+   },
+   {
+    "op": "insert",
+    "text": "red"
+   },
+   {
+    "op": "equal",
+    "text": " fox "
+   },
+   {
+    "op": "delete",
+    "text": "jumps"
+   },
+   {
+    "op": "insert",
+    "text": "jumped"
+   },
+   {
+    "op": "equal",
+    "text": " over the lazy dog"
+   },
+   {
+    "op": "delete",
+    "text": "."
+   },
+   {
+    "op": "insert",
+    "text": "!"
+   }
+  ]
+ },
+ {
+  "params": {
+   "granularity": "word"
+  },
+  "old": "It's 3.14 meters, isn't it?",
+  "new": "It's 3.15 metres, isn't it?",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "It's "
+   },
+   {
+    "op": "delete",
+    "text": "3.14"
+   },
+   {
+    "op": "insert",
+    "text": "3.15"
+   },
+   {
+    "op": "equal",
+    "text": " "
+   },
+   {
+    "op": "delete",
+    "text": "meters"
+   },
+   {
+    "op": "insert",
+    "text": "metres"
+   },
+   {
+    "op": "equal",
+    "text": ", isn't it?"
+   }
+  ]
+ },
+ {
+  "params": {
+   "granularity": "word"
+  },
+  "old": "本合同自双方签字之日起生效。",
+  "new": "本合同自双方签字盖章之日起生效。",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "本合同自双方签字"
+   },
+   {
+    "op": "insert",
+    "text": "盖章"
+   },
+   {
+    "op": "equal",
+    "text": "之日起生效。"
+   }
+  ]
+ },
+ {
+  "params": {
+   "granularity": "word"
+  },
+  "old": "请于2026年12月5日前回复",
+  "new": "请于2026年12月15日前书面回复",
+  "segments": [
+   {
+    "op": "equal",
+    "text": "请于2026年12月"
+   },
+   {
+    "op": "delete",
+    "text": "5"
+   },
+   {
+    "op": "insert",
+    "text": "15"
+   },
+   {
+    "op": "equal",
+    "text": "日前"
+   },
+   {
+    "op": "insert",
+    "text": "书面"
+   },
+   {
+    "op": "equal",
+    "text": "回复"
+   }
+  ]
+ },
+ {
+  "params": {
+   "granularity": "word"
+  },
+  "old": "コンピュータを使う",
+  "new": "コンピューターを使う",
+  "segments": [
+   {
+    "op": "delete",
+    "text": "コンピュータ"
+   },
+   {
+    "op": "insert",
+    "text": "コンピューター"
+   },
+   {
+    "op": "equal",
+    "text": "を使う"
+   }
+  ]
+ }
+]

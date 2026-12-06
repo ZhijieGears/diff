@@ -3,7 +3,7 @@ package compare
 import (
 	"strconv"
 
-	"github.com/ZhijieGears/diff/ops"
+	"github.com/ZhijieGears/diff/v2/ops"
 )
 
 func xmlDiffWant(c map[string]any) string {

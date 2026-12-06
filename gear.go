@@ -3,12 +3,13 @@ package diff
 import (
 	"context"
 	_ "embed"
+	"errors"
 	"net/http"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 
-	"github.com/ZhijieGears/diff/gen"
-	"github.com/ZhijieGears/diff/ops"
+	"github.com/ZhijieGears/diff/v2/gen"
+	"github.com/ZhijieGears/diff/v2/ops"
 )
 
 //go:embed gear.yaml
@@ -18,7 +19,29 @@ type Gear struct{}
 
 var _ gen.Handler = (*Gear)(nil)
 
-func New() *Gear { return &Gear{} }
+// New builds the Gear on the data installed in dataDir. Everything it builds from code or data is a load unit
+// registered in the returned Units (launchpad docs/platform/performance.md section 2): data packages, raw files
+// and the models of c.Models through Units.Data, the rest through gearkit.Unit; nothing is built at package
+// initialization.
+func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
+	units := gearkit.NewUnits(c)
+	if _, err := units.Data(dataDir, Manifest); err != nil {
+		return nil, nil, err
+	}
+	g := &Gear{}
+	if err := units.Start(); err != nil {
+		return nil, nil, err
+	}
+	return g, units, nil
+}
+
+func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
+	g, _, err := New(dataDir, c)
+	if err != nil {
+		return nil, err
+	}
+	return Handler(g)
+}
 
 func (g *Gear) DiffText(_ context.Context, req *gen.TextDiffRequest) (*gen.TextDiffResult, error) {
 	r := ops.DiffText(ops.TextOptions{
@@ -96,9 +119,18 @@ func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 }
 
 func Handler(g *Gear) (http.Handler, error) {
-	return gen.NewServer(g,
+	srv, err := gen.NewServer(g,
 		gen.WithErrorHandler(gearkit.ErrorHandler),
 		gen.WithNotFound(gearkit.NotFound),
 		gen.WithMethodNotAllowed(gearkit.MethodNotAllowed),
 	)
+	if err != nil {
+		return nil, err
+	}
+	// ogen v1.27.0 generates no router, so no ServeHTTP, for a contract without operations.
+	h, ok := any(srv).(http.Handler)
+	if !ok {
+		return nil, errors.New("contract/openapi.yaml has no operations yet")
+	}
+	return h, nil
 }

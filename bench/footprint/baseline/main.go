@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"runtime"
 
-	_ "github.com/ZhijieGears/diff/gen"
+	_ "github.com/ZhijieGears/diff/v2/gen"
 )
 
 func main() {

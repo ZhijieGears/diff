@@ -3,7 +3,7 @@ package main
 import (
 	jsonpatch "github.com/evanphx/json-patch/v5"
 
-	"github.com/ZhijieGears/diff/bench/footprint/measure"
+	"github.com/ZhijieGears/diff/v2/bench/footprint/measure"
 )
 
 func main() {

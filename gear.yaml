@@ -10,7 +10,14 @@ operations:
   applyMergePatch: {call: request}
   diffXml: {call: request}
   applyXmlPatch: {call: request}
-config: {type: object, additionalProperties: false}
+config:
+  type: object
+  additionalProperties: false
+  properties:
+    lazy:
+      type: array
+      items: {type: string}
+      description: Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE).
 health: /healthz
 models: []
 data: []

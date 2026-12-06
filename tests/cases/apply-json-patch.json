@@ -1,9 +1,11 @@
 {
  "operation": "applyJsonPatch",
- "note": "spec: json-patch-tests spec_tests.json (the examples of RFC 6902 Appendix A), tests: its tests.json, both at commit 2a928f9044aad35c74e2788d498bcf2c6b91adea (https://github.com/json-patch/json-patch-tests, Apache-2.0), including the ones it marks disabled; the two whose operation has a member twice are left out, the cases' JSON cannot hold them. Where they expect an error the problem follows the contract; the last three cases follow RFC 6902.",
+ "note": "spec: json-patch-tests spec_tests.json (the examples of RFC 6902 Appendix A), tests: its tests.json, both at commit 2a928f9044aad35c74e2788d498bcf2c6b91adea (Apache-2.0), including the ones it marks disabled; the two whose operation has a member twice are left out, the cases' JSON cannot hold them. Where they expect an error they give only a message: the problem and index follow the contract and were checked by hand against that message. The last three cases follow RFC 6902.",
+ "echo": [],
  "cases": [
   {
-   "comment": "spec: 4.1. add with missing object",
+   "note": "spec: 4.1. add with missing object",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "q": {
@@ -18,14 +20,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "path_missing"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "path_missing"
   },
   {
-   "comment": "spec: A.1.  Adding an Object Member",
+   "note": "spec: A.1.  Adding an Object Member",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "foo": "bar"
@@ -38,16 +39,15 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "baz": "qux",
-     "foo": "bar"
-    }
+   "ok": true,
+   "document": {
+    "baz": "qux",
+    "foo": "bar"
    }
   },
   {
-   "comment": "spec: A.2.  Adding an Array Element",
+   "note": "spec: A.2.  Adding an Array Element",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "foo": [
@@ -63,19 +63,18 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": [
-      "bar",
-      "qux",
-      "baz"
-     ]
-    }
+   "ok": true,
+   "document": {
+    "foo": [
+     "bar",
+     "qux",
+     "baz"
+    ]
    }
   },
   {
-   "comment": "spec: A.3.  Removing an Object Member",
+   "note": "spec: A.3.  Removing an Object Member",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "baz": "qux",
@@ -88,15 +87,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": "bar"
-    }
+   "ok": true,
+   "document": {
+    "foo": "bar"
    }
   },
   {
-   "comment": "spec: A.4.  Removing an Array Element",
+   "note": "spec: A.4.  Removing an Array Element",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "foo": [
@@ -112,18 +110,17 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": [
-      "bar",
-      "baz"
-     ]
-    }
+   "ok": true,
+   "document": {
+    "foo": [
+     "bar",
+     "baz"
+    ]
    }
   },
   {
-   "comment": "spec: A.5.  Replacing a Value",
+   "note": "spec: A.5.  Replacing a Value",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "baz": "qux",
@@ -137,16 +134,15 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "baz": "boo",
-     "foo": "bar"
-    }
+   "ok": true,
+   "document": {
+    "baz": "boo",
+    "foo": "bar"
    }
   },
   {
-   "comment": "spec: A.6.  Moving a Value",
+   "note": "spec: A.6.  Moving a Value",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "foo": {
@@ -165,21 +161,20 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": {
-      "bar": "baz"
-     },
-     "qux": {
-      "corge": "grault",
-      "thud": "fred"
-     }
+   "ok": true,
+   "document": {
+    "foo": {
+     "bar": "baz"
+    },
+    "qux": {
+     "corge": "grault",
+     "thud": "fred"
     }
    }
   },
   {
-   "comment": "spec: A.7.  Moving an Array Element",
+   "note": "spec: A.7.  Moving an Array Element",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "foo": [
@@ -197,20 +192,19 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": [
-      "all",
-      "cows",
-      "eat",
-      "grass"
-     ]
-    }
+   "ok": true,
+   "document": {
+    "foo": [
+     "all",
+     "cows",
+     "eat",
+     "grass"
+    ]
    }
   },
   {
-   "comment": "spec: A.8.  Testing a Value: Success",
+   "note": "spec: A.8.  Testing a Value: Success",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "baz": "qux",
@@ -233,20 +227,19 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "baz": "qux",
-     "foo": [
-      "a",
-      2,
-      "c"
-     ]
-    }
+   "ok": true,
+   "document": {
+    "baz": "qux",
+    "foo": [
+     "a",
+     2,
+     "c"
+    ]
    }
   },
   {
-   "comment": "spec: A.9.  Testing a Value: Error",
+   "note": "spec: A.9.  Testing a Value: Error",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "baz": "qux"
@@ -259,14 +252,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "test_failed"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "test_failed"
   },
   {
-   "comment": "spec: A.10.  Adding a nested Member Object",
+   "note": "spec: A.10.  Adding a nested Member Object",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "foo": "bar"
@@ -281,18 +273,17 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": "bar",
-     "child": {
-      "grandchild": {}
-     }
+   "ok": true,
+   "document": {
+    "foo": "bar",
+    "child": {
+     "grandchild": {}
     }
    }
   },
   {
-   "comment": "spec: A.11.  Ignoring Unrecognized Elements",
+   "note": "spec: A.11.  Ignoring Unrecognized Elements",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "foo": "bar"
@@ -306,16 +297,15 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": "bar",
-     "baz": "qux"
-    }
+   "ok": true,
+   "document": {
+    "foo": "bar",
+    "baz": "qux"
    }
   },
   {
-   "comment": "spec: A.12.  Adding to a Non-existent Target",
+   "note": "spec: A.12.  Adding to a Non-existent Target",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "foo": "bar"
@@ -328,14 +318,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "path_missing"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "path_missing"
   },
   {
-   "comment": "spec: A.14. ~ Escape Ordering",
+   "note": "spec: A.14. ~ Escape Ordering",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "/": 9,
@@ -349,16 +338,15 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "/": 9,
-     "~1": 10
-    }
+   "ok": true,
+   "document": {
+    "/": 9,
+    "~1": 10
    }
   },
   {
-   "comment": "spec: A.15. Comparing Strings and Numbers",
+   "note": "spec: A.15. Comparing Strings and Numbers",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "/": 9,
@@ -372,14 +360,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "test_failed"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "test_failed"
   },
   {
-   "comment": "spec: A.16. Adding an Array Value",
+   "note": "spec: A.16. Adding an Array Value",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/spec_tests.json",
    "request": {
     "document": {
      "foo": [
@@ -397,47 +384,44 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": [
-      "bar",
-      [
-       "abc",
-       "def"
-      ]
+   "ok": true,
+   "document": {
+    "foo": [
+     "bar",
+     [
+      "abc",
+      "def"
      ]
-    }
+    ]
    }
   },
   {
-   "comment": "tests: empty list, empty docs",
+   "note": "tests: empty list, empty docs",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {},
     "patch": []
    },
-   "result": {
-    "ok": true,
-    "document": {}
-   }
+   "ok": true,
+   "document": {}
   },
   {
-   "comment": "tests: empty patch list",
+   "note": "tests: empty patch list",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
     },
     "patch": []
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1
-    }
+   "ok": true,
+   "document": {
+    "foo": 1
    }
   },
   {
-   "comment": "tests: rearrangements OK?",
+   "note": "tests: rearrangements OK?",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1,
@@ -445,16 +429,15 @@
     },
     "patch": []
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "bar": 2,
-     "foo": 1
-    }
+   "ok": true,
+   "document": {
+    "bar": 2,
+    "foo": 1
    }
   },
   {
-   "comment": "tests: rearrangements OK?  How about one level down ... array",
+   "note": "tests: rearrangements OK?  How about one level down ... array",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      {
@@ -464,18 +447,17 @@
     ],
     "patch": []
    },
-   "result": {
-    "ok": true,
-    "document": [
-     {
-      "bar": 2,
-      "foo": 1
-     }
-    ]
-   }
+   "ok": true,
+   "document": [
+    {
+     "bar": 2,
+     "foo": 1
+    }
+   ]
   },
   {
-   "comment": "tests: rearrangements OK?  How about one level down...",
+   "note": "tests: rearrangements OK?  How about one level down...",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": {
@@ -485,18 +467,17 @@
     },
     "patch": []
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": {
-      "bar": 2,
-      "foo": 1
-     }
+   "ok": true,
+   "document": {
+    "foo": {
+     "bar": 2,
+     "foo": 1
     }
    }
   },
   {
-   "comment": "tests: add replaces any existing field",
+   "note": "tests: add replaces any existing field",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": null
@@ -509,15 +490,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1
-    }
+   "ok": true,
+   "document": {
+    "foo": 1
    }
   },
   {
-   "comment": "tests: toplevel array",
+   "note": "tests: toplevel array",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [],
     "patch": [
@@ -528,30 +508,28 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     "foo"
-    ]
-   }
+   "ok": true,
+   "document": [
+    "foo"
+   ]
   },
   {
-   "comment": "tests: toplevel array, no change",
+   "note": "tests: toplevel array, no change",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo"
     ],
     "patch": []
    },
-   "result": {
-    "ok": true,
-    "document": [
-     "foo"
-    ]
-   }
+   "ok": true,
+   "document": [
+    "foo"
+   ]
   },
   {
-   "comment": "tests: toplevel object, numeric string",
+   "note": "tests: toplevel object, numeric string",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {},
     "patch": [
@@ -562,15 +540,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": "1"
-    }
+   "ok": true,
+   "document": {
+    "foo": "1"
    }
   },
   {
-   "comment": "tests: toplevel object, integer",
+   "note": "tests: toplevel object, integer",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {},
     "patch": [
@@ -581,15 +558,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1
-    }
+   "ok": true,
+   "document": {
+    "foo": 1
    }
   },
   {
-   "comment": "tests: Toplevel scalar values OK?",
+   "note": "tests: Toplevel scalar values OK?",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": "foo",
     "patch": [
@@ -600,13 +576,12 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": "bar"
-   }
+   "ok": true,
+   "document": "bar"
   },
   {
-   "comment": "tests: replace object document with array document?",
+   "note": "tests: replace object document with array document?",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {},
     "patch": [
@@ -617,13 +592,12 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": []
-   }
+   "ok": true,
+   "document": []
   },
   {
-   "comment": "tests: replace array document with object document?",
+   "note": "tests: replace array document with object document?",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [],
     "patch": [
@@ -634,13 +608,12 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {}
-   }
+   "ok": true,
+   "document": {}
   },
   {
-   "comment": "tests: append to root array document?",
+   "note": "tests: append to root array document?",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [],
     "patch": [
@@ -651,15 +624,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     "hi"
-    ]
-   }
+   "ok": true,
+   "document": [
+    "hi"
+   ]
   },
   {
-   "comment": "tests: Add, / target",
+   "note": "tests: Add, / target",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {},
     "patch": [
@@ -670,15 +642,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "": 1
-    }
+   "ok": true,
+   "document": {
+    "": 1
    }
   },
   {
-   "comment": "tests: Add, /foo/ deep target (trailing slash)",
+   "note": "tests: Add, /foo/ deep target (trailing slash)",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": {}
@@ -691,17 +662,16 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": {
-      "": 1
-     }
+   "ok": true,
+   "document": {
+    "foo": {
+     "": 1
     }
    }
   },
   {
-   "comment": "tests: Add composite value at top level",
+   "note": "tests: Add composite value at top level",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
@@ -717,19 +687,18 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1,
-     "bar": [
-      1,
-      2
-     ]
-    }
+   "ok": true,
+   "document": {
+    "foo": 1,
+    "bar": [
+     1,
+     2
+    ]
    }
   },
   {
-   "comment": "tests: Add into composite value",
+   "note": "tests: Add into composite value",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1,
@@ -747,21 +716,20 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1,
-     "baz": [
-      {
-       "qux": "hello",
-       "foo": "world"
-      }
-     ]
-    }
+   "ok": true,
+   "document": {
+    "foo": 1,
+    "baz": [
+     {
+      "qux": "hello",
+      "foo": "world"
+     }
+    ]
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "bar": [
@@ -777,14 +745,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "index_out_of_range"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "index_out_of_range"
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "bar": [
@@ -800,14 +767,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_pointer"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_pointer"
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
@@ -820,16 +786,15 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1,
-     "bar": true
-    }
+   "ok": true,
+   "document": {
+    "foo": 1,
+    "bar": true
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
@@ -842,16 +807,15 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1,
-     "bar": false
-    }
+   "ok": true,
+   "document": {
+    "foo": 1,
+    "bar": false
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
@@ -864,16 +828,15 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1,
-     "bar": null
-    }
+   "ok": true,
+   "document": {
+    "foo": 1,
+    "bar": null
    }
   },
   {
-   "comment": "tests: 0 can be an array index or object element name",
+   "note": "tests: 0 can be an array index or object element name",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
@@ -886,16 +849,15 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1,
-     "0": "bar"
-    }
+   "ok": true,
+   "document": {
+    "foo": 1,
+    "0": "bar"
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo"
@@ -908,16 +870,15 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     "foo",
-     "bar"
-    ]
-   }
+   "ok": true,
+   "document": [
+    "foo",
+    "bar"
+   ]
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo",
@@ -931,17 +892,16 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     "foo",
-     "bar",
-     "sil"
-    ]
-   }
+   "ok": true,
+   "document": [
+    "foo",
+    "bar",
+    "sil"
+   ]
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo",
@@ -955,17 +915,16 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     "bar",
-     "foo",
-     "sil"
-    ]
-   }
+   "ok": true,
+   "document": [
+    "bar",
+    "foo",
+    "sil"
+   ]
   },
   {
-   "comment": "tests: push item to array via last index + 1",
+   "note": "tests: push item to array via last index + 1",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo",
@@ -979,17 +938,16 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     "foo",
-     "sil",
-     "bar"
-    ]
-   }
+   "ok": true,
+   "document": [
+    "foo",
+    "sil",
+    "bar"
+   ]
   },
   {
-   "comment": "tests: add item to array at index > length should fail",
+   "note": "tests: add item to array at index > length should fail",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo",
@@ -1003,14 +961,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "index_out_of_range"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "index_out_of_range"
   },
   {
-   "comment": "tests: test against implementation-specific numeric parsing",
+   "note": "tests: test against implementation-specific numeric parsing",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "1e0": "foo"
@@ -1023,15 +980,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "1e0": "foo"
-    }
+   "ok": true,
+   "document": {
+    "1e0": "foo"
    }
   },
   {
-   "comment": "tests: test with bad number should fail",
+   "note": "tests: test with bad number should fail",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo",
@@ -1045,14 +1001,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_pointer"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_pointer"
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo",
@@ -1066,14 +1021,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_pointer"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_pointer"
   },
   {
-   "comment": "tests: value in array add not flattened",
+   "note": "tests: value in array add not flattened",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo",
@@ -1090,20 +1044,19 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     "foo",
-     [
-      "bar",
-      "baz"
-     ],
-     "sil"
-    ]
-   }
+   "ok": true,
+   "document": [
+    "foo",
+    [
+     "bar",
+     "baz"
+    ],
+    "sil"
+   ]
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1,
@@ -1121,15 +1074,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1
-    }
+   "ok": true,
+   "document": {
+    "foo": 1
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1,
@@ -1146,18 +1098,17 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1,
-     "baz": [
-      {}
-     ]
-    }
+   "ok": true,
+   "document": {
+    "foo": 1,
+    "baz": [
+     {}
+    ]
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1,
@@ -1180,25 +1131,24 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": [
-      1,
-      2,
-      3,
-      4
-     ],
-     "baz": [
-      {
-       "qux": "hello"
-      }
-     ]
-    }
+   "ok": true,
+   "document": {
+    "foo": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "baz": [
+     {
+      "qux": "hello"
+     }
+    ]
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": [
@@ -1221,25 +1171,24 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": [
-      1,
-      2,
-      3,
-      4
-     ],
-     "baz": [
-      {
-       "qux": "world"
-      }
-     ]
-    }
+   "ok": true,
+   "document": {
+    "foo": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "baz": [
+     {
+      "qux": "world"
+     }
+    ]
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo"
@@ -1252,15 +1201,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     "bar"
-    ]
-   }
+   "ok": true,
+   "document": [
+    "bar"
+   ]
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      ""
@@ -1273,15 +1221,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     0
-    ]
-   }
+   "ok": true,
+   "document": [
+    0
+   ]
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      ""
@@ -1294,15 +1241,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     true
-    ]
-   }
+   "ok": true,
+   "document": [
+    true
+   ]
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      ""
@@ -1315,15 +1261,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     false
-    ]
-   }
+   "ok": true,
+   "document": [
+    false
+   ]
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      ""
@@ -1336,15 +1281,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     null
-    ]
-   }
+   "ok": true,
+   "document": [
+    null
+   ]
   },
   {
-   "comment": "tests: value in array replace not flattened",
+   "note": "tests: value in array replace not flattened",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo",
@@ -1361,19 +1305,18 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     "foo",
-     [
-      "bar",
-      "baz"
-     ]
+   "ok": true,
+   "document": [
+    "foo",
+    [
+     "bar",
+     "baz"
     ]
-   }
+   ]
   },
   {
-   "comment": "tests: replace whole document",
+   "note": "tests: replace whole document",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": "bar"
@@ -1388,15 +1331,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "baz": "qux"
-    }
+   "ok": true,
+   "document": {
+    "baz": "qux"
    }
   },
   {
-   "comment": "tests: test replace with missing parent key should fail",
+   "note": "tests: test replace with missing parent key should fail",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "bar": "baz"
@@ -1409,14 +1351,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "path_missing"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "path_missing"
   },
   {
-   "comment": "tests: spurious patch properties",
+   "note": "tests: spurious patch properties",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
@@ -1430,15 +1371,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1
-    }
+   "ok": true,
+   "document": {
+    "foo": 1
    }
   },
   {
-   "comment": "tests: null value should be valid obj property",
+   "note": "tests: null value should be valid obj property",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": null
@@ -1451,15 +1391,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": null
-    }
+   "ok": true,
+   "document": {
+    "foo": null
    }
   },
   {
-   "comment": "tests: null value should be valid obj property to be replaced with something truthy",
+   "note": "tests: null value should be valid obj property to be replaced with something truthy",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": null
@@ -1472,15 +1411,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": "truthy"
-    }
+   "ok": true,
+   "document": {
+    "foo": "truthy"
    }
   },
   {
-   "comment": "tests: null value should be valid obj property to be moved",
+   "note": "tests: null value should be valid obj property to be moved",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": null
@@ -1493,15 +1431,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "bar": null
-    }
+   "ok": true,
+   "document": {
+    "bar": null
    }
   },
   {
-   "comment": "tests: null value should be valid obj property to be copied",
+   "note": "tests: null value should be valid obj property to be copied",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": null
@@ -1514,16 +1451,15 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": null,
-     "bar": null
-    }
+   "ok": true,
+   "document": {
+    "foo": null,
+    "bar": null
    }
   },
   {
-   "comment": "tests: null value should be valid obj property to be removed",
+   "note": "tests: null value should be valid obj property to be removed",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": null
@@ -1535,13 +1471,12 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {}
-   }
+   "ok": true,
+   "document": {}
   },
   {
-   "comment": "tests: null value should still be valid obj property replace other value",
+   "note": "tests: null value should still be valid obj property replace other value",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": "bar"
@@ -1554,15 +1489,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": null
-    }
+   "ok": true,
+   "document": {
+    "foo": null
    }
   },
   {
-   "comment": "tests: test should pass despite rearrangement",
+   "note": "tests: test should pass despite rearrangement",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": {
@@ -1581,18 +1515,17 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": {
-      "foo": 1,
-      "bar": 2
-     }
+   "ok": true,
+   "document": {
+    "foo": {
+     "foo": 1,
+     "bar": 2
     }
    }
   },
   {
-   "comment": "tests: test should pass despite (nested) rearrangement",
+   "note": "tests: test should pass despite (nested) rearrangement",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": [
@@ -1615,20 +1548,19 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": [
-      {
-       "foo": 1,
-       "bar": 2
-      }
-     ]
-    }
+   "ok": true,
+   "document": {
+    "foo": [
+     {
+      "foo": 1,
+      "bar": 2
+     }
+    ]
    }
   },
   {
-   "comment": "tests: test should pass - no error",
+   "note": "tests: test should pass - no error",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": {
@@ -1655,22 +1587,21 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": {
-      "bar": [
-       1,
-       2,
-       5,
-       4
-      ]
-     }
+   "ok": true,
+   "document": {
+    "foo": {
+     "bar": [
+      1,
+      2,
+      5,
+      4
+     ]
     }
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": {
@@ -1693,14 +1624,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "test_failed"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "test_failed"
   },
   {
-   "comment": "tests: Whole document",
+   "note": "tests: Whole document",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
@@ -1715,15 +1645,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1
-    }
+   "ok": true,
+   "document": {
+    "foo": 1
    }
   },
   {
-   "comment": "tests: Empty-string element",
+   "note": "tests: Empty-string element",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "": 1
@@ -1736,15 +1665,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "": 1
-    }
+   "ok": true,
+   "document": {
+    "": 1
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": [
@@ -1822,27 +1750,26 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "": 0,
-     " ": 7,
-     "a/b": 1,
-     "c%d": 2,
-     "e^f": 3,
-     "foo": [
-      "bar",
-      "baz"
-     ],
-     "g|h": 4,
-     "i\\j": 5,
-     "k\"l": 6,
-     "m~n": 8
-    }
+   "ok": true,
+   "document": {
+    "": 0,
+    " ": 7,
+    "a/b": 1,
+    "c%d": 2,
+    "e^f": 3,
+    "foo": [
+     "bar",
+     "baz"
+    ],
+    "g|h": 4,
+    "i\\j": 5,
+    "k\"l": 6,
+    "m~n": 8
    }
   },
   {
-   "comment": "tests: Move to same location has no effect",
+   "note": "tests: Move to same location has no effect",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
@@ -1855,15 +1782,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": 1
-    }
+   "ok": true,
+   "document": {
+    "foo": 1
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1,
@@ -1881,20 +1807,19 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "baz": [
-      {
-       "qux": "hello"
-      }
-     ],
-     "bar": 1
-    }
+   "ok": true,
+   "document": {
+    "baz": [
+     {
+      "qux": "hello"
+     }
+    ],
+    "bar": 1
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "baz": [
@@ -1912,19 +1837,18 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "baz": [
-      {},
-      "hello"
-     ],
-     "bar": 1
-    }
+   "ok": true,
+   "document": {
+    "baz": [
+     {},
+     "hello"
+    ],
+    "bar": 1
    }
   },
   {
-   "comment": "tests",
+   "note": "tests",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "baz": [
@@ -1942,23 +1866,22 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "baz": [
-      {
-       "qux": "hello"
-      }
-     ],
-     "bar": 1,
-     "boo": {
+   "ok": true,
+   "document": {
+    "baz": [
+     {
       "qux": "hello"
      }
+    ],
+    "bar": 1,
+    "boo": {
+     "qux": "hello"
     }
    }
   },
   {
-   "comment": "tests: replacing the root of the document is possible with add",
+   "note": "tests: replacing the root of the document is possible with add",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": "bar"
@@ -1973,15 +1896,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "baz": "qux"
-    }
+   "ok": true,
+   "document": {
+    "baz": "qux"
    }
   },
   {
-   "comment": "tests: Adding to \"/-\" adds to the end of the array",
+   "note": "tests: Adding to \"/-\" adds to the end of the array",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      1,
@@ -2000,22 +1922,21 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     1,
-     2,
-     {
-      "foo": [
-       "bar",
-       "baz"
-      ]
-     }
-    ]
-   }
+   "ok": true,
+   "document": [
+    1,
+    2,
+    {
+     "foo": [
+      "bar",
+      "baz"
+     ]
+    }
+   ]
   },
   {
-   "comment": "tests: Adding to \"/-\" adds to the end of the array, even n levels down",
+   "note": "tests: Adding to \"/-\" adds to the end of the array, even n levels down",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      1,
@@ -2041,29 +1962,28 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     1,
-     2,
+   "ok": true,
+   "document": [
+    1,
+    2,
+    [
+     3,
      [
-      3,
-      [
-       4,
-       5,
-       {
-        "foo": [
-         "bar",
-         "baz"
-        ]
-       }
-      ]
+      4,
+      5,
+      {
+       "foo": [
+        "bar",
+        "baz"
+       ]
+      }
      ]
     ]
-   }
+   ]
   },
   {
-   "comment": "tests: test remove with bad number should fail",
+   "note": "tests: test remove with bad number should fail",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1,
@@ -2080,14 +2000,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_pointer"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_pointer"
   },
   {
-   "comment": "tests: test remove on array",
+   "note": "tests: test remove on array",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      1,
@@ -2102,17 +2021,16 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     2,
-     3,
-     4
-    ]
-   }
+   "ok": true,
+   "document": [
+    2,
+    3,
+    4
+   ]
   },
   {
-   "comment": "tests: test repeated removes",
+   "note": "tests: test repeated removes",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      1,
@@ -2131,16 +2049,15 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": [
-     1,
-     3
-    ]
-   }
+   "ok": true,
+   "document": [
+    1,
+    3
+   ]
   },
   {
-   "comment": "tests: test remove with bad index should fail",
+   "note": "tests: test remove with bad index should fail",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      1,
@@ -2155,14 +2072,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_pointer"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_pointer"
   },
   {
-   "comment": "tests: test replace with bad number should fail",
+   "note": "tests: test replace with bad number should fail",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      ""
@@ -2175,14 +2091,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_pointer"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_pointer"
   },
   {
-   "comment": "tests: test copy with bad number should fail",
+   "note": "tests: test copy with bad number should fail",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "baz": [
@@ -2200,14 +2115,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_pointer"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_pointer"
   },
   {
-   "comment": "tests: test move with bad number should fail",
+   "note": "tests: test move with bad number should fail",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1,
@@ -2226,14 +2140,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_pointer"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_pointer"
   },
   {
-   "comment": "tests: test add with bad number should fail",
+   "note": "tests: test add with bad number should fail",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo",
@@ -2247,14 +2160,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_pointer"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_pointer"
   },
   {
-   "comment": "tests: missing 'path' parameter",
+   "note": "tests: missing 'path' parameter",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {},
     "patch": [
@@ -2264,14 +2176,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_operation"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_operation"
   },
   {
-   "comment": "tests: 'path' parameter with null value",
+   "note": "tests: 'path' parameter with null value",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {},
     "patch": [
@@ -2282,14 +2193,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_operation"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_operation"
   },
   {
-   "comment": "tests: invalid JSON Pointer token",
+   "note": "tests: invalid JSON Pointer token",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {},
     "patch": [
@@ -2300,14 +2210,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_pointer"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_pointer"
   },
   {
-   "comment": "tests: missing 'value' parameter to add",
+   "note": "tests: missing 'value' parameter to add",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      1
@@ -2319,14 +2228,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_operation"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_operation"
   },
   {
-   "comment": "tests: missing 'value' parameter to replace",
+   "note": "tests: missing 'value' parameter to replace",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      1
@@ -2338,14 +2246,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_operation"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_operation"
   },
   {
-   "comment": "tests: missing 'value' parameter to test",
+   "note": "tests: missing 'value' parameter to test",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      null
@@ -2357,14 +2264,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_operation"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_operation"
   },
   {
-   "comment": "tests: missing value parameter to test - where undef is falsy",
+   "note": "tests: missing value parameter to test - where undef is falsy",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      false
@@ -2376,14 +2282,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_operation"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_operation"
   },
   {
-   "comment": "tests: missing from parameter to copy",
+   "note": "tests: missing from parameter to copy",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      1
@@ -2395,14 +2300,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_operation"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_operation"
   },
   {
-   "comment": "tests: missing from location to copy",
+   "note": "tests: missing from location to copy",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
@@ -2415,14 +2319,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "path_missing"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "path_missing"
   },
   {
-   "comment": "tests: missing from parameter to move",
+   "note": "tests: missing from parameter to move",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
@@ -2434,14 +2337,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_operation"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_operation"
   },
   {
-   "comment": "tests: missing from location to move",
+   "note": "tests: missing from location to move",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
@@ -2454,14 +2356,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "path_missing"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "path_missing"
   },
   {
-   "comment": "tests: unrecognized op should fail",
+   "note": "tests: unrecognized op should fail",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": 1
@@ -2474,14 +2375,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_operation"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_operation"
   },
   {
-   "comment": "tests: test with bad array number that has leading zeros",
+   "note": "tests: test with bad array number that has leading zeros",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo",
@@ -2495,14 +2395,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_pointer"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_pointer"
   },
   {
-   "comment": "tests: test with bad array number that has leading zeros",
+   "note": "tests: test with bad array number that has leading zeros",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo",
@@ -2516,14 +2415,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "invalid_pointer"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "invalid_pointer"
   },
   {
-   "comment": "tests: Removing nonexistent field",
+   "note": "tests: Removing nonexistent field",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": "bar"
@@ -2535,14 +2433,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "path_missing"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "path_missing"
   },
   {
-   "comment": "tests: Removing deep nonexistent path",
+   "note": "tests: Removing deep nonexistent path",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": "bar"
@@ -2554,14 +2451,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "path_missing"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "path_missing"
   },
   {
-   "comment": "tests: Removing nonexistent index",
+   "note": "tests: Removing nonexistent index",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": [
      "foo",
@@ -2574,14 +2470,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "index_out_of_range"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "index_out_of_range"
   },
   {
-   "comment": "tests: Patch with different capitalisation than doc",
+   "note": "tests: Patch with different capitalisation than doc",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": "bar"
@@ -2594,16 +2489,15 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": "bar",
-     "FOO": "BAR"
-    }
+   "ok": true,
+   "document": {
+    "foo": "bar",
+    "FOO": "BAR"
    }
   },
   {
-   "comment": "tests: test copy object then change destination",
+   "note": "tests: test copy object then change destination",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": {
@@ -2629,32 +2523,31 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": {
-      "bar": {
-       "baz": [
-        {
-         "boo": "net"
-        }
-       ]
-      }
-     },
-     "bak": {
-      "bar": {
-       "baz": [
-        {
-         "boo": "qux"
-        }
-       ]
-      }
+   "ok": true,
+   "document": {
+    "foo": {
+     "bar": {
+      "baz": [
+       {
+        "boo": "net"
+       }
+      ]
+     }
+    },
+    "bak": {
+     "bar": {
+      "baz": [
+       {
+        "boo": "qux"
+       }
+      ]
      }
     }
    }
   },
   {
-   "comment": "tests: test copy object then change source",
+   "note": "tests: test copy object then change source",
+   "source": "https://github.com/json-patch/json-patch-tests/blob/2a928f9044aad35c74e2788d498bcf2c6b91adea/tests.json",
    "request": {
     "document": {
      "foo": {
@@ -2680,32 +2573,31 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "foo": {
-      "bar": {
-       "baz": [
-        {
-         "boo": "qux"
-        }
-       ]
-      }
-     },
-     "bak": {
-      "bar": {
-       "baz": [
-        {
-         "boo": "net"
-        }
-       ]
-      }
+   "ok": true,
+   "document": {
+    "foo": {
+     "bar": {
+      "baz": [
+       {
+        "boo": "qux"
+       }
+      ]
+     }
+    },
+    "bak": {
+     "bar": {
+      "baz": [
+       {
+        "boo": "net"
+       }
+      ]
      }
     }
    }
   },
   {
-   "comment": "RFC 6902 4.4: from must not be a proper prefix of path",
+   "note": "RFC 6902 4.4: from must not be a proper prefix of path",
+   "source": "https://www.rfc-editor.org/rfc/rfc6902#section-4.4",
    "request": {
     "document": {
      "a": {
@@ -2720,14 +2612,13 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 0,
-    "problem": "move_into_child"
-   }
+   "ok": false,
+   "index": 0,
+   "problem": "move_into_child"
   },
   {
-   "comment": "RFC 6902 4.6: numbers equal by value",
+   "note": "RFC 6902 4.6: numbers equal by value",
+   "source": "https://www.rfc-editor.org/rfc/rfc6902#section-4.6",
    "request": {
     "document": {
      "n": 1.0
@@ -2745,15 +2636,14 @@
      }
     ]
    },
-   "result": {
-    "ok": true,
-    "document": {
-     "n": 1.0
-    }
+   "ok": true,
+   "document": {
+    "n": 1.0
    }
   },
   {
-   "comment": "the second operation fails: the document is left as it was",
+   "note": "the second operation fails: the document is left as it was",
+   "source": "https://www.rfc-editor.org/rfc/rfc6902#section-5",
    "request": {
     "document": {
      "a": 1
@@ -2770,11 +2660,9 @@
      }
     ]
    },
-   "result": {
-    "ok": false,
-    "index": 1,
-    "problem": "path_missing"
-   }
+   "ok": false,
+   "index": 1,
+   "problem": "path_missing"
   }
  ]
 }

@@ -7,7 +7,7 @@ import (
 
 	"github.com/rivo/uniseg"
 
-	"github.com/ZhijieGears/diff/gen"
+	"github.com/ZhijieGears/diff/v2/gen"
 )
 
 type TextOptions struct {

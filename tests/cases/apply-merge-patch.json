@@ -1,8 +1,10 @@
 {
  "operation": "applyMergePatch",
- "note": "RFC 7396 (which obsoletes RFC 7386): the example of section 3 and the test cases of Appendix A (https://www.rfc-editor.org/rfc/rfc7396).",
+ "note": "RFC 7396 (which obsoletes RFC 7386): the example of section 3 and the test cases of Appendix A.",
+ "echo": [],
  "cases": [
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#section-3",
    "request": {
     "document": {
      "title": "Goodbye!",
@@ -27,21 +29,20 @@
      ]
     }
    },
-   "result": {
-    "document": {
-     "title": "Hello!",
-     "author": {
-      "givenName": "John"
-     },
-     "tags": [
-      "example"
-     ],
-     "content": "This will be unchanged",
-     "phoneNumber": "+01-123-456-7890"
-    }
+   "document": {
+    "title": "Hello!",
+    "author": {
+     "givenName": "John"
+    },
+    "tags": [
+     "example"
+    ],
+    "content": "This will be unchanged",
+    "phoneNumber": "+01-123-456-7890"
    }
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {
      "a": "b"
@@ -50,13 +51,12 @@
      "a": "c"
     }
    },
-   "result": {
-    "document": {
-     "a": "c"
-    }
+   "document": {
+    "a": "c"
    }
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {
      "a": "b"
@@ -65,14 +65,13 @@
      "b": "c"
     }
    },
-   "result": {
-    "document": {
-     "a": "b",
-     "b": "c"
-    }
+   "document": {
+    "a": "b",
+    "b": "c"
    }
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {
      "a": "b"
@@ -81,11 +80,10 @@
      "a": null
     }
    },
-   "result": {
-    "document": {}
-   }
+   "document": {}
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {
      "a": "b",
@@ -95,13 +93,12 @@
      "a": null
     }
    },
-   "result": {
-    "document": {
-     "b": "c"
-    }
+   "document": {
+    "b": "c"
    }
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {
      "a": [
@@ -112,13 +109,12 @@
      "a": "c"
     }
    },
-   "result": {
-    "document": {
-     "a": "c"
-    }
+   "document": {
+    "a": "c"
    }
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {
      "a": "c"
@@ -129,15 +125,14 @@
      ]
     }
    },
-   "result": {
-    "document": {
-     "a": [
-      "b"
-     ]
-    }
+   "document": {
+    "a": [
+     "b"
+    ]
    }
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {
      "a": {
@@ -151,15 +146,14 @@
      }
     }
    },
-   "result": {
-    "document": {
-     "a": {
-      "b": "d"
-     }
+   "document": {
+    "a": {
+     "b": "d"
     }
    }
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {
      "a": [
@@ -174,15 +168,14 @@
      ]
     }
    },
-   "result": {
-    "document": {
-     "a": [
-      1
-     ]
-    }
+   "document": {
+    "a": [
+     1
+    ]
    }
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": [
      "a",
@@ -193,14 +186,13 @@
      "d"
     ]
    },
-   "result": {
-    "document": [
-     "c",
-     "d"
-    ]
-   }
+   "document": [
+    "c",
+    "d"
+   ]
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {
      "a": "b"
@@ -209,35 +201,32 @@
      "c"
     ]
    },
-   "result": {
-    "document": [
-     "c"
-    ]
-   }
+   "document": [
+    "c"
+   ]
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {
      "a": "foo"
     },
     "patch": null
    },
-   "result": {
-    "document": null
-   }
+   "document": null
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {
      "a": "foo"
     },
     "patch": "bar"
    },
-   "result": {
-    "document": "bar"
-   }
+   "document": "bar"
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {
      "e": null
@@ -246,14 +235,13 @@
      "a": 1
     }
    },
-   "result": {
-    "document": {
-     "e": null,
-     "a": 1
-    }
+   "document": {
+    "e": null,
+    "a": 1
    }
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": [
      1,
@@ -264,13 +252,12 @@
      "c": null
     }
    },
-   "result": {
-    "document": {
-     "a": "b"
-    }
+   "document": {
+    "a": "b"
    }
   },
   {
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#appendix-A",
    "request": {
     "document": {},
     "patch": {
@@ -281,11 +268,9 @@
      }
     }
    },
-   "result": {
-    "document": {
-     "a": {
-      "bb": {}
-     }
+   "document": {
+    "a": {
+     "bb": {}
     }
    }
   }

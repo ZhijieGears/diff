@@ -1,9 +1,11 @@
 {
  "operation": "diffJson",
- "note": "The documents of RFC 6902 Appendix A and RFC 7396 section 3, and cases of the contract's rules.",
+ "note": "The documents of RFC 6902 Appendix A, whose patches are the expected ones, and of RFC 7396 section 3; the other cases are written by hand from the contract's rules.",
+ "echo": [],
  "cases": [
   {
-   "comment": "equal: members in another order, 1 and 1.0",
+   "note": "equal: members in another order, 1 and 1.0",
+   "source": "reference",
    "request": {
     "old": {
      "a": 1,
@@ -14,12 +16,11 @@
      "a": 1.0
     }
    },
-   "result": {
-    "patch": []
-   }
+   "patch": []
   },
   {
-   "comment": "RFC 6902 A.1",
+   "note": "RFC 6902 A.1",
+   "source": "https://www.rfc-editor.org/rfc/rfc6902#appendix-A.1",
    "request": {
     "old": {
      "foo": "bar"
@@ -29,18 +30,17 @@
      "foo": "bar"
     }
    },
-   "result": {
-    "patch": [
-     {
-      "op": "add",
-      "path": "/baz",
-      "value": "qux"
-     }
-    ]
-   }
+   "patch": [
+    {
+     "op": "add",
+     "path": "/baz",
+     "value": "qux"
+    }
+   ]
   },
   {
-   "comment": "RFC 6902 A.3",
+   "note": "RFC 6902 A.3",
+   "source": "https://www.rfc-editor.org/rfc/rfc6902#appendix-A.3",
    "request": {
     "old": {
      "baz": "qux",
@@ -50,17 +50,16 @@
      "foo": "bar"
     }
    },
-   "result": {
-    "patch": [
-     {
-      "op": "remove",
-      "path": "/baz"
-     }
-    ]
-   }
+   "patch": [
+    {
+     "op": "remove",
+     "path": "/baz"
+    }
+   ]
   },
   {
-   "comment": "RFC 6902 A.5",
+   "note": "RFC 6902 A.5",
+   "source": "https://www.rfc-editor.org/rfc/rfc6902#appendix-A.5",
    "request": {
     "old": {
      "baz": "qux",
@@ -71,18 +70,17 @@
      "foo": "bar"
     }
    },
-   "result": {
-    "patch": [
-     {
-      "op": "replace",
-      "path": "/baz",
-      "value": "boo"
-     }
-    ]
-   }
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/baz",
+     "value": "boo"
+    }
+   ]
   },
   {
-   "comment": "RFC 6902 A.2",
+   "note": "RFC 6902 A.2",
+   "source": "https://www.rfc-editor.org/rfc/rfc6902#appendix-A.2",
    "request": {
     "old": {
      "foo": [
@@ -98,18 +96,17 @@
      ]
     }
    },
-   "result": {
-    "patch": [
-     {
-      "op": "add",
-      "path": "/foo/1",
-      "value": "qux"
-     }
-    ]
-   }
+   "patch": [
+    {
+     "op": "add",
+     "path": "/foo/1",
+     "value": "qux"
+    }
+   ]
   },
   {
-   "comment": "RFC 6902 A.4",
+   "note": "RFC 6902 A.4",
+   "source": "https://www.rfc-editor.org/rfc/rfc6902#appendix-A.4",
    "request": {
     "old": {
      "foo": [
@@ -125,17 +122,16 @@
      ]
     }
    },
-   "result": {
-    "patch": [
-     {
-      "op": "remove",
-      "path": "/foo/1"
-     }
-    ]
-   }
+   "patch": [
+    {
+     "op": "remove",
+     "path": "/foo/1"
+    }
+   ]
   },
   {
-   "comment": "an element changed in place",
+   "note": "an element changed in place",
+   "source": "reference",
    "request": {
     "old": [
      {
@@ -158,18 +154,17 @@
      }
     ]
    },
-   "result": {
-    "patch": [
-     {
-      "op": "replace",
-      "path": "/1/v",
-      "value": "c"
-     }
-    ]
-   }
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/1/v",
+     "value": "c"
+    }
+   ]
   },
   {
-   "comment": "another type",
+   "note": "another type",
+   "source": "reference",
    "request": {
     "old": {
      "a": [
@@ -182,20 +177,19 @@
      }
     }
    },
-   "result": {
-    "patch": [
-     {
-      "op": "replace",
-      "path": "/a",
-      "value": {
-       "x": 1
-      }
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/a",
+     "value": {
+      "x": 1
      }
-    ]
-   }
+    }
+   ]
   },
   {
-   "comment": "RFC 6901 escaping",
+   "note": "RFC 6901 escaping",
+   "source": "reference",
    "request": {
     "old": {
      "a/b": 1,
@@ -205,38 +199,36 @@
      "a/b": 2
     }
    },
-   "result": {
-    "patch": [
-     {
-      "op": "replace",
-      "path": "/a~1b",
-      "value": 2
-     },
-     {
-      "op": "remove",
-      "path": "/m~0n"
-     }
-    ]
-   }
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/a~1b",
+     "value": 2
+    },
+    {
+     "op": "remove",
+     "path": "/m~0n"
+    }
+   ]
   },
   {
-   "comment": "the whole document",
+   "note": "the whole document",
+   "source": "reference",
    "request": {
     "old": "foo",
     "new": "bar"
    },
-   "result": {
-    "patch": [
-     {
-      "op": "replace",
-      "path": "",
-      "value": "bar"
-     }
-    ]
-   }
+   "patch": [
+    {
+     "op": "replace",
+     "path": "",
+     "value": "bar"
+    }
+   ]
   },
   {
-   "comment": "indexes count as the patch is applied",
+   "note": "indexes count as the patch is applied",
+   "source": "reference",
    "request": {
     "old": [
      1,
@@ -250,22 +242,21 @@
      5
     ]
    },
-   "result": {
-    "patch": [
-     {
-      "op": "remove",
-      "path": "/1"
-     },
-     {
-      "op": "replace",
-      "path": "/2",
-      "value": 5
-     }
-    ]
-   }
+   "patch": [
+    {
+     "op": "remove",
+     "path": "/1"
+    },
+    {
+     "op": "replace",
+     "path": "/2",
+     "value": 5
+    }
+   ]
   },
   {
-   "comment": "removes and changes in old's order, then adds in new's",
+   "note": "removes and changes in old's order, then adds in new's",
+   "source": "reference",
    "request": {
     "old": {
      "a": 1,
@@ -281,32 +272,31 @@
      "e": 4
     }
    },
-   "result": {
-    "patch": [
-     {
-      "op": "remove",
-      "path": "/a"
-     },
-     {
-      "op": "replace",
-      "path": "/b/c",
-      "value": 2
-     },
-     {
-      "op": "add",
-      "path": "/b/d",
-      "value": 3
-     },
-     {
-      "op": "add",
-      "path": "/e",
-      "value": 4
-     }
-    ]
-   }
+   "patch": [
+    {
+     "op": "remove",
+     "path": "/a"
+    },
+    {
+     "op": "replace",
+     "path": "/b/c",
+     "value": 2
+    },
+    {
+     "op": "add",
+     "path": "/b/d",
+     "value": 3
+    },
+    {
+     "op": "add",
+     "path": "/e",
+     "value": 4
+    }
+   ]
   },
   {
-   "comment": "RFC 7396 section 3",
+   "note": "RFC 7396 section 3",
+   "source": "https://www.rfc-editor.org/rfc/rfc7396#section-3",
    "request": {
     "old": {
      "title": "Goodbye!",
@@ -333,21 +323,20 @@
     },
     "format": "merge-patch"
    },
-   "result": {
-    "patch": {
-     "title": "Hello!",
-     "author": {
-      "familyName": null
-     },
-     "tags": [
-      "example"
-     ],
-     "phoneNumber": "+01-123-456-7890"
-    }
+   "patch": {
+    "title": "Hello!",
+    "author": {
+     "familyName": null
+    },
+    "tags": [
+     "example"
+    ],
+    "phoneNumber": "+01-123-456-7890"
    }
   },
   {
-   "comment": "a member that is gone is null",
+   "note": "a member that is gone is null",
+   "source": "reference",
    "request": {
     "old": {
      "a": 1,
@@ -358,14 +347,13 @@
     },
     "format": "merge-patch"
    },
-   "result": {
-    "patch": {
-     "b": null
-    }
+   "patch": {
+    "b": null
    }
   },
   {
-   "comment": "equal objects",
+   "note": "equal objects",
+   "source": "reference",
    "request": {
     "old": {
      "a": [
@@ -385,12 +373,11 @@
     },
     "format": "merge-patch"
    },
-   "result": {
-    "patch": {}
-   }
+   "patch": {}
   },
   {
-   "comment": "not an object: the new document",
+   "note": "not an object: the new document",
+   "source": "reference",
    "request": {
     "old": [
      1
@@ -400,14 +387,13 @@
     ],
     "format": "merge-patch"
    },
-   "result": {
-    "patch": [
-     2
-    ]
-   }
+   "patch": [
+    2
+   ]
   },
   {
-   "comment": "a null member cannot be set",
+   "note": "a null member cannot be set",
+   "source": "reference",
    "request": {
     "old": {
      "a": 1
@@ -417,12 +403,11 @@
     },
     "format": "merge-patch"
    },
-   "result": {
-    "problem": "null_value"
-   }
+   "problem": "null_value"
   },
   {
-   "comment": "a null member inside a new object",
+   "note": "a null member inside a new object",
+   "source": "reference",
    "request": {
     "old": {
      "a": 1
@@ -434,9 +419,7 @@
     },
     "format": "merge-patch"
    },
-   "result": {
-    "problem": "null_value"
-   }
+   "problem": "null_value"
   }
  ]
 }

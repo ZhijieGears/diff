@@ -7,7 +7,7 @@ import (
 	"github.com/wI2L/jsondiff"
 	gomodules "gomodules.xyz/jsonpatch/v2"
 
-	"github.com/ZhijieGears/diff/ops"
+	"github.com/ZhijieGears/diff/v2/ops"
 )
 
 func raw(v any) []byte {
