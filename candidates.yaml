@@ -51,10 +51,10 @@ functions:
       refs:
         - {title: Unicode CaseFolding.txt（简单折叠）, url: https://www.unicode.org/Public/UCD/latest/ucd/CaseFolding.txt}
         - {title: git diff --ignore-space-change 与 --ignore-all-space, url: https://git-scm.com/docs/git-diff}
-      strong: 用例全过（19/19），没有硬性缺陷；每次约 1.4 µs、分配 0.8 KB（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-fdb6a2f/），服务的需求是 launchpad 在同一进程里比较合同、制度这类文档的两版、结果给界面显示，对项目没有实际差别
+      strong: 用例全过（21/21），没有硬性缺陷；每次约 1.4 µs、分配 0.8 KB（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-fdb6a2f/），服务的需求是 launchpad 在同一进程里比较合同、制度这类文档的两版、结果给界面显示，对项目没有实际差别
       rewrite: {condition: flawed, why: 文本比较的库（diff-match-patch、sergi/go-diff、go-udiff、go-difflib、similar）都没有忽略空白、大小写与全半角的选项；自己的实现把空白、大小写与全半角折叠后用同一份比较，相同的片段同时给出两版原文，用例全过}
       candidates:
-        - {own: true, lang: go, cases: 19/19, chosen: true, note: 适配已定，不测（只有它）}
+        - {own: true, lang: go, cases: 21/21, chosen: true, note: 适配已定，不测（只有它）}
     - part: 长文档的段落级比对
       status: 已发布
       note: 段落级比对的全部用例，加一份 200 段、约 2 万字的中英文文本的两版

@@ -127,7 +127,7 @@ func (o TextOptions) key(tok string, last bool) string {
 			}
 			if n := o.spaceRun(tok[i:]); n > 0 {
 				end := i + n
-				trailing := end == len(tok) && last || end < len(tok) && breakLen(tok[end:]) > 0
+				trailing := end == len(tok) && last || breakLen(tok[end:]) > 0
 				if o.Whitespace == gen.TextDiffRequestWhitespaceCollapse && !trailing {
 					b.WriteByte(' ')
 				}

@@ -89,6 +89,8 @@ func ignoring() []textCase {
 		byHand("", request{Granularity: "word", Whitespace: "ignore", Old: "The  cat sat.", New: "The cat  sat"},
 			eq("The cat  sat", "The  cat sat"), del(".")),
 		byHand("", request{IgnoreWidth: true, Old: "！a～", New: "!a~"}, eq("!a~", "！a～")),
+		byHand("", ws("collapse", "a\r\nb", "a\nb"), eq("a\nb", "a\r\nb")),
+		byHand("", request{Granularity: "paragraph", Whitespace: "collapse", Old: "a b\n", New: "ab\n"}, del("a b\n"), ins("ab\n")),
 		byHand("", request{Granularity: "paragraph", Whitespace: "collapse", Old: "a  b \nc", New: "a b\nc "}, eq("a b\nc ", "a  b \nc")),
 		byHand("", request{Granularity: "word", Whitespace: "collapse", Old: "a  \nb", New: "a\nb"}, eq("a\nb", "a  \nb")),
 		byHand("", request{Granularity: "word", Whitespace: "collapse", Old: "甲 乙", New: "甲乙"}, eq("甲"), del(" "), eq("乙")),

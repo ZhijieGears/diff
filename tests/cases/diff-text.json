@@ -1441,6 +1441,40 @@
   {
    "source": "reference",
    "request": {
+    "whitespace": "collapse",
+    "old": "a\r\nb",
+    "new": "a\nb"
+   },
+   "segments": [
+    {
+     "op": "equal",
+     "text": "a\nb",
+     "old_text": "a\r\nb"
+    }
+   ]
+  },
+  {
+   "source": "reference",
+   "request": {
+    "granularity": "paragraph",
+    "whitespace": "collapse",
+    "old": "a b\n",
+    "new": "ab\n"
+   },
+   "segments": [
+    {
+     "op": "delete",
+     "text": "a b\n"
+    },
+    {
+     "op": "insert",
+     "text": "ab\n"
+    }
+   ]
+  },
+  {
+   "source": "reference",
+   "request": {
     "granularity": "paragraph",
     "whitespace": "collapse",
     "old": "a  b \nc",
