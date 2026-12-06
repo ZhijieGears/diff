@@ -3,8 +3,8 @@
 比较一段文本或一份结构化文档的两个版本。有差异是正常的结果，不是错误；错误只用于整个请求无法处理的情况。
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
-- 各语言的实现都要通过的用例：`tests/cases/`。
-- Go：`github.com/ZhijieGears/diff`；`diff.New()` 实现生成的 `gen.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
+- 各语言的实现都要通过的用例：`tests/cases/`；每个用例的 `source` 写明期望值的出处，`diff-text.json` 由 `tests/make` 从 `tests/sources/diff-match-patch/` 里参照实现的输出写出。
+- Go：`github.com/ZhijieGears/diff/v2`；`diff.New(dataDir, cfg)` 实现生成的 `gen.Handler`，`diff.Open` 给出 HTTP 处理器，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。没有数据，`dataDir` 不用。
 - 单独运行：`gear-diff serve --socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
 功能目录分给这个 Gear 的功能：
@@ -44,27 +44,36 @@
 
 服务的需求：launchpad 在同一进程里调，比较合同、制度这类文档的两版，结果给界面显示。长文档（约 2 万字、200 段）词级量到约 5.4 ms、字级约 1.2 ms。
 
-没有加载单位：没有数据与模型，包初始化时也不建表、正则或 map（`GODEBUG=inittrace=1` 量到 `ops` 与根包初始化时不分配，ogen 生成的 `gen/` 为 6 个操作分配 2048 B，在 gearcheck 的额度内），每次调用现算，所以不读配置，`gearkit.Gear` 只给 `Handler`。
+没有加载单位：没有数据与模型，包初始化时也不建表、正则或 map（`GODEBUG=inittrace=1` 量到 `ops` 与根包初始化时不分配，ogen 生成的 `gen/` 为 6 个操作分配 2048 B，在 gearcheck 的额度内），每次调用现算；配置只有共用的 `lazy`，没有单位可懒加载。加载的读数（整个 Gear 启动）在 `candidates.yaml` 的 `load`。
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。
 
-每个候选先跑共用的用例：字级与“忽略”的部分要求与用例逐段相同；段落级与词级只要求拼回两版原文、每段是完整的单位、改动的单位数与参照一样少（最少的改法不止一种时，放在哪里不算对错）。长文档的部分用一份生成的 200 段中英文文本的两版（`tests/cases/diff-text-long.json`）。
+每个候选先跑共用的用例：字级与“忽略”的部分要求与用例逐段相同；段落级与词级只要求拼回两版原文、每段是完整的单位、改动的单位数与用例一样（最少的改法不止一种时，放在哪里不算对错；超过查找上限时整段删去与插入）。长文档的部分用同一粒度的全部用例，加一份生成的 200 段中英文文本的两版（`diff-text.json` 里 note 为 long document 的用例）。
 
 全部部分用自己的代码。各项读数在 [`candidates.yaml`](candidates.yaml)；原始输出：文本在 `bench/results/2026-12-05-fdb6a2f/`，JSON 在 `bench/results/2026-12-05-b71fdce/`（改快以后的；改之前长 JSON 的一次在 `2026-12-05-ad189dc/`），XML 在 `bench/results/2026-12-05-972b2bd/`。
 
-- 文本的三种比法用同一份移植的 diff-match-patch。现成的库里，`sergi/go-diff` 是同一算法的 Go 移植，段落级、词级与它在波动之内，字级它慢约 18%，长文档的字级与参照不同、还给出空片段；`aymanbagabas/go-udiff`（gopls 的 diff）字级快约 1.8 倍、长文档快约 3 倍，但不做语义整理，字级用例只对 20/35，不能用；段落级它在波动之内。`pmezard/go-difflib` 不保证改动最少，长文档的词级慢约 13 倍。
+- 文本的六个部分现成的候选都有用例不过，通过适配的只有自己写的，不再计时（适配已定，不测）：`sergi/go-diff` 是同一算法的 Go 移植，但没有查找的上限（不设时间上限时照算最少的改法，设了时结果随机器忙闲而变），超过 4096 步的用例错，字级的长文档也与参照不同；`aymanbagabas/go-udiff` 只认 `\n` 为换行、字级不做语义整理；`pmezard/go-difflib` 不保证改动最少。表里的耗时是 v1.2.2 时量的。
 - 一次比较的耗时：短用例段落级约 2 µs、词级约 6.5 µs、字级约 17.5 µs，“忽略”的选项约 1.4 µs；约 2 万字的长文档段落级约 0.17 ms、词级约 5.4 ms、字级约 1.2 ms。词级的大头是 UAX #29 的切词。
 - JSON 的四种操作，自己的代码在短用例与长文档上都最快。JSON 的解析用 Go 1.27 的 `encoding/json/jsontext`（与 `json.Decoder` 相同的选项），不需转义的字符串直接写出：改之前（`2026-12-05-ad189dc/`）长文档的 Patch 应用要 2.46 ms、比 `evanphx/json-patch` 慢 1.7 倍，Merge Patch 生成 2.73 ms、慢 1.4 倍；剖析看到时间花在逐个字符串调 `json.Marshal`（35%）、`Decoder.Token`（25%）与多余的整份复制（10%）。改后输出逐字节不变。
 - JSON Patch 的生成：四个候选都能得出正确的补丁；自己的约 2.6 µs，现成的约 4.1–4.6 µs；长文档 2.6 ms，现成的 5.1–6.3 ms。契约定了补丁的写法（操作的次序、数组按序列比、数按值比），现成的库写法各不相同。
-- JSON Patch 的应用：`evanphx/json-patch` 错 7 个（替换整个文档、`/-1` 这类下标、空名字的成员、缺 value 的 test、前导零的下标），短用例慢约 75%，长文档慢约 40%（分配少约一半）。
+- JSON Patch 的应用：`evanphx/json-patch` 错 8 个（替换整个文档、`/-1` 这类下标、空名字的成员、缺 value 的 test、前导零的下标、1.0 与 1 的 test），短用例慢约 75%，长文档慢约 40%（分配少约一半）。
 - Merge Patch：生成时 `evanphx/json-patch` 不认非对象的文档、对写不出的 null 不报，错 3 个，短用例慢约 40%，长文档慢约 14%（在波动之内）；应用时两者都对，它短用例慢约 1.9 倍、长文档慢约 3.2 倍。
-- 长 JSON 文档（`bench/inputs/json-long.json`，200 条订单记录、约 80 KB 的两版，由 `bench/results/2026-12-05-cases/json_long.py` 生成，补丁也由它写出）只用来比性能，正确与否看“改出来是不是新版”。`wI2L/jsondiff` 默认与 `gomodules.xyz/jsonpatch` 的数组按下标比，补丁有 2746 条操作、约 180 KB，自己的与 jsondiff 的 LCS 选项是 40 条、约 4 KB。
+- 长 JSON 文档（200 条订单记录、约 50 KB 的两版，由 `bench/cases/longjson.go` 生成，补丁也由它照改法写出；v1.2.2 时用的是 Python 生成的约 80 KB 的一份）只用来比性能，正确与否看“改出来是不是新版”。`wI2L/jsondiff` 默认与 `gomodules.xyz/jsonpatch` 的数组按下标比，补丁有 2746 条操作、约 180 KB，自己的与 jsondiff 的 LCS 选项是 40 条、约 4 KB。
 - 常驻内存：每个候选的程序都比基线多约 100 KiB 的用例数据（基线不读用例）；自己的代码另有约 230 KiB 来自包里的文本比较（uniseg 的表），JSON 的候选 `evanphx/json-patch` 只多约 10 KiB。XML 的代码（encoding/xml）又多约 80 KiB，包的常驻内存约 433 KiB。这是整个包的，不随调用增长。
 - 复查（devkit v0.10.2 的规则）：十七个部分都已足够强——用例全过、没有硬性缺陷，每次比较从约 1 µs 到 5.4 ms（长文档的词级），换实现对界面没有实际差别——所以不再找新的候选、不另测；判断与数字在各部分的 `strong`。没有测而列着的：`hexops/gotextdiff`（gopls 的 diff 在 2020 年的副本，同源的 go-udiff 已经测过）；Rust 的 `similar`（identifier 量过同一算法 Go 与 Rust 在波动之内，跨 WASM 或 cgo 的边界还要多花）；Python 的 `xmldiff` 与 Java 的 `dnault/xml-patch` 只当参照。
 
-测量：Go 1.27.4，性能电源模式，gearbench v0.7.0 两轮，每轮每个候选 5 次取中位数；`2026-12-05-fdb6a2f` 那次两轮之间各候选相差最多约 12%（gomodules.xyz/jsonpatch），其余不到 7%，量时机器上别的程序占着约 1.4 核；`2026-12-05-b71fdce` 那次两轮之间相差不到 4%，别的程序占着约 1.2 核。相差不到约四分之一的不算证据。候选库出了新版本、或者要比新的库时复测。
+测量：Go 1.27.4，性能电源模式，gearbench v0.7.0 两轮，每轮每个候选 5 次取中位数；`2026-12-05-fdb6a2f` 那次两轮之间各候选相差最多约 12%（gomodules.xyz/jsonpatch），其余不到 7%，量时机器上别的程序占着约 1.4 核；`2026-12-05-b71fdce` 那次两轮之间相差不到 4%，别的程序占着约 1.2 核。差别在两轮的波动之内的不算证据。候选库出了新版本、或者要比新的库时复测。
 
-用例的参照输出由 `bench/results/2026-12-05-cases/` 里的脚本生成：文本用 diff-match-patch 20241021 的 Python 版（`text_inputs.py`、`text_cases.py`、`assemble_text.py`，长文档 `long_inputs.py`、`assemble_long.py`）；JSON Patch 的应用取 json-patch-tests（`jpt_cases.py`），出错用例的 index 与 problem 取自 Gear 的结果、逐条对照上游的出错说明核对过（`fill_jpt.py`、`verify-errors.txt`）；`json_cases.py` 写 RFC 的例子与契约的规则；XML 的用例由 `xml_cases.py` 写，要在装了 lxml 的 Python 里用 `-I` 跑（`pip install xmldiff` 会带上 lxml）。
+用例的出处：文本用 diff-match-patch 20241021 的 Python 版（Diff_Timeout 0）的输出，存在 `tests/sources/diff-match-patch/`，连同生成它们的脚本（`text_inputs.py`、`text_cases.py`、`long_inputs.py`）；“忽略”的选项、`\r` 分段、超过查找上限与一字一词的用例由 `tests/make` 照契约写。JSON Patch 的应用取 json-patch-tests，出错用例的 index 与 problem 照契约写、逐条对照上游的出错说明核对过（`bench/results/2026-12-05-cases/verify-errors.txt`）；RFC 6902、7396、5261 的例子与 dnault/xml-patch 的回归用例写明网址；契约规则的用例照契约手写（`source: reference`）。XML 结果写法与来源不同的，写用例时用 lxml 按带注释的 Canonical XML 核对过相同。
+
+## 跟随的上游
+
+全部是自己的实现，各自跟随的上游与对照：
+
+- 文本：diff-match-patch（https://github.com/diff-match-patch-python/diff-match-patch）的 Python 版与它的测试；出新版本时重跑 `tests/sources/diff-match-patch/` 的脚本，与存的输出对照。没有发布时每年查一次。
+- JSON：RFC 6902、6901、7396 与 json-patch-tests（https://github.com/json-patch/json-patch-tests）；它有新提交时把新用例补进 `apply-json-patch.json`，每年查一次。
+- XML：RFC 5261 与 dnault/xml-patch 的回归用例；后者 2018 年以后没有发布，每年查一次有没有新提交。
+- 候选库（`sergi/go-diff`、`go-udiff`、`wI2L/jsondiff`、`evanphx/json-patch` 等）出了新版本、或者要比新的库时，重跑 `bench/` 的用例与测量。
 
 ## 版本
 
