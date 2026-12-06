@@ -47,7 +47,6 @@ type vector struct {
 	Segments []segment                    `json:"segments"`
 }
 
-// Notes the bench selects cases by (bench/cases).
 const (
 	Long      = "long document"
 	StepLimit = "past the 4096-step limit"
@@ -94,10 +93,10 @@ func ignoring() []textCase {
 
 // stepLimit gives, for each granularity, two texts whose fewest edits (100 a replaced by 100 b, 200 m kept, 100 c
 // replaced by 9000 d) take a search of more than 4096 edit steps; the contract then reports the replaced stretch
-// deleted and inserted whole, as diff-match-patch 20241021 does when its time limit runs out (diff_bisect, "Diff
-// took too long"). The 200 m are more than the 100 edits before them, so its semantic cleanup keeps them in the
-// fewest edits, and they are neither the end of the deletion nor the start of the insertion, so the cleanup's
-// overlap step cannot find them again in the whole replacement.
+// deleted and inserted whole, as diff-match-patch does when its time limit runs out (diff_bisect, "Diff took too
+// long", https://github.com/google/diff-match-patch). The 200 m are more than the 100 edits before them, so its
+// semantic cleanup keeps them in the fewest edits, and they are neither the end of the deletion nor the start of
+// the insertion, so the cleanup's overlap step cannot find them again in the whole replacement.
 func stepLimit() []textCase {
 	var out []textCase
 	for _, g := range []struct{ granularity, a, b, m, c, d string }{
