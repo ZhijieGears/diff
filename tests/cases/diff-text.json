@@ -1424,6 +1424,99 @@
    ]
   },
   {
+   "source": "reference",
+   "request": {
+    "ignore_width": true,
+    "old": "！a～",
+    "new": "!a~"
+   },
+   "segments": [
+    {
+     "op": "equal",
+     "text": "!a~",
+     "old_text": "！a～"
+    }
+   ]
+  },
+  {
+   "source": "reference",
+   "request": {
+    "granularity": "paragraph",
+    "whitespace": "collapse",
+    "old": "a  b \nc",
+    "new": "a b\nc "
+   },
+   "segments": [
+    {
+     "op": "equal",
+     "text": "a b\nc ",
+     "old_text": "a  b \nc"
+    }
+   ]
+  },
+  {
+   "source": "reference",
+   "request": {
+    "granularity": "word",
+    "whitespace": "collapse",
+    "old": "a  \nb",
+    "new": "a\nb"
+   },
+   "segments": [
+    {
+     "op": "equal",
+     "text": "a\nb",
+     "old_text": "a  \nb"
+    }
+   ]
+  },
+  {
+   "source": "reference",
+   "request": {
+    "granularity": "word",
+    "whitespace": "collapse",
+    "old": "甲 乙",
+    "new": "甲乙"
+   },
+   "segments": [
+    {
+     "op": "equal",
+     "text": "甲"
+    },
+    {
+     "op": "delete",
+     "text": " "
+    },
+    {
+     "op": "equal",
+     "text": "乙"
+    }
+   ]
+  },
+  {
+   "note": "a break first",
+   "source": "reference",
+   "request": {
+    "granularity": "paragraph",
+    "old": "\nx\ny",
+    "new": "\nx\nz"
+   },
+   "segments": [
+    {
+     "op": "equal",
+     "text": "\nx\n"
+    },
+    {
+     "op": "delete",
+     "text": "y"
+    },
+    {
+     "op": "insert",
+     "text": "z"
+    }
+   ]
+  },
+  {
    "note": "\\r alone is a paragraph break",
    "source": "reference",
    "request": {

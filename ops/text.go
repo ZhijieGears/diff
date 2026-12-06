@@ -73,15 +73,12 @@ func breakLen(s string) int {
 }
 
 func (o TextOptions) spaceRun(s string) int {
-	n := 0
-	for n < len(s) {
-		r, size := utf8.DecodeRuneInString(s[n:])
+	for i, r := range s {
 		if !isSpace(o.fold(r)) {
-			break
+			return i
 		}
-		n += size
 	}
-	return n
+	return len(s)
 }
 
 func (o TextOptions) chars(text string) side {
@@ -152,7 +149,7 @@ func (ids tokenIDs) of(k string) rune {
 
 func Paragraphs(text string) []string {
 	var out []string
-	for len(text) > 0 {
+	for text != "" {
 		i := strings.IndexAny(text, "\r\n")
 		if i < 0 {
 			return append(out, text)

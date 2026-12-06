@@ -88,6 +88,10 @@ func ignoring() []textCase {
 		byHand("", request{Granularity: "paragraph", Whitespace: "collapse", Old: "a\r\nb\r\n", New: "a\nb\n"}, eq("a\nb\n", "a\r\nb\r\n")),
 		byHand("", request{Granularity: "word", Whitespace: "ignore", Old: "The  cat sat.", New: "The cat  sat"},
 			eq("The cat  sat", "The  cat sat"), del(".")),
+		byHand("", request{IgnoreWidth: true, Old: "！a～", New: "!a~"}, eq("!a~", "！a～")),
+		byHand("", request{Granularity: "paragraph", Whitespace: "collapse", Old: "a  b \nc", New: "a b\nc "}, eq("a b\nc ", "a  b \nc")),
+		byHand("", request{Granularity: "word", Whitespace: "collapse", Old: "a  \nb", New: "a\nb"}, eq("a\nb", "a  \nb")),
+		byHand("", request{Granularity: "word", Whitespace: "collapse", Old: "甲 乙", New: "甲乙"}, eq("甲"), del(" "), eq("乙")),
 	}
 }
 
@@ -162,6 +166,8 @@ func diffText() (map[string]any, error) {
 		return nil, err
 	}
 	cases := append(short, ignoring()...)
+	cases = append(cases, byHand("a break first", request{Granularity: "paragraph", Old: "\nx\ny", New: "\nx\nz"},
+		eq("\nx\n"), del("y"), ins("z")))
 	cases = append(cases, byHand("\\r alone is a paragraph break", request{Granularity: "paragraph", Old: "a\rb\rc", New: "a\rX\rc"},
 		eq("a\r"), del("b\r"), ins("X\r"), eq("c")))
 	words, err := asWords(short)
