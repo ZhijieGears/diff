@@ -113,7 +113,11 @@ func stepLimit() []textCase {
 }
 
 func fromVectors(file, note string) ([]textCase, error) {
-	b, err := os.ReadFile(filepath.Join("tests", "sources", "diff-match-patch", file))
+	root, err := os.OpenRoot(filepath.Join("tests", "sources", "diff-match-patch"))
+	if err != nil {
+		return nil, err
+	}
+	b, err := root.ReadFile(file)
 	if err != nil {
 		return nil, err
 	}
@@ -135,8 +139,10 @@ func asWords(short []textCase) (textCase, error) {
 	han := strings.NewReplacer("A\n", "甲", "B\n", "乙", "C\n", "丙")
 	for _, c := range short {
 		if c.Request.Granularity == "paragraph" && c.Request.Old == "A\nB\nC\nA\nB\nB\nA\n" {
-			w := textCase{Note: "paragraphs as words", Source: "reference",
-				Request: request{Granularity: "word", Old: han.Replace(c.Request.Old), New: han.Replace(c.Request.New)}}
+			w := textCase{
+				Note: "paragraphs as words", Source: "reference",
+				Request: request{Granularity: "word", Old: han.Replace(c.Request.Old), New: han.Replace(c.Request.New)},
+			}
 			for _, s := range c.Segments {
 				w.Segments = append(w.Segments, segment{Op: s.Op, Text: han.Replace(s.Text)})
 			}

@@ -21,8 +21,10 @@ var LongJSON = sync.OnceValue(func() Long {
 	r := rand.New(rand.NewPCG(20261205, 0))
 	pick := func() string { return words[r.IntN(len(words))] }
 	item := func() map[string]any {
-		return map[string]any{"sku": fmt.Sprintf("SKU-%d", 1000+r.IntN(9000)), "qty": 1 + r.IntN(50),
-			"price": fmt.Sprintf("%.2f", float64(1+r.IntN(99999))/100)}
+		return map[string]any{
+			"sku": fmt.Sprintf("SKU-%d", 1000+r.IntN(9000)), "qty": 1 + r.IntN(50),
+			"price": fmt.Sprintf("%.2f", float64(1+r.IntN(99999))/100),
+		}
 	}
 	record := func(i int) map[string]any {
 		lines := make([]any, 1+r.IntN(5))
@@ -33,14 +35,16 @@ var LongJSON = sync.OnceValue(func() Long {
 		for k := range tags {
 			tags[k] = pick()
 		}
-		rec := map[string]any{"id": i, "status": pick(), "lines": lines, "tags": tags,
-			"customer": map[string]any{"name": strings.ToUpper(pick()[:1]) + pick()[1:], "country": []string{"CN", "ES", "DE", "US"}[r.IntN(4)]}}
+		rec := map[string]any{
+			"id": i, "status": pick(), "lines": lines, "tags": tags,
+			"customer": map[string]any{"name": strings.ToUpper(pick()[:1]) + pick()[1:], "country": []string{"CN", "ES", "DE", "US"}[r.IntN(4)]},
+		}
 		if r.Float64() < 0.7 {
 			rec["note"] = strings.Join([]string{pick(), pick(), pick()}, " ")
 		}
 		return rec
 	}
-	var old []any
+	var old []map[string]any
 	for i := range 200 {
 		old = append(old, record(i))
 	}
@@ -53,44 +57,55 @@ var LongJSON = sync.OnceValue(func() Long {
 			ops = append(ops, map[string]any{"op": "remove", "path": at})
 			continue
 		}
-		rec := clone(o).(map[string]any)
+		rec := clone(o)
 		switch {
 		case x < 0.04:
 			added := record(1000 + len(nu))
 			ops = append(ops, map[string]any{"op": "add", "path": at, "value": added})
 			nu = append(nu, added)
-			at = fmt.Sprintf("/records/%d", len(nu))
 		case x < 0.12:
 			rec["status"] = pick()
 			ops = append(ops, map[string]any{"op": "replace", "path": at + "/status", "value": rec["status"]})
 		case x < 0.16:
 			it := item()
-			rec["lines"] = append(rec["lines"].([]any), it)
+			lines, _ := rec["lines"].([]any)
+			rec["lines"] = append(lines, it)
 			ops = append(ops, map[string]any{"op": "add", "path": at + "/lines/-", "value": it})
 		case x < 0.18:
 			vat := fmt.Sprintf("X%d", 10_000_000+r.IntN(90_000_000))
-			rec["customer"].(map[string]any)["vat"] = vat
+			customer, _ := rec["customer"].(map[string]any)
+			customer["vat"] = vat
 			ops = append(ops, map[string]any{"op": "add", "path": at + "/customer/vat", "value": vat})
 		}
 		nu = append(nu, rec)
 	}
 	n := map[string]any{"version": 2, "records": nu}
 	return Long{
-		Old: clone(map[string]any{"version": 1, "records": old}), New: clone(n), JSONPatch: clone(ops), MergePatch: clone(n),
+		Old: asJSON(map[string]any{"version": 1, "records": old}), New: asJSON(n), JSONPatch: asJSON(ops), MergePatch: asJSON(n),
 	}
 })
 
-func clone(v any) any {
+func clone(v map[string]any) map[string]any {
+	var out map[string]any
+	decode(v, &out)
+	return out
+}
+
+func decode(v, out any) {
 	b, err := json.Marshal(v)
 	if err != nil {
 		panic(err)
 	}
-	var out any
 	d := json.NewDecoder(strings.NewReader(string(b)))
 	d.UseNumber()
-	if err := d.Decode(&out); err != nil {
+	if err := d.Decode(out); err != nil {
 		panic(err)
 	}
+}
+
+func asJSON(v any) any {
+	var out any
+	decode(v, &out)
 	return out
 }
 
