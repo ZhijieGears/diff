@@ -1,0 +1,8 @@
+package main
+
+import (
+	"github.com/ZhijieGears/diff/v2/bench/adapt/own"
+	"github.com/ZhijieGears/diff/v2/bench/footprint/measure"
+)
+
+func main() { measure.Run("JSON Merge Patch 的应用", own.PrepareApplyMerge, own.ApplyMerge) }

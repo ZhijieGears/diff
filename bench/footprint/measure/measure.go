@@ -1,73 +1,40 @@
 package measure
 
 import (
-	"encoding/json"
 	"fmt"
 	"os"
-	"path/filepath"
-	"runtime"
+
+	"github.com/ZhijieGears/devkit/go/bench"
+
+	"github.com/ZhijieGears/diff/v2/bench/cases"
+	_ "github.com/ZhijieGears/diff/v2/gen"
 )
 
-type Request map[string]json.RawMessage
-
-func (r Request) Text(k string) string {
-	var s string
-	_ = json.Unmarshal(r[k], &s)
-	return s
-}
-
-func requests(dir string) []Request {
-	files, err := filepath.Glob(filepath.Join(dir, "*.json"))
-	if err != nil {
-		panic(err)
-	}
-	var out []Request
-	for _, p := range files {
-		b, err := os.ReadFile(p)
-		if err != nil {
-			panic(err)
+func Run(part string, prepare func(c map[string]any) any, run func(in any) any) {
+	bench.Footprint(func() []any {
+		if part == "" {
+			return nil
 		}
-		var f struct {
-			Cases []struct {
-				Request Request `json:"request"`
-			} `json:"cases"`
+		src, err := cases.Of(part)
+		if err == nil {
+			var cs []map[string]any
+			if cs, _, err = src.Read(part, ".."); err == nil {
+				ins := make([]any, len(cs))
+				for i, c := range cs {
+					ins[i] = any(c)
+					if prepare != nil {
+						ins[i] = prepare(c)
+					}
+				}
+				return ins
+			}
 		}
-		if err := json.Unmarshal(b, &f); err != nil {
-			panic(fmt.Errorf("%s: %w", p, err))
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+		return nil
+	}, func(in any) {
+		if run != nil {
+			run(in)
 		}
-		for _, c := range f.Cases {
-			out = append(out, c.Request)
-		}
-	}
-	return out
-}
-
-func Run(each func(r Request)) {
-	ps := requests(filepath.Join("..", "tests", "cases"))
-	for range 10 {
-		for _, p := range ps {
-			func() {
-				defer func() { _ = recover() }()
-				each(p)
-			}()
-		}
-	}
-	runtime.GC()
-	runtime.GC()
-	var m runtime.MemStats
-	runtime.ReadMemStats(&m)
-	fmt.Printf("heap_bytes %d\n", m.HeapAlloc)
-	runtime.KeepAlive(ps)
-	runtime.KeepAlive(each)
-}
-
-func Each(array json.RawMessage, f func([]byte)) error {
-	var items []json.RawMessage
-	if err := json.Unmarshal(array, &items); err != nil {
-		return err
-	}
-	for _, it := range items {
-		f(it)
-	}
-	return nil
+	})
 }

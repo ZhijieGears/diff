@@ -92,19 +92,22 @@ func ignoring() []textCase {
 	}
 }
 
-// stepLimit gives, for each granularity, two texts whose fewest edits (delete the run of a, keep z, insert the run
-// of b) take a search of more than 4096 edit steps; the contract then reports the replaced stretch deleted and
-// inserted whole, as diff-match-patch does when its time limit runs out (diff_bisect, "Diff took too long").
+// stepLimit gives, for each granularity, two texts whose fewest edits (100 a replaced by 100 b, 200 m kept, 100 c
+// replaced by 9000 d) take a search of more than 4096 edit steps; the contract then reports the replaced stretch
+// deleted and inserted whole, as diff-match-patch 20241021 does when its time limit runs out (diff_bisect, "Diff
+// took too long"). The 200 m are more than the 100 edits before them, so its semantic cleanup keeps them in the
+// fewest edits, and they are neither the end of the deletion nor the start of the insertion, so the cleanup's
+// overlap step cannot find them again in the whole replacement.
 func stepLimit() []textCase {
-	const n = 5000
 	var out []textCase
-	for _, g := range []struct{ granularity, a, b, z string }{
-		{"paragraph", "a\n", "b\n", "z\n"},
-		{"word", "a ", " b", "z"},
-		{"char", "a", "b", "z"},
+	for _, g := range []struct{ granularity, a, b, m, c, d string }{
+		{"paragraph", "a\n", "b\n", "m\n", "c\n", "d\n"},
+		{"word", "甲", "乙", "丙", "丁", "戊"},
+		{"char", "a", "b", "m", "c", "d"},
 	} {
-		old := strings.Repeat(g.a, n) + g.z
-		new := g.z + strings.Repeat(g.b, n)
+		m := strings.Repeat(g.m, 200)
+		old := strings.Repeat(g.a, 100) + m + strings.Repeat(g.c, 100)
+		new := strings.Repeat(g.b, 100) + m + strings.Repeat(g.d, 9000)
 		out = append(out, byHand(StepLimit, request{Granularity: g.granularity, Old: old, New: new}, del(old), ins(new)))
 	}
 	return out
@@ -126,6 +129,24 @@ func fromVectors(file, note string) ([]textCase, error) {
 	return out, nil
 }
 
+// asWords writes short.json's paragraph case "A\nB\nC\nA\nB\nB\nA\n" with each paragraph as one Han character,
+// which is a word of its own (UAX #29, https://www.unicode.org/reports/tr29/): diff-match-patch compares the units by
+// identity only, so its segments are the same ones.
+func asWords(short []textCase) (textCase, error) {
+	han := strings.NewReplacer("A\n", "甲", "B\n", "乙", "C\n", "丙")
+	for _, c := range short {
+		if c.Request.Granularity == "paragraph" && c.Request.Old == "A\nB\nC\nA\nB\nB\nA\n" {
+			w := textCase{Note: "paragraphs as words", Source: "reference",
+				Request: request{Granularity: "word", Old: han.Replace(c.Request.Old), New: han.Replace(c.Request.New)}}
+			for _, s := range c.Segments {
+				w.Segments = append(w.Segments, segment{Op: s.Op, Text: han.Replace(s.Text)})
+			}
+			return w, nil
+		}
+	}
+	return textCase{}, fmt.Errorf("short.json has no paragraph case A B C A B B A")
+}
+
 func diffText() (map[string]any, error) {
 	short, err := fromVectors("short.json", "")
 	if err != nil {
@@ -138,6 +159,11 @@ func diffText() (map[string]any, error) {
 	cases := append(short, ignoring()...)
 	cases = append(cases, byHand("\\r alone is a paragraph break", request{Granularity: "paragraph", Old: "a\rb\rc", New: "a\rX\rc"},
 		eq("a\r"), del("b\r"), ins("X\r"), eq("c")))
+	words, err := asWords(short)
+	if err != nil {
+		return nil, err
+	}
+	cases = append(cases, words)
 	cases = append(cases, stepLimit()...)
 	cases = append(cases, long...)
 	return map[string]any{

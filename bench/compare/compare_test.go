@@ -1,89 +1,35 @@
 package compare
 
 import (
-	"encoding/json"
-	"fmt"
 	"os"
 	"path/filepath"
-	"runtime"
-	"strconv"
 	"strings"
-	"syscall"
 	"testing"
-	"time"
+
+	"github.com/ZhijieGears/devkit/go/bench"
 )
 
-type caseFile struct {
-	Cases []map[string]any `json:"cases"`
-}
-
-func load(tb testing.TB, p Part) []map[string]any {
-	tb.Helper()
-	b, err := os.ReadFile(filepath.Join("..", "..", p.File))
-	if err != nil {
-		tb.Fatal(err)
-	}
-	var f caseFile
-	if strings.HasPrefix(p.File, "bench/inputs/") {
-		f.Cases, err = inputCases(b)
-	} else {
-		err = json.Unmarshal(b, &f)
-	}
-	if err != nil {
-		tb.Fatal(err)
-	}
-	var out []map[string]any
-	for _, c := range f.Cases {
-		if p.Cases(c) {
-			raws := map[string][]byte{}
-			for k, v := range req(c) {
-				raws[k], _ = json.Marshal(v)
-			}
-			c["raw"] = raws
-			out = append(out, c)
-		}
-	}
-	if len(out) == 0 {
-		tb.Fatalf("%s: no cases", p.Name)
-	}
-	return out
-}
-
-func safe(f func(map[string]any) string, c map[string]any) (out string) {
-	defer func() {
-		if recover() != nil {
-			out = "\x00panic"
-		}
-	}()
-	return f(c)
-}
+var root = filepath.Join("..", "..")
 
 func TestCorrectness(t *testing.T) {
 	for _, p := range Parts {
-		cases := load(t, p)
+		cases, echo, err := p.Cases(root)
+		if err != nil {
+			t.Fatal(err)
+		}
 		for _, c := range p.Candidates {
-			var wrong []string
-			for i, k := range cases {
-				got := safe(c.Run, k)
-				if p.Check != nil {
-					got = p.Check(k, got)
-				}
-				if got != p.Want(k) {
-					wrong = append(wrong, strconv.Itoa(i))
+			passed := 0
+			for _, k := range cases {
+				if p.Passes(c, c.Input(k), k, echo) {
+					passed++
 				}
 			}
-			t.Logf("CASES\t%s\t%s\t%d/%d\twrong cases %v", p.Name, c.Name, len(cases)-len(wrong), len(cases), wrong)
+			t.Logf("CASES\t%s\t%s\t%d/%d", p.Name, c.Name, passed, len(cases))
 		}
 	}
 }
 
-func cpuTime() time.Duration {
-	var u syscall.Rusage
-	_ = syscall.Getrusage(syscall.RUSAGE_SELF, &u)
-	return time.Duration(u.Utime.Nano() + u.Stime.Nano())
-}
-
-func BenchmarkDiff(b *testing.B) {
+func BenchmarkParts(b *testing.B) {
 	var names []string
 	for _, n := range strings.Split(os.Getenv("PARTS"), "\n") {
 		if n != "" {
@@ -95,34 +41,11 @@ func BenchmarkDiff(b *testing.B) {
 		b.Fatal(err)
 	}
 	for _, p := range parts {
-		b.Run(BenchPart(p.Name), func(b *testing.B) { benchPart(b, p, load(b, p)) })
-	}
-}
-
-func benchPart(b *testing.B, p Part, cases []map[string]any) {
-	for ci, c := range p.Candidates {
-		b.Run(fmt.Sprintf("c%d", ci), func(b *testing.B) {
-			for _, k := range cases {
-				safe(c.Run, k)
-			}
-			var m0, m1 runtime.MemStats
-			runtime.GC()
-			runtime.ReadMemStats(&m0)
-			cpu0, wall0 := cpuTime(), time.Now()
-			n := 0
-			for b.Loop() {
-				for _, k := range cases {
-					safe(c.Run, k)
-				}
-				n += len(cases)
-			}
-			wall, cpu := time.Since(wall0), cpuTime()-cpu0
-			runtime.ReadMemStats(&m1)
-			b.ReportMetric(0, "ns/op")
-			b.ReportMetric(float64(wall.Nanoseconds())/float64(n), "ns/value")
-			b.ReportMetric(float64(cpu.Nanoseconds())/float64(n), "cpu-ns/value")
-			b.ReportMetric(float64(m1.TotalAlloc-m0.TotalAlloc)/float64(n), "B/value")
-			b.ReportMetric(float64(m1.Mallocs-m0.Mallocs)/float64(n), "allocs/value")
-		})
+		cases, echo, err := p.Cases(root)
+		if err != nil {
+			b.Fatal(err)
+		}
+		cands := p.BenchCandidates(cases, echo)
+		b.Run(p.Name, func(b *testing.B) { bench.Part(b, p.OwnIndex(), cands) })
 	}
 }
