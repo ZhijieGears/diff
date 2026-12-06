@@ -84,24 +84,26 @@ func (o TextOptions) spaceRun(s string) int {
 func (o TextOptions) chars(text string) side {
 	n := utf8.RuneCountInString(text)
 	s := side{text: text, keys: make([]rune, 0, n), starts: make([]int, 0, n+1)}
-	for i := 0; i < len(text); {
+	next := 0
+	for i, r := range text {
+		if i < next {
+			continue
+		}
 		if !o.exact() {
 			if n := breakLen(text[i:]); n > 0 {
 				s.add('\n', i)
-				i += n
+				next = i + n
 				continue
 			}
 			if n := o.spaceRun(text[i:]); n > 0 {
 				if o.Whitespace == gen.TextDiffRequestWhitespaceCollapse && i+n < len(text) && breakLen(text[i+n:]) == 0 {
 					s.add(' ', i)
 				}
-				i += n
+				next = i + n
 				continue
 			}
 		}
-		r, size := utf8.DecodeRuneInString(text[i:])
 		s.add(o.fold(r), i)
-		i += size
 	}
 	s.finish()
 	return s
@@ -112,11 +114,15 @@ func (o TextOptions) key(tok string, last bool) string {
 		return tok
 	}
 	var b strings.Builder
-	for i := 0; i < len(tok); {
+	next := 0
+	for i, r := range tok {
+		if i < next {
+			continue
+		}
 		if !o.exact() {
 			if n := breakLen(tok[i:]); n > 0 {
 				b.WriteByte('\n')
-				i += n
+				next = i + n
 				continue
 			}
 			if n := o.spaceRun(tok[i:]); n > 0 {
@@ -125,13 +131,11 @@ func (o TextOptions) key(tok string, last bool) string {
 				if o.Whitespace == gen.TextDiffRequestWhitespaceCollapse && !trailing {
 					b.WriteByte(' ')
 				}
-				i = end
+				next = end
 				continue
 			}
 		}
-		r, size := utf8.DecodeRuneInString(tok[i:])
 		b.WriteRune(o.fold(r))
-		i += size
 	}
 	return b.String()
 }
@@ -164,7 +168,7 @@ func Paragraphs(text string) []string {
 func Words(text string) []string {
 	var out []string
 	state := -1
-	for len(text) > 0 {
+	for text != "" {
 		var w string
 		w, text, state = uniseg.FirstWordInString(text, state)
 		out = append(out, w)
