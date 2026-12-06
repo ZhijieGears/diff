@@ -7,16 +7,16 @@ functions:
       refs:
         - {title: "E. W. Myers, An O(ND) Difference Algorithm and Its Variations (Algorithmica 1, 1986)"}
         - {title: diff-match-patch 20241021（参照实现与用例）, url: https://github.com/google/diff-match-patch}
-      strong: 用例全过（8/8），没有硬性缺陷；每次约 2 µs、分配 2.1 KB（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-fdb6a2f/）。服务的需求是 launchpad 在同一进程里比较合同、制度这类文档的两版、结果给界面显示，换实现对项目没有实际差别；现成的候选都有用例不过，通过适配的只有自己写的，不计时
+      strong: 用例全过（9/9），没有硬性缺陷；每次约 2 µs、分配 2.1 KB（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-fdb6a2f/）。服务的需求是 launchpad 在同一进程里比较合同、制度这类文档的两版、结果给界面显示，换实现对项目没有实际差别；现成的候选都有用例不过，通过适配的只有自己写的，不计时
       rewrite: {condition: flawed, why: 现成的都有缺陷：diff-match-patch 与它的 Go 移植 sergi/go-diff 用时间上限（Diff_Timeout，默认 1 s）截断查找，同样的输入在机器忙时结果不同，关掉又没有上限（超过 4096 步查找上限的用例错），上限在库的内部，一层适配补不上；go-difflib 不保证改动最少；go-udiff 只认 \n 为换行。自己的移植以每次查找最多 4096 步编辑代替时间上限，结果只由输入决定，用例全过}
       candidates:
         - {name: diff-match-patch, project: https://github.com/diff-match-patch-python/diff-match-patch, version: "20241021", lang: python, license: Apache-2.0, roles: [reference, blueprint], fit: {extras: 补丁的生成与应用、模糊匹配, released: "2024-10-21", commits: 0, license_use: project, deploy: Python 包，纯 Python，要 Python 运行时，子进程或单独的服务, vulns: none}, note: PyPI 上的 Python 版由这个仓库发布（google/diff-match-patch 2024 年归档）；用例的参照输出由它生成，存在 tests/sources/diff-match-patch/, why: 纯 Python 的逐字循环，比编译型的实现注定慢一个量级；用时间上限（Diff_Timeout）截断查找，同样的输入在机器忙时结果不同。当差分参照与移植的蓝本}
         - {name: hexops/gotextdiff, project: https://github.com/hexops/gotextdiff, version: v1.0.3, lang: go, license: BSD-3-Clause, fit: {extras: unified 格式的输出, released: "2020-12-13", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, why: gopls 的 diff 在 2020 年的副本，同源而更新的 go-udiff 已经测过；2020-12-13 以后没有发布}
         - {name: similar, project: https://github.com/mitsuhiko/similar, version: 3.2.1, lang: rust, license: Apache-2.0, fit: {extras: Patience 与 LCS 算法、按字形簇比、unified 格式的输出、行内改动, released: "2026-10-24", commits: 77, license_use: project, deploy: Rust 库：嵌进 Go 要编成 WASM 或经 cgo，否则单独部署一个服务, vulns: none}, why: 这一部分已经足够强（strong），按 gears.md 2.3 节不再比；identifier 量过同一算法 Go 与 Rust 在波动之内，跨 WASM 或 cgo 的边界每次调用还要多花零点几微秒}
-        - {own: true, lang: go, cases: 8/8, chosen: true, note: 适配已定，不测（通过适配的只有它）}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, fit: {extras: 补丁的生成与应用（patch_make、patch_apply）与模糊匹配（match_main）, released: "2026-11-17", commits: 21, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 7/8, why: 超过 4096 步查找上限的用例错：不设时间上限时（DiffTimeout 0）它照算最少的改法，契约要整段算删去与插入；设了时间上限，结果随机器忙闲而变。一层适配补不上：查找的上限在库的内部}
-        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, fit: {extras: unified 与 context 格式的输出, released: "2016-01-10", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 7/8, why: SequenceMatcher 不保证改动最少，错 1 个（A B C A B B A）}
-        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, fit: {extras: unified 格式的输出与按行的编辑应用, released: "2026-11-15", commits: 24, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 7/8, why: 按行比，只认 \n 为换行：单独的 \r 分段的用例错（契约的段落分隔是 \n、\r\n 与 \r）}
+        - {own: true, lang: go, cases: 9/9, chosen: true, note: 适配已定，不测（通过适配的只有它）}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, fit: {extras: 补丁的生成与应用（patch_make、patch_apply）与模糊匹配（match_main）, released: "2026-11-17", commits: 21, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 8/9, why: 超过 4096 步查找上限的用例错：不设时间上限时（DiffTimeout 0）它照算最少的改法，契约要整段算删去与插入；设了时间上限，结果随机器忙闲而变。一层适配补不上：查找的上限在库的内部}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, fit: {extras: unified 与 context 格式的输出, released: "2016-01-10", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 8/9, why: SequenceMatcher 不保证改动最少，错 1 个（A B C A B B A）}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, fit: {extras: unified 格式的输出与按行的编辑应用, released: "2026-11-15", commits: 24, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 8/9, why: 按行比，只认 \n 为换行：单独的 \r 分段的用例错（契约的段落分隔是 \n、\r\n 与 \r）}
     - part: 词级比对
       status: 已发布
       note: 词按 UAX #29 切分（rivo/uniseg v0.4.7）；用例比改动的词数与期望一样（同段落级比对）
@@ -51,25 +51,25 @@ functions:
       refs:
         - {title: Unicode CaseFolding.txt（简单折叠）, url: https://www.unicode.org/Public/UCD/latest/ucd/CaseFolding.txt}
         - {title: git diff --ignore-space-change 与 --ignore-all-space, url: https://git-scm.com/docs/git-diff}
-      strong: 用例全过（15/15），没有硬性缺陷；每次约 1.4 µs、分配 0.8 KB，服务的需求是 launchpad 在同一进程里比较合同、制度这类文档的两版、结果给界面显示（README 的性能目标），对项目没有实际差别
+      strong: 用例全过（19/19），没有硬性缺陷；每次约 1.4 µs、分配 0.8 KB（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-fdb6a2f/），服务的需求是 launchpad 在同一进程里比较合同、制度这类文档的两版、结果给界面显示，对项目没有实际差别
       rewrite: {condition: flawed, why: 文本比较的库（diff-match-patch、sergi/go-diff、go-udiff、go-difflib、similar）都没有忽略空白、大小写与全半角的选项；自己的实现把空白、大小写与全半角折叠后用同一份比较，相同的片段同时给出两版原文，用例全过}
       candidates:
-        - {own: true, lang: go, cases: 15/15, ns: [1433, 1419], cpu: [1643, 1625], alloc: [790, 790], mem: [368384, 370512], chosen: true}
+        - {own: true, lang: go, cases: 19/19, chosen: true, note: 适配已定，不测（只有它）}
     - part: 长文档的段落级比对
       status: 已发布
       note: 段落级比对的全部用例，加一份 200 段、约 2 万字的中英文文本的两版
       refs:
         - {title: diff-match-patch 20241021（参照实现）, url: https://github.com/google/diff-match-patch}
-      strong: 用例全过（9/9），没有硬性缺陷；约 2 万字、200 段的两版每次约 0.17 ms（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-fdb6a2f/）；服务的需求是 launchpad 在同一进程里比较合同、制度这类文档的两版、结果给界面显示，换实现对项目没有实际差别；现成的候选都有用例不过，通过适配的只有自己写的，不计时
+      strong: 用例全过（10/10），没有硬性缺陷；约 2 万字、200 段的两版每次约 0.17 ms（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-fdb6a2f/）；服务的需求是 launchpad 在同一进程里比较合同、制度这类文档的两版、结果给界面显示，换实现对项目没有实际差别；现成的候选都有用例不过，通过适配的只有自己写的，不计时
       rewrite: {condition: flawed, why: 同段落级比对}
       candidates:
         - {name: diff-match-patch, project: https://github.com/diff-match-patch-python/diff-match-patch, version: "20241021", lang: python, license: Apache-2.0, roles: [reference, blueprint], fit: {extras: 补丁的生成与应用、模糊匹配, released: "2024-10-21", commits: 0, license_use: project, deploy: Python 包，纯 Python，要 Python 运行时，子进程或单独的服务, vulns: none}, note: PyPI 上的 Python 版由这个仓库发布（google/diff-match-patch 2024 年归档）；用例的参照输出由它生成，存在 tests/sources/diff-match-patch/, why: 纯 Python 的逐字循环，比编译型的实现注定慢一个量级；用时间上限（Diff_Timeout）截断查找，同样的输入在机器忙时结果不同。当差分参照与移植的蓝本}
         - {name: hexops/gotextdiff, project: https://github.com/hexops/gotextdiff, version: v1.0.3, lang: go, license: BSD-3-Clause, fit: {extras: unified 格式的输出, released: "2020-12-13", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, why: gopls 的 diff 在 2020 年的副本，同源而更新的 go-udiff 已经测过；2020-12-13 以后没有发布}
         - {name: similar, project: https://github.com/mitsuhiko/similar, version: 3.2.1, lang: rust, license: Apache-2.0, fit: {extras: Patience 与 LCS 算法、按字形簇比、unified 格式的输出、行内改动, released: "2026-10-24", commits: 77, license_use: project, deploy: Rust 库：嵌进 Go 要编成 WASM 或经 cgo，否则单独部署一个服务, vulns: none}, why: 这一部分已经足够强（strong），按 gears.md 2.3 节不再比；identifier 量过同一算法 Go 与 Rust 在波动之内，跨 WASM 或 cgo 的边界每次调用还要多花零点几微秒}
-        - {own: true, lang: go, cases: 9/9, chosen: true, note: 适配已定，不测（通过适配的只有它）}
-        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, fit: {extras: 补丁的生成与应用（patch_make、patch_apply）与模糊匹配（match_main）, released: "2026-11-17", commits: 21, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 8/9, why: 超过 4096 步查找上限的用例错：不设时间上限时（DiffTimeout 0）它照算最少的改法，契约要整段算删去与插入；设了时间上限，结果随机器忙闲而变。一层适配补不上：查找的上限在库的内部}
-        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, fit: {extras: unified 与 context 格式的输出, released: "2016-01-10", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 8/9, why: SequenceMatcher 不保证改动最少，错 1 个（同段落级比对）}
-        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, fit: {extras: unified 格式的输出与按行的编辑应用, released: "2026-11-15", commits: 24, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 8/9, why: 只认 \n 为换行，错 1 个（同段落级比对）}
+        - {own: true, lang: go, cases: 10/10, chosen: true, note: 适配已定，不测（通过适配的只有它）}
+        - {name: sergi/go-diff, project: https://github.com/sergi/go-diff, version: v1.4.5, lang: go, license: MIT, fit: {extras: 补丁的生成与应用（patch_make、patch_apply）与模糊匹配（match_main）, released: "2026-11-17", commits: 21, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 9/10, why: 超过 4096 步查找上限的用例错：不设时间上限时（DiffTimeout 0）它照算最少的改法，契约要整段算删去与插入；设了时间上限，结果随机器忙闲而变。一层适配补不上：查找的上限在库的内部}
+        - {name: pmezard/go-difflib, project: https://github.com/pmezard/go-difflib, version: v1.0.0, lang: go, license: BSD-3-Clause, fit: {extras: unified 与 context 格式的输出, released: "2016-01-10", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 9/10, why: SequenceMatcher 不保证改动最少，错 1 个（同段落级比对）}
+        - {name: aymanbagabas/go-udiff, project: https://github.com/aymanbagabas/go-udiff, version: v0.4.2, lang: go, license: BSD-3-Clause, fit: {extras: unified 格式的输出与按行的编辑应用, released: "2026-11-15", commits: 24, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 9/10, why: 只认 \n 为换行，错 1 个（同段落级比对）}
     - part: 长文档的词级比对
       status: 已发布
       note: 词级比对的全部用例，加长文档的两版（同长文档的段落级比对）
