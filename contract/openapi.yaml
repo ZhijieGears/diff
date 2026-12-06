@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: diff
-  version: 1.2.0
+  version: 1.2.2
   description: |
     Compares two versions of a text or of a structured document. A difference is a normal result; errors are only for
     requests that cannot be processed at all.
