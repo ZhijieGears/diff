@@ -45,10 +45,9 @@ func (e referenceEntry) hasOutput() bool {
 	return e.Document != "" || e.Actions != nil || e.Error != ""
 }
 
-// referenceAgrees says, per reference, whether its output agrees with a case.
 var referenceAgrees = map[string]func(e referenceEntry, c map[string]any) (bool, error){
-	// dnault/xml-patch writes the patched document in its own way (an XML declaration, "<a />"), so documents are
-	// compared as XML, not as text.
+	// dnault/xml-patch 0.3.1 writes the patched document in its own way (an XML declaration, "<a />"), so documents
+	// are compared as XML, not as text.
 	"dnault/xml-patch": func(e referenceEntry, c map[string]any) (bool, error) {
 		if e.Error != "" || c["ok"] != true {
 			return e.Error != "" && c["ok"] == false, nil
