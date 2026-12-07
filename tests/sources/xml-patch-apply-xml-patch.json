@@ -1,0 +1,388 @@
+{
+ "reference": {
+  "name": "dnault/xml-patch",
+  "version": "0.3.1",
+  "runtime": "OpenJDK 25.0.4.1, the Maven Central jar (sha1 545e914f14b1e3a0c380e98d29d9b30f6047919a)",
+  "settings": "com.github.dnault.xmlpatch.Patcher.patch(document, patch, out) with its defaults, both as UTF-8 bytes; error is the exception's class (and error condition) and message"
+ },
+ "cases": "apply-xml-patch.json",
+ "entries": [
+  {
+   "note": "RFC 5261 A.1",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n<foo id=\"ert4773\">This is a new child</foo></doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.2",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n<foo id=\"ert4773\" user=\"Bob\">This is a new child</foo></doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.3",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns:pref=\"urn:ns:xxx\">\n  <note>This is a sample document</note>\n<foo id=\"ert4773\">This is a new child</foo></doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.4",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n<!-- comment --><foo id=\"ert4773\">This is a new child</foo></doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.5: the line feed already last in doc and the added white space join (section 4.3.5); the appendix leaves out the first",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <note>This is a sample document</note>\n\n  <foo id=\"ert4773\">This is a new child</foo></doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.6",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <bar a=\"2\" />\n</doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.7",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc a=\"new value\">\n  <foo a=\"1\">This is a sample document</foo>\n</doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.8",
+   "error": "java.lang.UnsupportedOperationException: removing namespace declarations is not yet implemented",
+   "differs": "0.3.1 throws UnsupportedOperationException for any change to a namespace declaration (\"removing namespace declarations is not yet implemented\"), so it cannot replace its URI as the appendix does"
+  },
+  {
+   "note": "RFC 5261 A.9",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns:pref=\"urn:test\">\n  <foo a=\"1\">This is a sample document</foo>\n  <!-- This is the new content\n   -->\n</doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.10",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n  <?test bar=\"foobar\"?>\n</doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.11",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is the new text content</foo>\n</doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.12",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  </doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.13",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n</doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.14",
+   "error": "java.lang.UnsupportedOperationException: removing namespace declarations is not yet implemented",
+   "differs": "0.3.1 throws UnsupportedOperationException when removing a namespace declaration (\"not yet implemented\"), which the appendix does"
+  },
+  {
+   "note": "RFC 5261 A.15",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n  </doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.16: the text nodes on both sides join (section 4.5.6); the appendix keeps only the second",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\">This is a sample document</foo>\n  \n</doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.17",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>\n  <foo a=\"1\" />\n</doc>\n"
+  },
+  {
+   "note": "RFC 5261 A.18: namespace mangling; the appendix writes the root's declarations on two lines",
+   "error": "PatchException UNLOCATED_NODE: no matches for selector \"doc/elem[@a='foo']\"",
+   "differs": "it evaluates sel as XPath 1.0, where a name without a prefix is in no namespace; RFC 5261 section 4.2.1 says such a name MUST take the patch's default namespace, as this appendix example relies on"
+  },
+  {
+   "note": "dnault/xml-patch: Append qualified element [namespace declared in element]",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc><x:foo xmlns:x=\"ns:test\" /></doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Append qualified element [namespace declared in diff]",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc><x:foo xmlns:x=\"ns:test\" /></doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Append to non-existent parent",
+   "error": "PatchException UNLOCATED_NODE: no matches for selector \"doc3\""
+  },
+  {
+   "note": "dnault/xml-patch: Add comment before root",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- comment --><doc />\n"
+  },
+  {
+   "note": "dnault/xml-patch: Add processing instruction before root",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<?pi?><doc />\n"
+  },
+  {
+   "note": "dnault/xml-patch: Add text before root",
+   "error": "PatchException INVALID_ROOT_ELEMENT_OPERATION: null"
+  },
+  {
+   "note": "dnault/xml-patch: Add namespace declaration",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns:pref=\"urn:ns:xxx\" />\n"
+  },
+  {
+   "note": "dnault/xml-patch: Add namespace declaration with empty URI",
+   "error": "PatchException INVALID_NAMESPACE_URI: The name \"\" is not legal for JDOM/XML namespaces: Namespace URIs must be non-null and non-empty Strings."
+  },
+  {
+   "note": "dnault/xml-patch: Replace namespace [unlocated]",
+   "error": "PatchException UNLOCATED_NODE: no matches for selector \"doc/namespace::bogus\""
+  },
+  {
+   "note": "dnault/xml-patch: Replace attribute value",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc><foo a=\"one\">sample</foo></doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Replace attribute value with element",
+   "error": "PatchException INVALID_NODE_TYPES: attribute value replacement must be text"
+  },
+  {
+   "note": "dnault/xml-patch: Replace root element",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<cod><foo a=\"2\">replacement</foo></cod>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Replace with qualified element",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc><a:bar xmlns:a=\"urn:test\" a:size=\"2\" /></doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Replace with qualified element, same uri different prefix",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns:b=\"urn:test\"><b:bar><b:foo b:size=\"2\" /></b:bar></doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Replace element with processing instruction element",
+   "error": "PatchException INVALID_NODE_TYPES: expected replacement to be a single content node of type Element"
+  },
+  {
+   "note": "dnault/xml-patch: Replace element with 2 elements",
+   "error": "PatchException INVALID_NODE_TYPES: expected replacement to be a single content node of type Element"
+  },
+  {
+   "note": "dnault/xml-patch: Replace processing instruction",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc><?hahaha?><foo a=\"1\">sample</foo></doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Replace comment",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc><foo a=\"1\"><!-- cadabra -->sample</foo></doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Replace text",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc><foo a=\"1\">replacement</foo></doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Replace text with nothing",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc><foo a=\"1\" /></doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Remove element",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>  </doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Remove comment",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>  </doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Remove processing instruction",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>  </doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Remove element and following whitespace",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc> </doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Remove element and preceeding whitespace",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc> </doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Remove element and surrounding whitespace",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc />\n"
+  },
+  {
+   "note": "dnault/xml-patch: Remove element and following whitespace [error]",
+   "error": "PatchException INVALID_WHITESPACE_DIRECTIVE: sibling is not a whitespace node"
+  },
+  {
+   "note": "dnault/xml-patch: Remove element and preceeding whitespace [error]",
+   "error": "PatchException INVALID_WHITESPACE_DIRECTIVE: sibling is not a whitespace node"
+  },
+  {
+   "note": "dnault/xml-patch: Remove element and surrounding whitespace [error]",
+   "error": "PatchException INVALID_WHITESPACE_DIRECTIVE: sibling is not a whitespace node"
+  },
+  {
+   "note": "dnault/xml-patch: Remove root element",
+   "error": "PatchException INVALID_ROOT_ELEMENT_OPERATION: can't remove root element"
+  },
+  {
+   "note": "dnault/xml-patch: Remove attribute with whitespace directive",
+   "error": "PatchException INVALID_PATCH_DIRECTIVE: The 'ws' attribute is not allowed when removing Attribute, Text or Namespace nodes."
+  },
+  {
+   "note": "dnault/xml-patch: Remove text with whitespace directive",
+   "error": "PatchException INVALID_PATCH_DIRECTIVE: The 'ws' attribute is not allowed when removing Attribute, Text or Namespace nodes."
+  },
+  {
+   "note": "dnault/xml-patch: Remove namespace with whitespace directive",
+   "error": "PatchException INVALID_PATCH_DIRECTIVE: The 'ws' attribute is not allowed when removing Attribute, Text or Namespace nodes."
+  },
+  {
+   "note": "dnault/xml-patch: Remove attribute",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc><foo /></doc>\n"
+  },
+  {
+   "note": "dnault/xml-patch: Remove text",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc />\n"
+  },
+  {
+   "note": "the document is not well-formed",
+   "error": "PatchException INVALID_DIFF_FORMAT: com.github.dnault.xmlpatch.repackaged.org.jdom2.input.JDOMParseException: Error on line 1: XML document structures must start and end within the same entity."
+  },
+  {
+   "note": "a prefix the document does not declare",
+   "error": "PatchException INVALID_DIFF_FORMAT: com.github.dnault.xmlpatch.repackaged.org.jdom2.input.JDOMParseException: Error on line 1: The prefix \"p\" for element \"p:doc\" is not bound."
+  },
+  {
+   "note": "the patch is not well-formed",
+   "error": "PatchException INVALID_DIFF_FORMAT: com.github.dnault.xmlpatch.repackaged.org.jdom2.input.JDOMParseException: Error on line 1: The element type \"remove\" must be terminated by the matching end-tag \"</remove>\"."
+  },
+  {
+   "note": "text in the patch's root",
+   "error": "PatchException INVALID_ROOT_ELEMENT_OPERATION: can't remove root element"
+  },
+  {
+   "note": "no sel",
+   "error": "PatchException INVALID_DIFF_FORMAT: com.github.dnault.xmlpatch.repackaged.org.jdom2.JDOMException: Invalid XPath expression: \"null\""
+  },
+  {
+   "note": "an attribute the operation does not take",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<a />\n",
+   "differs": "it ignores attributes it does not read; the schema of RFC 5261 section 8 gives replace only sel, so the patch is not a valid diff document (invalid-diff-format)"
+  },
+  {
+   "note": "an operation RFC 5261 does not define",
+   "error": "java.lang.RuntimeException: unknown operation: move"
+  },
+  {
+   "note": "a failed operation leaves the document as it was",
+   "error": "PatchException UNLOCATED_NODE: no matches for selector \"doc/a\""
+  },
+  {
+   "note": "operations of any namespace; white space and comments between them",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>x</doc>\n"
+  },
+  {
+   "note": "sel not in the RFC 5261 subset",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>x</doc>\n",
+   "differs": "it evaluates any XPath 1.0 expression; the schema of RFC 5261 section 8 restricts sel to its location-path subset, which // is outside of"
+  },
+  {
+   "note": "an attribute as the target of add",
+   "error": "java.lang.ClassCastException: class com.github.dnault.xmlpatch.repackaged.org.jdom2.Attribute cannot be cast to class com.github.dnault.xmlpatch.repackaged.org.jdom2.Content (com.github.dnault.xmlpatch.repackaged.org.jdom2.Attribute and com.github.dnault.xmlpatch.repackaged.org.jdom2.Content are in unnamed module of loader 'app')"
+  },
+  {
+   "note": "pos not one of the three",
+   "error": "PatchException INVALID_DIFF_FORMAT: unrecognized position 'inside' for add; expected one of [before, after, prepend]"
+  },
+  {
+   "note": "type and pos together",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc a=\"1\" />\n",
+   "differs": "it ignores pos when type is given; the contract refuses the pair, whose meaning RFC 5261 section 4.3 does not define (invalid-attribute-value covers the validity of type and pos)"
+  },
+  {
+   "note": "an attribute added twice",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc a=\"2\" />\n",
+   "differs": "it overwrites the attribute already there; RFC 5261 section 4.3.2 adds a new attribute, and an element cannot carry the same attribute twice (XML 1.0, Unique Att Spec)"
+  },
+  {
+   "note": "ws not one of the three",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc> </doc>\n",
+   "differs": "it ignores a ws value it does not know; the schema of RFC 5261 section 8 allows only before, after and both (invalid-attribute-value)"
+  },
+  {
+   "note": "more than one node found",
+   "error": "PatchException UNLOCATED_NODE: more that one match for selector \"doc/a\" -- if you want to select multiple nodes, use the 'msel' attribute instead of 'sel'."
+  },
+  {
+   "note": "predicates in order: the second a whose x is 1",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc><a x=\"1\" /><a x=\"2\" /></doc>\n"
+  },
+  {
+   "note": "a position then a value: no node",
+   "error": "PatchException UNLOCATED_NODE: no matches for selector \"doc/a[2][@x='1']\""
+  },
+  {
+   "note": "a child's value and the own value",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc><a><n>x</n></a><b k=\"v\">t<i>u</i></b></doc>\n"
+  },
+  {
+   "note": "id() finds the element by xml:id",
+   "error": "PatchException UNLOCATED_NODE: no matches for selector \"id('k1')\"",
+   "differs": "it does not treat xml:id as an ID, so id() finds nothing; the contract supports xml:id (RFC 5261 section 4.1 allows id(), xml:id makes the ID known without a DTD)"
+  },
+  {
+   "note": "a step after id()",
+   "error": "PatchException UNLOCATED_NODE: no matches for selector \"id('k1')/b\"",
+   "differs": "it does not treat xml:id as an ID, so id() finds nothing; the contract supports xml:id (RFC 5261 section 4.1 allows id(), xml:id makes the ID known without a DTD)"
+  },
+  {
+   "note": "a prefix the patch does not declare",
+   "error": "PatchException INVALID_DIFF_FORMAT: com.github.dnault.xmlpatch.repackaged.org.jdom2.JDOMException: XPath error while evaluating \"x:doc\": Cannot resolve namespace prefix 'x'"
+  },
+  {
+   "note": "a default namespace in the patch applies to names in sel",
+   "error": "PatchException UNLOCATED_NODE: no matches for selector \"doc/a\"",
+   "differs": "it evaluates sel as XPath 1.0, where a name without a prefix is in no namespace; RFC 5261 section 4.2.1 says such a name MUST take the patch's default namespace"
+  },
+  {
+   "note": "no default namespace in the patch: sel finds only names in no namespace",
+   "error": "PatchException UNLOCATED_NODE: no matches for selector \"doc/a\""
+  },
+  {
+   "note": "namespace:: finds only a declaration on the element itself",
+   "error": "java.lang.UnsupportedOperationException: removing namespace declarations is not yet implemented"
+  },
+  {
+   "note": "a declaration still in use",
+   "error": "java.lang.UnsupportedOperationException: removing namespace declarations is not yet implemented"
+  },
+  {
+   "note": "a declaration the element has already",
+   "error": "com.github.dnault.xmlpatch.repackaged.org.jdom2.IllegalAddException: The namespace xmlns:p=\"urn:q\" could not be added as a namespace to \"doc\": The namespace prefix \"p\" collides with an additional namespace declared by the element"
+  },
+  {
+   "note": "a namespace replaced with an empty name",
+   "error": "java.lang.UnsupportedOperationException: removing namespace declarations is not yet implemented"
+  },
+  {
+   "note": "a namespaced attribute takes the target's prefix",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns:t=\"urn:t\" t:a=\"1\" />\n"
+  },
+  {
+   "note": "an element in no namespace under a default namespace",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns=\"urn:x\"><a xmlns=\"\" /></doc>\n"
+  },
+  {
+   "note": "RFC 5261 section 4.3.5: added text joins the text beside it",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc>ax<i />y<b />c</doc>\n"
+  },
+  {
+   "note": "an element added beside the root",
+   "error": "PatchException INVALID_ROOT_ELEMENT_OPERATION: null"
+  },
+  {
+   "note": "add without type at a text node",
+   "error": "PatchException INVALID_PATCH_DIRECTIVE: selected node is not an element"
+  },
+  {
+   "note": "type at a comment",
+   "error": "PatchException INVALID_PATCH_DIRECTIVE: selected node is not an element"
+  },
+  {
+   "note": "an attribute value must be text",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc a=\"\" />\n",
+   "differs": "it takes the text of the element given as the value; RFC 5261 section 5 names an added attribute content that is not text as invalid-attribute-value"
+  },
+  {
+   "note": "any processing instruction",
+   "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc />\n"
+  },
+  {
+   "note": "the prolog is written back as it was",
+   "error": "PatchException INVALID_XML_PROLOG_OPERATION: can't replace prolog nodes",
+   "differs": "it refuses any change before the root element with invalid-xml-prolog-operation; RFC 5261 section 4 allows patching comments and processing instructions of the root node"
+  },
+  {
+   "note": "an entity the document does not define",
+   "error": "PatchException INVALID_DIFF_FORMAT: com.github.dnault.xmlpatch.repackaged.org.jdom2.input.JDOMParseException: Error on line 1: The entity \"nbsp\" was referenced, but not declared."
+  }
+ ]
+}

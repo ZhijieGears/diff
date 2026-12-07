@@ -1,0 +1,120 @@
+{
+ "reference": {
+  "name": "xmldiff",
+  "version": "3.0",
+  "runtime": "CPython 3.14.4, lxml 6.2.1",
+  "settings": "xmldiff.main.diff_texts(old, new) with its defaults (white-space-only text dropped on both sides), the texts passed as UTF-8 bytes; actions written with repr()"
+ },
+ "cases": "diff-xml.json",
+ "entries": [
+  {
+   "note": "equal: attributes in another order, the same namespace by another prefix",
+   "actions": [
+    "InsertNamespace(prefix='q', uri='urn:p')",
+    "DeleteNamespace(prefix='p')"
+   ],
+   "differs": "it counts namespace declarations as content: a prefix bound to the same URI under another name is an InsertNamespace and a DeleteNamespace; RFC 5261 section 4.2 matches names by namespace URI, whatever the prefix"
+  },
+  {
+   "note": "RFC 5261 A.1: appended at the end",
+   "actions": [
+    "InsertNode(target='/doc[1]', tag='foo', position=1)",
+    "InsertAttrib(node='/doc/foo[1]', name='id', value='ert4773')",
+    "UpdateTextIn(node='/doc/foo[1]', text='This is a new child', oldtext=None)"
+   ]
+  },
+  {
+   "note": "RFC 5261 A.2, A.7 and A.13: attributes removed and replaced in old's order, then added",
+   "actions": [
+    "UpdateAttrib(node='/doc[1]', name='c', value='4')",
+    "InsertAttrib(node='/doc[1]', name='d', value='5')",
+    "DeleteAttrib(node='/doc[1]', name='a')"
+   ]
+  },
+  {
+   "note": "RFC 5261 A.11: a text replaced",
+   "actions": [
+    "UpdateTextIn(node='/doc/foo[1]', text='This is the new text content', oldtext='This is a sample document')"
+   ]
+  },
+  {
+   "note": "RFC 5261 A.9: a comment replaced",
+   "actions": [
+    "UpdateTextIn(node='/doc/comment()[1]', text=' new ', oldtext=' comment ')"
+   ]
+  },
+  {
+   "note": "RFC 5261 A.12: the last text goes before the element",
+   "actions": [
+    "UpdateTextIn(node='/doc[1]', text='\\n  ', oldtext=None)",
+    "DeleteNode(node='/doc/foo[1]')"
+   ]
+  },
+  {
+   "note": "the last change first, so positions before it hold",
+   "actions": [
+    "InsertNode(target='/doc[1]', tag='a', position=1)",
+    "InsertAttrib(node='/doc/a[2]', name='x', value='1')",
+    "DeleteNode(node='/doc/a[3]')",
+    "DeleteNode(node='/doc/b[1]')"
+   ]
+  },
+  {
+   "note": "a position only while the parent has more than one",
+   "actions": [],
+   "differs": "it drops white-space-only text before comparing (its default normalization), so the removed line breaks are no change to it; with whitespace exact they are text nodes here"
+  },
+  {
+   "note": "white space ignored",
+   "actions": []
+  },
+  {
+   "note": "white space ignored, a node added at the end",
+   "actions": [
+    "InsertNode(target='/doc[1]', tag='b', position=1)"
+   ]
+  },
+  {
+   "note": "the new nodes go in before the old ones go, so no two texts meet",
+   "actions": [
+    "RenameNode(node='/p/b[1]', tag='i')",
+    "UpdateTextAfter(node='/p/i[1]', text='!', oldtext=None)"
+   ]
+  },
+  {
+   "note": "a namespace declared outside the added nodes goes by the patch's prefix",
+   "actions": [
+    "InsertNode(target='/*[1]', tag='{urn:x}b', position=1)"
+   ]
+  },
+  {
+   "note": "the patch takes a prefix the documents give the namespace",
+   "actions": [
+    "UpdateAttrib(node='/p:doc/p:a[1]', name='k', value='2')"
+   ]
+  },
+  {
+   "note": "a root element with another name is replaced whole",
+   "actions": [
+    "RenameNode(node='/doc[1]', tag='cod')"
+   ]
+  },
+  {
+   "note": "a comment added before the root element",
+   "actions": [],
+   "differs": "it compares from the root element down and does not see comments outside it; RFC 5261 section 4 lets a patch add and remove comments of the root node"
+  },
+  {
+   "note": "the prolog is not compared",
+   "actions": []
+  },
+  {
+   "note": "old is not well-formed",
+   "error": "XMLSyntaxError: Premature end of data in tag doc line 1, line 1, column 6 (<string>, line 1)"
+  },
+  {
+   "note": "new has a prefix it does not declare",
+   "error": "XMLSyntaxError: Namespace prefix p on doc is not defined, line 1, column 7 (<string>, line 1)"
+  }
+ ]
+}

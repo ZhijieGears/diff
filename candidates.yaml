@@ -190,7 +190,7 @@ functions:
       strong: 用例全过（18/18），没有硬性缺陷；每次约 5.6 µs、分配 4.7 KB（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-972b2bd/），XML 的代码常驻约 80 KB，换实现对项目没有实际差别
       rewrite: {condition: flawed, why: 没有输出 RFC 5261 补丁的现成实现：Go 里没有 XML 比较的库；xmldiff 是另一种比较模型，输出它自己的动作列表，还要 Python 与 lxml。自己的实现用例全过、经 applyXmlPatch 改回新文档（随机生成的文档对的测试）}
       candidates:
-        - {name: xmldiff, project: https://github.com/Shoobx/xmldiff, version: "3.0", lang: python, license: MIT, roles: [reference], fit: {extras: 文本节点内的细粒度差异、按 id 属性配对节点、把差异标进文档的格式化输出, released: "2026-06-11", commits: 14, license_use: project, deploy: Python 包，依赖 lxml（C 扩展），要 Python 运行时，子进程或单独的服务, vulns: none}, note: 在差异用例上比“相同或不同”的判断，只在三点上与这里不一致（命名空间声明算改动、默认去掉空白文本、不看根元素外的注释）, why: 另一种比较模型，输出它自己的动作列表而不是 RFC 5261 补丁（契约的输出）；要 Python 与 lxml}
+        - {name: xmldiff, project: https://github.com/Shoobx/xmldiff, version: "3.0", lang: python, license: MIT, roles: [reference], fit: {extras: 文本节点内的细粒度差异、按 id 属性配对节点、把差异标进文档的格式化输出, released: "2026-06-11", commits: 14, license_use: project, deploy: Python 包，依赖 lxml（C 扩展），要 Python 运行时，子进程或单独的服务, vulns: none}, note: 在差异用例上比“相同或不同”的判断，只在三点上与这里不一致（命名空间声明算改动、默认去掉空白文本、不看根元素外的注释）；它的输出存在 tests/sources/xmldiff-diff-xml.json，逐条比, why: 另一种比较模型，输出它自己的动作列表而不是 RFC 5261 补丁（契约的输出）；要 Python 与 lxml}
         - {own: true, lang: go, cases: 18/18, ns: [5590, 5688], cpu: [6562, 6608], alloc: [4732, 4732], mem: [443456, 443760], chosen: true}
     - part: XML 补丁的应用
       status: 已发布
@@ -201,5 +201,5 @@ functions:
       strong: 用例全过（91/91），没有硬性缺陷；每次约 4.4 µs、分配 3.2 KB（v1.2.2 用 gearbench v0.7.0 量的，bench/results/2026-12-05-972b2bd/），换实现对项目没有实际差别
       rewrite: {condition: flawed, why: 实现 RFC 5261 的只有 Java 的 dnault/xml-patch，2018 年以后没有发布、要 JVM；Go 里没有。自己的实现用例全过、纯 Go}
       candidates:
-        - {name: dnault/xml-patch, project: https://github.com/dnault/xml-patch, version: 0.3.1, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: none, released: "2018-03-21", commits: 0, license_use: project, deploy: Java 库，要 JVM：子进程或单独的服务, vulns: none}, note: 用例取它回归用例（regression-test.xml）里用 RFC 5261 选择器的部分与它的期望输出；目标里没有补丁所用命名空间的声明时照它的做法, why: 2018-03-21 以后没有发布，近一年没有提交；为每次几微秒的操作单独起一个 JVM 服务，部署成本明显不相称}
+        - {name: dnault/xml-patch, project: https://github.com/dnault/xml-patch, version: 0.3.1, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: none, released: "2018-03-21", commits: 0, license_use: project, deploy: Java 库，要 JVM：子进程或单独的服务, vulns: none}, note: 用例取它回归用例（regression-test.xml）里用 RFC 5261 选择器的部分与它的期望输出；目标里没有补丁所用命名空间的声明时照它的做法；它在全部用例上的输出存在 tests/sources/xml-patch-apply-xml-patch.json，逐条比，十三条已知不同各写理由, why: 2018-03-21 以后没有发布，近一年没有提交；为每次几微秒的操作单独起一个 JVM 服务，部署成本明显不相称}
         - {own: true, lang: go, cases: 91/91, ns: [4375, 4382], cpu: [5102, 5131], alloc: [3235, 3235], mem: [443456, 443760], chosen: true}

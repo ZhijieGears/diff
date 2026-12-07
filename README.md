@@ -64,15 +64,21 @@
 
 测量：Go 1.27.4，性能电源模式。JSON 的六个部分用 gearbench v0.13.1 -quiet 1.5 两轮（`2026-12-06-95877f5`），两轮之间各候选相差最多约 11%（wI2L/jsondiff 的长文档生成、gomodules.xyz/jsonpatch 的短用例生成），自己的不到 9%，量时机器上别的程序占着约 1.2–1.3 核。v1.2.2 时的几次用 gearbench v0.7.0 两轮，每轮每个候选 5 次取中位数；`2026-12-05-fdb6a2f` 那次两轮之间各候选相差最多约 12%，其余不到 7%，别的程序占着约 1.4 核；`2026-12-05-b71fdce` 那次相差不到 4%，别的程序占着约 1.2 核。差别在两轮的波动之内的不算证据。候选库出了新版本、或者要比新的库时复测。
 
-用例的出处：文本用 diff-match-patch 20241021 的 Python 版（Diff_Timeout 0）的输出，存在 `tests/sources/diff-match-patch/`，连同生成它们的脚本（`text_inputs.py`、`text_cases.py`、`long_inputs.py`）；“忽略”的选项、`\r` 分段、超过查找上限与一字一词的用例由 `tests/make` 照契约写。JSON Patch 的应用取 json-patch-tests，出错用例的 index 与 problem 照契约写、逐条对照上游的出错说明核对过（`bench/results/2026-12-05-cases/verify-errors.txt`）；RFC 6902、7396、5261 的例子与 dnault/xml-patch 的回归用例写明网址；契约规则的用例照契约手写（`source: reference`）。XML 结果写法与来源不同的，写用例时用 lxml 按带注释的 Canonical XML 核对过相同。
+用例的出处：文本用 diff-match-patch 20241021 的 Python 版（Diff_Timeout 0）的输出，存在 `tests/sources/diff-match-patch/`，`tests/make` 把其中每一条写成 `diff-text.json` 的一个用例；“忽略”的选项、`\r` 分段、超过查找上限与一字一词的用例由 `tests/make` 照契约写。JSON Patch 的应用取 json-patch-tests，出错用例的 index 与 problem 照契约写、逐条对照上游的出错说明核对过（`bench/results/2026-12-05-cases/verify-errors.txt`）；RFC 6902、7396、5261 的例子与 dnault/xml-patch 的回归用例写明网址；契约规则的用例照契约手写（`source: reference`）。XML 结果写法与来源不同的，写用例时用 lxml 按带注释的 Canonical XML 核对过相同。
+
+别的运行时的参照只存输出，`TestReferenceOutputs` 逐条比（每条有输出，已知不同的写明理由；漏的、重复的、没有理由的跳过与已经一致的“不同”都报错）。导出它们的脚本不提交，见提交 573de53 的 `tests/sources/diff-match-patch/*.py`：
+
+- `tests/sources/diff-match-patch/short.json`、`long.json`：diff-match-patch 20241021（CPython 3.14.4）在短文本与两份 200 段长文档上的输出，设置写在文件的 `reference` 里；全部与用例相同。
+- `tests/sources/xmldiff-diff-xml.json`：xmldiff 3.0（CPython 3.14.4、lxml 6.2.1）在 `diff-xml.json` 每个用例上的动作列表或错误，比“相同或不同”；三条不同，理由写在条目里。
+- `tests/sources/xml-patch-apply-xml-patch.json`：dnault/xml-patch 0.3.1（OpenJDK 25.0.4.1，Maven Central 的 jar）在 `apply-xml-patch.json` 每个用例上的结果文档或错误，文档按带注释的 Canonical XML 比；十三条不同（命名空间声明的改动它没实现、选择器不用补丁的默认命名空间、`xml:id`、根元素外的注释、契约拒绝而它放过的六种写法），理由写在条目里。
 
 ## 跟随的上游
 
 全部是自己的实现，各自跟随的上游与对照：
 
-- 文本：diff-match-patch（https://github.com/diff-match-patch-python/diff-match-patch）的 Python 版与它的测试；出新版本时重跑 `tests/sources/diff-match-patch/` 的脚本，与存的输出对照。没有发布时每年查一次。
+- 文本：diff-match-patch（https://github.com/diff-match-patch-python/diff-match-patch）的 Python 版与它的测试；出新版本时用提交 573de53 的脚本重新导出 `tests/sources/diff-match-patch/` 的输出，`tests/make` 重新生成用例。没有发布时每年查一次。
 - JSON：RFC 6902、6901、7396 与 json-patch-tests（https://github.com/json-patch/json-patch-tests）；它有新提交时把新用例补进 `apply-json-patch.json`，每年查一次。
-- XML：RFC 5261 与 dnault/xml-patch 的回归用例；后者 2018 年以后没有发布，每年查一次有没有新提交。
+- XML：RFC 5261 与 dnault/xml-patch 的回归用例；后者 2018 年以后没有发布，每年查一次有没有新提交。xmldiff 或 dnault/xml-patch 出新版本、或者加了 XML 的用例时，重新导出 `tests/sources/` 下它们的输出。
 - 候选库（`sergi/go-diff`、`go-udiff`、`wI2L/jsondiff`、`evanphx/json-patch` 等）出了新版本、或者要比新的库时，重跑 `bench/` 的用例与测量。
 
 ## 版本

@@ -2,8 +2,8 @@
 // (go run ./tests/make tests from the repository root to update it).
 //
 // The cases without ignore options are the outputs of diff-match-patch 20241021 (Python,
-// https://github.com/diff-match-patch-python/diff-match-patch) stored in tests/sources/diff-match-patch: short.json
-// is text_cases.py run on the texts of text_inputs.py, long.json on those of long_inputs.py, with Diff_Timeout 0. The
+// https://github.com/diff-match-patch-python/diff-match-patch) stored in tests/sources/diff-match-patch: each file
+// names the reference, its version, the runtime and the settings it ran with, and every entry becomes one case. The
 // cases with ignore options, the one with \r breaks and the ones past the 4096-step limit are written by hand here
 // from the contract; none is taken from the implementation (launchpad docs/platform/gears.md section 2.4).
 package main
@@ -40,11 +40,19 @@ type textCase struct {
 	Segments []segment `json:"segments"`
 }
 
-type vector struct {
-	Params   struct{ Granularity string } `json:"params"`
-	Old      string                       `json:"old"`
-	New      string                       `json:"new"`
-	Segments []segment                    `json:"segments"`
+type vectors struct {
+	Reference struct {
+		Name     string `json:"name"`
+		Version  string `json:"version"`
+		Runtime  string `json:"runtime"`
+		Settings string `json:"settings"`
+	} `json:"reference"`
+	Entries []struct {
+		Granularity string    `json:"granularity"`
+		Old         string    `json:"old"`
+		New         string    `json:"new"`
+		Segments    []segment `json:"segments"`
+	} `json:"entries"`
 }
 
 const (
@@ -127,13 +135,24 @@ func fromVectors(file, note string) ([]textCase, error) {
 	if err != nil {
 		return nil, err
 	}
-	var vs []vector
-	if err := json.Unmarshal(b, &vs); err != nil {
+	var vs vectors
+	d := json.NewDecoder(bytes.NewReader(b))
+	d.DisallowUnknownFields()
+	if err := d.Decode(&vs); err != nil {
 		return nil, fmt.Errorf("%s: %w", file, err)
 	}
-	out := make([]textCase, len(vs))
-	for i, v := range vs {
-		out[i] = textCase{Note: note, Source: "reference", Request: request{Granularity: v.Params.Granularity, Old: v.Old, New: v.New}, Segments: v.Segments}
+	if r := vs.Reference; r.Name == "" || r.Version == "" || r.Runtime == "" || r.Settings == "" {
+		return nil, fmt.Errorf("%s: the reference's name, version, runtime and settings must be given", file)
+	}
+	out := make([]textCase, len(vs.Entries))
+	seen := map[request]bool{}
+	for i, v := range vs.Entries {
+		r := request{Granularity: v.Granularity, Old: v.Old, New: v.New}
+		if seen[r] {
+			return nil, fmt.Errorf("%s: entry %d repeats the texts of an earlier entry at granularity %q", file, i, v.Granularity)
+		}
+		seen[r] = true
+		out[i] = textCase{Note: note, Source: "reference", Request: r, Segments: v.Segments}
 	}
 	return out, nil
 }
