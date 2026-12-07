@@ -5,9 +5,9 @@ go 1.27.4
 replace github.com/ZhijieGears/diff/v2 => ../
 
 require (
-	github.com/ZhijieGears/devkit/go v0.13.0
+	github.com/ZhijieGears/devkit/go v0.14.1
 	github.com/ZhijieGears/diff/v2 v2.0.0
-	github.com/ZhijieGears/gearkit/go v0.4.5
+	github.com/ZhijieGears/gearkit/go v0.5.1
 	github.com/aymanbagabas/go-udiff v0.4.2
 	github.com/evanphx/json-patch/v5 v5.9.11
 	github.com/pmezard/go-difflib v1.0.0
