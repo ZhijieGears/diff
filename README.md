@@ -85,6 +85,13 @@
 
 Go 1.27.4。
 
+从 1.x 升到 2.0.0：HTTP 契约（`contract/openapi.yaml`）没有改动，远程调用与按契约生成的客户端照旧能用；不兼容的是 Go 接口（launchpad `docs/platform/gears.md` 第 7 节），在进程内直接调的要改：
+
+- 模块路径改为 `github.com/ZhijieGears/diff/v2`，导入路径跟着改。
+- `diff.New()` 改为 `diff.New(dataDir, cfg)`，返回 `(*Gear, *gearkit.Units, error)`；没有数据，`dataDir` 不用，`cfg` 是 `gearkit.Config`。
+- 新增 `diff.Open(dataDir, cfg)`，直接给出 HTTP 处理器；`diff.Handler`、`diff.Manifest` 与各操作的方法不变。
+- 清单的 `config` 多了可选的 `lazy`（加载单位的懒加载），旧的配置照样有效。
+
 ## 许可证
 
 Apache-2.0。
